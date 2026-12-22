@@ -42,7 +42,7 @@ honest partial repository beats a rushed whole one.
   visible before any question is written; nothing disease-specific is
   hard-coded.
 
-- [ ] **Task 3 — MCP tool server.**
+- [x] **Task 3 — MCP tool server.**
   `mcp_server/` on the official MCP Python SDK, over the snapshot only. Tools:
   search targets; get association evidence by type; get tractability; get
   safety liabilities; get drugs and clinical stage; compare targets on a named

@@ -28,7 +28,10 @@ type; each disease has 50 selected targets.
 | `literature` | 39 | 45 |
 | `rna_expression` | 1 | 9 |
 | `somatic_mutation` | 6 | 0 |
-
+- Task 3: implemented the snapshot-only MCP server on the official MCP SDK
+  2.4 (`MCPServer`) with nine tools, BM25 passage retrieval, alias resolution,
+  trace logging and offline tests. `mcp>=2.4,<3` is declared in
+  `pyproject.toml`.
 
 ## Decisions for Sofyan
 
@@ -55,6 +58,11 @@ type; each disease has 50 selected targets.
 - Disease resolution uses an exact case-insensitive search-name match when
   present, otherwise the top search hit; the chosen hit is recorded in
   `SNAPSHOT.json`.
+- The official MCP SDK 2.x renamed `FastMCP` to `MCPServer`; the server uses
+  `from mcp.server.mcpserver import MCPServer` and pins `mcp>=2.4,<3`.
+- Tool responses use `status` (`ok`, `no_record`, `not_found`, `invalid`) and
+  `record_ids`; every call appends a trace entry with `tool`, `arguments`,
+  `status`, `record_ids` and `result_count`.
 
 ## Spend log
 
