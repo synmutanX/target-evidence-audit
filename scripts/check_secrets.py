@@ -17,7 +17,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SKIP_DIRS = {
-    ".git",
+    ".cache",
     ".venv",
     "venv",
     "__pycache__",

@@ -1,0 +1,6141 @@
+{
+  "disease": {
+    "id": "MONDO_0005148",
+    "name": "type 2 diabetes mellitus",
+    "slug": "type-2-diabetes",
+    "config_name": "type 2 diabetes"
+  },
+  "count": 613,
+  "rows": [
+    {
+      "id": "001f0126e3420c47758d1723fbec8c1155b9f9a153b201c8f2422d45975b82a3",
+      "maxClinicalStage": "PHASE_1_2",
+      "drug": {
+        "id": "CHEMBL1234886",
+        "name": "OXYGEN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "00c92c43fa11eaa2a1e85f9a1f6e410105661f6eea53dd6c6d005cee51fc6f66",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL4297435",
+        "name": "RETAGLIPTIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "00e3605b9a6e1a4c29c298b622ddc90e346fbcc07b1cb883373be3c2a2992b93",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL172513",
+        "name": "CARNITINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "0136f3fff17f92b5be027067ac506861732a785a14c4b0eac82b7b9ea7322f58",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL2396661",
+        "name": "ALPELISIB",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "0139824a585ca3eac17aa79c8f4bae4e2b8d0301581018ad8d58ce11669b9dcd",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL5314751",
+        "name": "MARIDEBART CAFRAGLUTIDE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Antibody drug conjugate"
+      }
+    },
+    {
+      "id": "019271037c964702664f15cc6ecd4971311d626592cb259d014d3bbef92a082f",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2103800",
+        "name": "COLESTILAN CHLORIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "023ae5b655d1b4e43d1ff683433bfe83d5a72d95bccbad7c739924092a12b23b",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL2107067",
+        "name": "TESTOSTERONE UNDECANOATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "03408c54817ec5b99ab9b0a24d7ab1d343d28127c0778711d44bd024deba5531",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3988900",
+        "name": "ZINC OXIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "035ea56c1563c501bc8419dd1a713f0e5580f118d60773d8c6bfc1c984f5aa66",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1237025",
+        "name": "PEGLOTICASE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Enzyme"
+      }
+    },
+    {
+      "id": "04c252f9c9ecea5d2268b09048f11831f7a5cb664ee75ec17389b3679811b656",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL981",
+        "name": "FENOFIBRIC ACID",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "054951daeaf95e02060f4112d781951a8dbacb8d7f24163cdecb1c4a3602f17b",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL2095212",
+        "name": "MIRABEGRON",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "06cbc107a8555af45ffdad3a27daddfb5edbdef667387544f1030b10a6c1e24c",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2401865",
+        "name": "OXYNTOMODULIN",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "072fadf1b8f9e1e7c5fbe9cbc0151a3274dae05496195b87647a22eab60d7959",
+      "maxClinicalStage": "EARLY_PHASE_1",
+      "drug": {
+        "id": "CHEMBL71595",
+        "name": "HYDROGEN PEROXIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "080fcedbbc79ffb2c864bf7ef0bdee8bfcbd8e562a36a5edc8fde1520f3fa3c7",
+      "maxClinicalStage": "PRECLINICAL",
+      "drug": {
+        "id": "CHEMBL4537673",
+        "name": "BAY-985",
+        "maximumClinicalStage": "PRECLINICAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "0880d172c08c46b8bc5e68060f1c3a7d3d46aaf50bd78b2f347191f09a399fb1",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL6068392",
+        "name": "ICOVAMENIB",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "08a0c9703097f3844196895a4ce698cf0448a14da3882b57b846de3477c9836c",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2110727",
+        "name": "CENICRIVIROC",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "094b0ff1d70da0dcee6eeef5f8ff4ac512533f9484a25a9d52ce740f8c840123",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL4296719",
+        "name": "DUTOGLIPTIN",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "096e15049619a676279fb74c667d15728ad2101d19c12d2978be1a591758d797",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1256818",
+        "name": "DEXTROMETHORPHAN HYDROBROMIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "097dc5272265f69dc16d505cc3c676a9cf5acbab2300f353bdccd0d91d133f2f",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL1671",
+        "name": "PROPRANOLOL HYDROCHLORIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "0988a0cdd2e74bb4218bf729ff50f77fd735cc9360c935b69aee7f711e324b84",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL191",
+        "name": "LOSARTAN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "0ac03922729f873a0af142f8b1ed347bf1e6a5b695b9c9f3e850d188b0341159",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL239243",
+        "name": "TAURINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "0b4d652644a63720e5e4c7ce2f87409368b34abe69c103c9c756e6ab0d3ceae0",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1471",
+        "name": "APREPITANT",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "0b93a2c15f5e44113771a5dcf87c6b6a0682791f1dbf67dea7d0ed4ba5a07bd5",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297399",
+        "name": "LY-2608204",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "0b9a744b9920b1a8b837d0844786b28e4bf9b7df004568d59770f968b6ad25a0",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL715",
+        "name": "OLANZAPINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "0c8035e2e8ee1779fd41f5b80611a6d48f44b0e4f69eac18f4746d95b6122972",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL218490",
+        "name": "DORZOLAMIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "0cd0d35262fb4efadf7b6a311c9cceed294db0a8d9701da8ed72e08fb162ff1a",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3989794",
+        "name": "DAGLUTRIL",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "0ce8911b5ebe19a0fac4eadd7ef90f8a4a84eea19b409556802dc2868d1c30ea",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL490",
+        "name": "PAROXETINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "0dae09039a421dbf6bd4c82132bf9f3bb63efd32c36be26cb1e18efadd27e8fc",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2387408",
+        "name": "LINERIXIBAT",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "0ddb11003b2b0f2e09f98a399a7a88ebba228a39698bf888776034fd66e66f57",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1200699",
+        "name": "DOXYCYCLINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "0e93b02c82e54696faafae4b664c2c295c195cc5a22c63caf8a4a70b1c0d2dd7",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1761322",
+        "name": "MK-0736",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "0eebbf72bdead93da6800d4204d09216de76623a48c7745344e65c060c284550",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL1509",
+        "name": "DROSPIRENONE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "0f2beb9847449f77f67683795cd4d8cb4b3992eebf181851b16eb4bb0ae425b9",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL3785197",
+        "name": "OBICETRAPIB",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "10922e4646bf15040da9b7acf6d9ed7a83ea3dfdb2591deff0afb7a6d39ea918",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1715",
+        "name": "PIOGLITAZONE HYDROCHLORIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1094bf570cbb75593e6b538d5084217f8133069fac650885a23995c0735a5b90",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL515387",
+        "name": "GOSOGLIPTIN",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "118fd0b4d8138ea5b5277a35a63021ab9e352820204311c3932ffe925a802c16",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1393",
+        "name": "SPIRONOLACTONE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "11e867fed760414958055ba71c79989d15d995493dfc6b23e7adabd758ce80cd",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL134",
+        "name": "CLONIDINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "11f7d0bad1231e6a5ced15be4ecffbed0e290385bc07ef687ace50c081bbe677",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL6068462",
+        "name": "ELORALINTIDE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "129af742d9b3196c76c20e0324e18c8e137f5c214ffe1ea7c47fad5ee37d0b13",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1069",
+        "name": "VALSARTAN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1394ca6205fb7cef39f081c30cd39794186095da734e649f87b8ce4e824af985",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1663",
+        "name": "PERFLUTREN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "143825268ae24e289389b0bee4c48a612f0b5abb0444c2407910527af6561e30",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3348861",
+        "name": "AMPELOPSIN",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "143f81cce85f5b1ef119550da9d7ff7252c5d003ae863316024f9335de71456e",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3707228",
+        "name": "PLOZALIZUMAB",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Antibody"
+      }
+    },
+    {
+      "id": "1478cbd9f248b3c7f46e3aaf69ac15afa8bab4bb931bc7177e39b91e802bd188",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL2108221",
+        "name": "ALOE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "14c252befbabfcd0ed2be26a1d8dbcffd53a472f16136d16950cf8476a849d2a",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3707293",
+        "name": "XEN-D0501",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "14e73afedde6d43fbaca8ceef82c83202570f295beea99fad0d6bcb603340813",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL48802",
+        "name": "SULFORAPHANE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "152125315d4828b230994b96c9e9ceb82ea5985c90c84343289075e8cbfdb10a",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297259",
+        "name": "ALT-2074",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "154e6a7719f16113e631ada2aaf17d75002880a8f23c3f18ad83137ccc5417ce",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL196",
+        "name": "ASCORBIC ACID",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1581575e538043446aa9a2bf758f8e7755155b6392c0447d927f2682ed0b1073",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL2109032",
+        "name": "CALCIUM POLYCARBOPHIL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "15a29faa6fc378f69da281fb6a0cf32a1eaa4b0e928fce0485dac1ac5db5c64b",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL495498",
+        "name": "MB-05032",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "15c9c24e3e1fb87e0a4eaedd1601e22a26d2fa2b0f21663928c9007bddc8dd6a",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3990012",
+        "name": "PEGAPAMODUTIDE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "16688d1ed250d79e4285ff87cfd247784879c9885df2b71ac1ad34d6bb6a35b5",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL175247",
+        "name": "ORLISTAT",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1698db6d811529585cb9f8055476b0b4676c47ca053026134abf99c2a7b8d34d",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL3707235",
+        "name": "GEMIGLIPTIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "169fd62a42584530d0caef5fa101cdecbe06e5eb6b6db56df0b47f531148aa59",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1237023",
+        "name": "DENOSUMAB",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Antibody"
+      }
+    },
+    {
+      "id": "16fd2f3dbe98e346e3da797aee00c0d9057d27774f2124965c4a812f359a29e2",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL45",
+        "name": "MELATONIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "185ed94308a873dbec60ce0517826ad670a0d10f8ff9b0dce0a6f8dc0c46bad6",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3969876",
+        "name": "IMARIKIREN HYDROCHLORIDE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1866398360962b3475250854defd8235b4b503e9483494910c9a487da6e8da54",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1168",
+        "name": "RAMIPRIL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1874bbc1660b0c722e99e2c564988efef37ceca43a021397fd092904c2ad442b",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1422",
+        "name": "SITAGLIPTIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1932ca4e8a3d3e793e081a37d96d6146350e7e8fc664ba6f7338b4269357b05c",
+      "maxClinicalStage": "PREAPPROVAL",
+      "drug": {
+        "id": "CHEMBL1093423",
+        "name": "LUSEOGLIFLOZIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "19756bd2f449b277aefa771b9b24f9dab5587219677032d7e5c1fd5095a0245a",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2103741",
+        "name": "LEVOTHYROXINE SODIUM",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "19be4ab7d6a396544bda6993943795bd686a23eb20cd9e822eee307237bd73e6",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297436",
+        "name": "SRT-2104",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "19c19f41d6de9f796cc5057e95580347ff278f4318cc5e95715a2c90c836a2aa",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2109458",
+        "name": "AMG-108",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "1a3faa8b9250acb84b9616e8cacf1eb684c872e64dd54172ab330b971174e0e8",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL466659",
+        "name": "PENTAERYTHRITOL TETRANITRATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1a43786c556463dd88e3751447b79bc8d22e661571028a1a2c85868076a89cc6",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL137",
+        "name": "METRONIDAZOLE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1b8a83d92d9f7c1f92e1174df4f827d7b615bdec051fb0dbe321513459b03638",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL3786673",
+        "name": "EDASALONEXENT",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1beea47ca371b36f7b26213d89a08b6a830252394e083f32d1c20f733b1e2341",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL2110563",
+        "name": "CYANOCOBALAMIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1c1d4b0c14962c827d5b43f71a0dbb9d5a72a2aa7341458dfcbb4932fd8664d4",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL5095178",
+        "name": "EPELEUTON",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1c1fde07fd6bff2b57f49524ab7658f80fd9ea5fb282a7a31f4438cac1925f78",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1808388",
+        "name": "BEXAGLIFLOZIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1c6a14967c3dfaa6670bc4fef0d1871da7cf822988c7efa405c9916bb74826e1",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3545278",
+        "name": "ATX08-001",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1c72eebf0eba64190a4f533e5be837cd63f2398b344edf47a63fe9eaea43123b",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297326",
+        "name": "SLX-4090",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1cdf653caee5ecf6375d2be13a364f1589296237add2d6c7554f6c3af58b1a52",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3544994",
+        "name": "VOLANESORSEN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Oligonucleotide"
+      }
+    },
+    {
+      "id": "1ce4031ab5ce1d987a9383fcb04aeaaf0c19c457a2feedafb853f07c04851335",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1017",
+        "name": "TELMISARTAN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1ce8883fe493dd8eda10722fccbc8989236b928f3e7ac2b4c6442cb1717a0c70",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL563",
+        "name": "FLURBIPROFEN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1d08d7734d475aeaeafe4c8ef10517f02a721ff8b5b223ba455ef1c803143aa8",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL502",
+        "name": "DONEPEZIL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1dd770ada6f48b1f23509ff2c0c853333457f790d03d20f7a5007d5771fa4ebe",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL3585580",
+        "name": "LOBEGLITAZONE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1e5087432ec11e8e3dfeb0e751dc9e2abee1c6d8b34eb7179c3dcfb2eb660aa3",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL50",
+        "name": "QUERCETIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1e6c30fbc4d7f26aa330f0c1e438eb09ed955317494de0b3f0f9ab610cc15eea",
+      "maxClinicalStage": "EARLY_PHASE_1",
+      "drug": {
+        "id": "CHEMBL517712",
+        "name": "ATROPINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "1fbd4783677aecfdfc9c259445f135427465307e98f575924434c900d7d3159e",
+      "maxClinicalStage": "PHASE_1_2",
+      "drug": {
+        "id": "CHEMBL3833369",
+        "name": "FISH OIL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "1fc64f6fa96766c751c37e20f573af51202a1715ab66d61dcb9cbd7df217647f",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1201247",
+        "name": "GOSERELIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "2019b708f51a9fc9047ab6a5fca942b2a34c5bc44f135b3b6d5e737e42027d04",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1201570",
+        "name": "ANAKINRA",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "21712afaf0d57ca876218541ca04d21cd475935e7c76b2ae9850ae19a2ddd7e1",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL1201583",
+        "name": "BEVACIZUMAB",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Antibody"
+      }
+    },
+    {
+      "id": "2176dd39c4129bc923a5f9e707103fafa24d4288d996ec274591008a2d0c2ac6",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL5314341",
+        "name": "GLUCAGON",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "2225eec6f05886f1ad30b6c781dea0a4c2058406cab9caa73f68f92dde52d072",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL5095165",
+        "name": "SELONABANT",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "22b133508b76048ffedcd7b21f69e56b525ef47420dca009a3b07ae7b8a05bb6",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL5314376",
+        "name": "HYALURONIC ACID",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "22cc91fd4b4b61c89e246cc2d25455ad84d7e020a569641ca7d28097da067f5e",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL1162496",
+        "name": "3-HYDROXYBUTYRIC ACID, (+/-)-",
+        "maximumClinicalStage": "PHASE_1_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "22fca4abe440320bdf1ffda11425c75b2b9a7970bdad8c8031ead098805a408f",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2387541",
+        "name": "TETRAHYDROCANNABIVARIN",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "2353908a188273b45b6d98be4a442d14b7e95b31d38ac9c5954ec6f0f3343048",
+      "maxClinicalStage": "IND",
+      "drug": {
+        "id": "CHEMBL1773261",
+        "name": "CPD 29",
+        "maximumClinicalStage": "IND",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "23c4ec54cc1bcf86c12ae56163fcce8fdfc342de71a69b0f6a1005ffd516deae",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1487",
+        "name": "ATORVASTATIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "2422194d7d3a14d8da02fb7ff0d8364b2a43951f65f1db623166ff2a2c89c374",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL2107841",
+        "name": "ALBIGLUTIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "245acfec70e84246991436e1473d1a1dcd4f50b22547d2970839492f8d85ff7d",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297457",
+        "name": "BMS-823778",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "25bca79051b998713e2e28da09fc4352cf3e20d1619ba23a615aa3c7069fff1a",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL4594581",
+        "name": "INSULIN ICODEC",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "25cf394900b13fb6e5a3ed252d6293f234cd218c19ae4f2d7d176e0aaa11bbaf",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1513",
+        "name": "IRBESARTAN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "26c1cea0bbb67d9105827d9e354fffb8c46f40fb25bff212c945abf3f8cd03ea",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL2108465",
+        "name": "GINGER",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "26c505ceabe23719d2b1912b198722fabf24c7d76d88ff445f32cc877f11cf76",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2107338",
+        "name": "EPRODISATE DISODIUM",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "27b9636127fef0b444e3103885cbc5a9fd58a4b5df3af17307bc185eb50c91ca",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL345714",
+        "name": "ACIPIMOX",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "27ed4613bf0404cc363ea7be55d12e31972b69dc29acd983d43119423c95458f",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL5315028",
+        "name": "NISOTIROSTIDE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "28f93fb2b5581d5d6b6166c918eb48ef1bf60cee73f2747950cc16675b87b219",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1741040",
+        "name": "BQ 788",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "2acf0fd5c78b8d4798661b60a5544ce6a9ee09d8429775ed10cd71decc923334",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1073",
+        "name": "GLIPIZIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "2b56253d21a06354370cc5e14d710cd15d7f44ec28758cccaa0a15c01363d4ce",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1201320",
+        "name": "ESOMEPRAZOLE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "2c4025a4792f97b3931aa0d1c97ffed54863bfa7c36a3a7f5f34ef8a345a5578",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL192",
+        "name": "SILDENAFIL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "2c6d7761a055bd8a9997bf71a4ed6289c4c24ceb40255a85ebf0d37ab690f4d9",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4594424",
+        "name": "TZP-102",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "2ca30419d406dcf4b9353650b5d27072878017c61a81d66b1a8a2289d99419da",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4650373",
+        "name": "APELIN",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "2cc1a1d73441de283ff832bde130885f25b92966c9b47b8921f25d3dd5ad29ca",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2104619",
+        "name": "OCAPERIDONE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "2d4d47437ad9bdcec32a6c95199163e7fa31c79ada98ef4e6de1186250acb52b",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1404",
+        "name": "RANOLAZINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "2d5b55e734da6b4d779d8c1c05abd994d17327a434f1d1f5d0c4585c77572da4",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL476960",
+        "name": "VOGLIBOSE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "2d74d7aeb2faaa50e380fe8da1fee86d2f99f9c386d0304cb2cb50e7a90664f4",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1138",
+        "name": "EZETIMIBE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "2dddb60e10740349da681dd1a7351b6c26be086cddb5e217c37d884e92f127d6",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL843",
+        "name": "ROSIGLITAZONE MALEATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "2e12e9eb98df8cad8ae6d249dd2b299a4a5f76f508c86fdbf7eda87813918074",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL5314405",
+        "name": "CLX-0921",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "2efede7fc83fa5e91ebe54eaf42ef5bda7493adbe4d96750cdefe10e241fc733",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL237500",
+        "name": "LINAGLIPTIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "2f60346f0748dca24284bb58c440bb9eae8cb48e809064e4059a0345ce3afde1",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297624",
+        "name": "BISEGLIPTIN",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "3005bd98e3a9cc5fca0b59dcd8ba2a29084c80f197fc3e90e588563b5c121d0b",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL930",
+        "name": "GLUTAMINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "30414e4ede9b58f10a3f20c74d05d89b9835f62ddfaf08910a3d76c9cb0795d4",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL4298005",
+        "name": "MITIGLINIDE CALCIUM DIHYDRATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "318defeaf292542cb03ac5b8abf969f2e18642fd47b3e78bbe1621a2a9cb25f0",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL925",
+        "name": "TYROSINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "31e7b1df78bd85f7a79631e441729d352b91d73c3d47f2fed0e227e1f14a9603",
+      "maxClinicalStage": "EARLY_PHASE_1",
+      "drug": {
+        "id": "CHEMBL2108467",
+        "name": "GINSENG, ASIAN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "3206978b284e656fd60dcbbf185edb49581a32a5b19848ede10e569433cda9fd",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL894",
+        "name": "BUPROPION",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "329ec8225a9d08c382354494087d4100a22bad1f9451dbe06318466c0952445c",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1163",
+        "name": "ATAZANAVIR",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "331e7c82a57210b29a8ab17892a5879e6468cd2698819625c12c0f04fbaef6f6",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL5095363",
+        "name": "GOLOCDACIMAB",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Antibody"
+      }
+    },
+    {
+      "id": "332a00b0605e56f45bebb1d09d6912622f43ee87c24bb66f1157354af58585d4",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1581",
+        "name": "PERINDOPRIL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "334ac9366a8d49631f506522dc32937610c398bf998c6a44a37c39e58569f6d9",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL5314513",
+        "name": "CLOFUTRIBEN",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "33b999aa9f75b7a164a61c53585273adc84b70f85f17c982e859c2ab81d2ef1a",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297400",
+        "name": "MB-07803",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "341e6dae3a978ed91517a766ddeed2a5686c9642d6373d6fcfdfa0bbd93d273c",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL460026",
+        "name": "ICOSAPENT",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "3465e437e6a85b4bdbb9b4a6b53cfd7bbaae71e3c17ed71946e5915c3bbbb167",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL317094",
+        "name": "IMIDAPRIL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "35009e5cdfbbbf001602482e7b99e81561ab8a231d8b58665c835f24a01e6789",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297630",
+        "name": "COTADUTIDE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "3500fb7d02ad148e6847b30a6bbaa809c0ac713ba3bc7e0df4b91644b14d2e37",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL1482",
+        "name": "BETHANECHOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "3536612bf7e0d5b815ce136baeff56b994a97b259300cb2d60d6b39a9729f4dc",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL404271",
+        "name": "ACARBOSE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Oligosaccharide"
+      }
+    },
+    {
+      "id": "35633b61a0a504d0970393b8208ff6580cf607995d42d6cef14cab7b6cb4c807",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3545269",
+        "name": "SAR425899",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "35a029ebbc159da41b348f704021136e4159bbe972d2a72cafbca2382d20be35",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL817",
+        "name": "TOLAZAMIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "35ee3ace45ed21002711143e8a3e208e2efacc0b371a169e50f817d5c0e7a936",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL5314422",
+        "name": "BERBERINE URSODEOXYCHOLATE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "36073fc5f4ffd562e5ee916d39164af7c26dfc337b82afa499ab13a8920bf0d5",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2109606",
+        "name": "GSK-1070806",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "360d2ffc1085cbe1b615608c4741f0ba27e90a6431f8ed7b7042d3ffa54ab45a",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL4297839",
+        "name": "TIRZEPATIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "36200289033e1f98df816b3df2f01e9d3ae6c73e95ae5aadbe0c1dd0ac285362",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL2105762",
+        "name": "OMARIGLIPTIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "36c39c4a27a371a9624f9fcf1635d56d7f3154af188758f0474dee80ce161b54",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL395429",
+        "name": "OXYTOCIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "37befdbe14904252aef3ff554db35e4d3d3123f37a642d627eac9249f21c3515",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4747845",
+        "name": "BGP-15",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "37fdcb25161ac68aa900ac2551f6b6bf8cab94fa6a1f86e950bc17a2b71db195",
+      "maxClinicalStage": "PRECLINICAL",
+      "drug": {
+        "id": "CHEMBL3427712",
+        "name": "DS-1558",
+        "maximumClinicalStage": "PRECLINICAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "383cd2386eee1420a4158e748a6623a37ded148ac9b20f13412f263e0ea68e93",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2107882",
+        "name": "RELAXIN",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "3891273483ef640312ba24e57dfabfbd2b27db099279a69d6bc218d1487df278",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2103860",
+        "name": "USISTAPIDE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "38dc0720fbd01edbe46fc01c717c9fc3047a8b7f22a2fc9600bc3d88f1a7599e",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL430341",
+        "name": "REBAUDIOSIDE A",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Oligosaccharide"
+      }
+    },
+    {
+      "id": "3977ee5a3dfec4be91ee2e1a5c97b93814f15484d71740fbb7944c85bc55018c",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL576",
+        "name": "SUCCINIC ACID",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "3983177097975b57373598cb24cc8e10c9fe05822936a62d9e2f615febae26e1",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL118722",
+        "name": "TRIBUTYRIN",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "3a06de1b7f54cb4f958e9fdd2dc3b95b0e4f21a04bbde07321dd08bc1d4c7513",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL2108973",
+        "name": "INSULIN HUMAN, ISOPHANE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "3a3acd23bdee8a662fbc2743c86969dfd5b8f52ffcf88dda381d821946549268",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL2107857",
+        "name": "METRELEPTIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "3ba7e1520455f0039d4f82d63760b64f3d19c68f77c599c45d92ae04fbbc52ac",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL2110666",
+        "name": "DENAGLIPTIN",
+        "maximumClinicalStage": "PHASE_2_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "3bb465dadddef632ac32347e85ca36b50ef4d37ce91e1c1b2aaa02ab69314ac7",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL136478",
+        "name": "SODIUM NITROPRUSSIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "3bbdc27e75b0dd82c4cdf51b7873db69f2167b85bfaed40787579fd23919e32a",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL79",
+        "name": "LIDOCAINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "3c01051dbcb9f601c6287fc2d6a6171c3da43eedc1ff17e235af07cca1b6fbd7",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1201558",
+        "name": "INTERFERON ALFA-2B",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "3c6eeb3c371be7e76889874b607e7251399af19e1bf779b88640da27dd43b1a4",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1744447",
+        "name": "ROSUVASTATIN CALCIUM",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "3cf376169e7a625b970c0e4315b3fbb933480dd305121e3d257f034b84160348",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1751",
+        "name": "DIGOXIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "3d0b9fab09ae27d69f5a95b8e10b597c75849fc2c1b16f3e2b407d6aaf09e465",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3219124",
+        "name": "AZD-1656",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "3de1e92f00c93d6ca4d3bf00dcfa79198b98b95f248dd7b0876b9bedf1f67773",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4518483",
+        "name": "DANUGLIPRON",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "3e317a94d9c3f83f511524e259a8b722915ffe86b10fd103be44544cd4df1792",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL2104391",
+        "name": "INSULIN DETEMIR",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "3f5ff600c7ea2e51ebb67623f7c20a5d26837d08091499562a2fa260068c090d",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL4297978",
+        "name": "BTI-410",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "3fd9fc20589b049812964c42e3c7c80ab13e43aa7e294ba0d02b51525a0e9ef3",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3137353",
+        "name": "BIMAGRUMAB",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Antibody"
+      }
+    },
+    {
+      "id": "4014d9909cd15576c695bff106522b789a54469412bd8e0f83f15e3f29cd1b02",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1201723",
+        "name": "SINECATECHINS",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "40b30402bce9383d58088060eecd71e85ff613c975a9c09fa55803af4de1298d",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL6068245",
+        "name": "EMUGROBART",
+        "maximumClinicalStage": "PHASE_2_3",
+        "drugType": "Antibody"
+      }
+    },
+    {
+      "id": "40be85b37ad7b08b0b86890ea3a6170f8b36d3231a4f566a36ba5e4e6141d90e",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL2108336",
+        "name": "LIXISENATIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "418bebbe2eabd1ee18545f2fffede301b28e2b27e761704058a99d46f88eabb0",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL2103991",
+        "name": "BALAGLITAZONE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "4221f373067a27c4ef6fee32039f71bf0d4c470a035e6ae2f2c853ba26d84aa7",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297635",
+        "name": "SETOGEPRAM",
+        "maximumClinicalStage": "PHASE_2_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "4270ee12d564cc4f659d4c8c637b897bf44d27df774fbb8f9dcb78c34be1ef66",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL295698",
+        "name": "LEVOKETOCONAZOLE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "42e5f6f1e9a108882cb377b15f4ab20a9d376b804da3e06ce9059f68e3bcf723",
+      "maxClinicalStage": "EARLY_PHASE_1",
+      "drug": {
+        "id": "CHEMBL27",
+        "name": "PROPRANOLOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "433c2b28e48479fced727670e38bac5c68201592943eed5a2b988d1127315eec",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL519504",
+        "name": "ALEGLITAZAR",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "4426d1e8e36d5bfb9b0805bb6565e8edc49915ec278436a2eba0f14f8b297d67",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1399",
+        "name": "ANASTROZOLE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "44eefb40f032834964ec7f5ba6e8f5300960903a2e7188aeaf82eaa242d2b391",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL2108086",
+        "name": "SULODEXIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "453e389943d4878b319d426d6e25a7acdb5fe59cf12d15c01f97a64c457b3594",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4298055",
+        "name": "ALDAFERMIN",
+        "maximumClinicalStage": "PHASE_2_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "46bbbebf159adba7c1a22ae80aae0c1a948748ebc1e9798e7b6ede79636428b8",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1082",
+        "name": "AMOXICILLIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "46ce0d625a93e4e573dfaca054a1d77d881bf07d399a928521f9f0f8388ff7d9",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1200582",
+        "name": "AMINOLEVULINIC ACID HYDROCHLORIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "47008c424a2b58c927de6e455d309f7329ba5111512b5e72d7bfd51cd606a8e1",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL1951032",
+        "name": "ADP-597",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "47127de46dd93fe1e58d4cbc4ece3dfc6007dc70b78c3451015a1cab467fc191",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL386630",
+        "name": "TESTOSTERONE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "47281f5842746d7d213d3c9c015feec3303cbab575d9f915656a2cd1fb407a36",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL3707278",
+        "name": "CROTEDUMAB",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Antibody"
+      }
+    },
+    {
+      "id": "472ad6f47a786b8f07f09a54be1022e1e932d6ad81a320b4510faa36391e981a",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL297453",
+        "name": "EPIGALOCATECHIN GALLATE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "474a60fa54d582372b8ec28f824c23d5917e1347ee2282ffbd6c785f5accaef5",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297452",
+        "name": "YM-543",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "48564b33c35394c17b1fe3c461fb3b3f45757b30567e017a72af7cafb1bca372",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL2108724",
+        "name": "SEMAGLUTIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "487c88beb07a75d06bd22ab80ea8ef5fb085d84713af32266a47bd357ce4821a",
+      "maxClinicalStage": "PHASE_1_2",
+      "drug": {
+        "id": "CHEMBL1208974",
+        "name": "SALACINOL",
+        "maximumClinicalStage": "PHASE_1_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "48de8695bf0939f7ceabeaa3b80fac36ca6488100f53c81c350e64c945d44365",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1200711",
+        "name": "OMEGA-3-ACID ETHYL ESTERS",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "490dacad676cdffda98fdbd3f0759f8106c22fb363af20cd4fd7469a808c0e15",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1762621",
+        "name": "BARDOXOLONE METHYL",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "4a7d025417a25371e08cd00d882e2195a3e089613549ca2d0553b9a77b8a1450",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1201497",
+        "name": "INSULIN GLARGINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "4abd0c1d426ef409e20d5ab662f29f56f64f60d3dbe449c08aeb91b2532eb612",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL4084119",
+        "name": "LIRAGLUTIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "4ae3c1b370010092a97d7a9ee94006530a2bccac6473599d849cb4312254d0a9",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL2018096",
+        "name": "IPRAGLIFLOZIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "4c896c7f1c57a4cbc91739462acc483677363d02676febb80cd9d39ee0f77030",
+      "maxClinicalStage": "PHASE_1_2",
+      "drug": {
+        "id": "CHEMBL3545318",
+        "name": "REXLEMESTROCEL-L",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Cell"
+      }
+    },
+    {
+      "id": "4d1060016f252cb3d6c4ec6010f4a4a72da0bcc41030e05bd1940da2d8ebf9e0",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL2147777",
+        "name": "TENELIGLIPTIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "4d25454a3c08dc64c935ed52b8c5ccd2bb61be5e6735d19ae916d7301b8ea409",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1491",
+        "name": "AMLODIPINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "4d494f2e95008554eaa8277174409baece05023e890b188386e1c3beb7828502",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL672",
+        "name": "FENOFIBRATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "4d94bf775b56e8f111fa8703970ba887e98115a282834c1817110c091b9e82bf",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL500468",
+        "name": "GHRELIN",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "4d9b3511afb87bd80727305a8895f92d88ed03e3c2597c417cdaf3f629f5454b",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL566315",
+        "name": "OBETICHOLIC ACID",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "4da8efe4bb923e72658ccbed8d69be862f50ab6a857c97fcc79e95d803872560",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL471498",
+        "name": "MITIGLINIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "4e14924148b4ded39f740c8877f682c806739670f20182e951426c2917d74155",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL4594244",
+        "name": "HYALURONATE SODIUM",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "4e274f4c3042951352676b71e93f8ca0cfbd1c8499e613f6fc7d1be1e768053c",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1516",
+        "name": "OLMESARTAN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "4f030a1a8a4a2a32fa403fda3e15abace99987191cefb541f4e7df4affea81df",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1201174",
+        "name": "SITAGLIPTIN PHOSPHATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "4f533c9ff446c8b790a33463bac4ca9458fc34d83a9c14428895690871bdbb58",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL15245",
+        "name": "YOHIMBINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "4f77a84e47929210f0eeae30d9de27073c6d604a2454b941b8e976bf08c250cd",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL2108569",
+        "name": "INSULIN PEGLISPRO",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "4f799092768a109c1ca943215625c56a53214b75cd9d5d777df775f023bbe926",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL5095115",
+        "name": "ECNOGLUTIDE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "4f8344710d8a0a77d6c790bfe8c1e3ff13b494e8e797cecc9f911cdd0745e1d8",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL2105711",
+        "name": "TOFOGLIFLOZIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "4fa1b9f34f440237f08a844c0133c47aaedaca7516d8ba19ce5015e5c2557ca6",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL3833353",
+        "name": "PRAMLINTIDE ACETATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "50e57a418eb1539922d2099326b4debb8869e091ff4a35aee01bb1df64c2f5d1",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1222250",
+        "name": "DEXTROSE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "513464173e20d0b6b0f10c1d9a74b33ad4ace78ee52d0ec1231539c9195eeca0",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL89598",
+        "name": "VIGABATRIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "5150e1061c9cc73e38bde6c73468ce55dc284c03131b9ed441efa94effbe484e",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL5314595",
+        "name": "ASPIRIN TRELAMINE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "515bc79a3e92fb7b484e08210eb9401b4360b394f008f934d305cc16e32350e4",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL494",
+        "name": "ILOPROST",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "5219161e3a8348df820a043c2de46af45ba5a95c3e87806ce6011a06f63c808a",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL181954",
+        "name": "NAVEGLITAZAR",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "5235e5c196df079fdea32cd4301bc27b03824c48378ca69da83389fa84cfb48d",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1467",
+        "name": "ALLOPURINOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "524dc3b0e266d64f91a54f79013ed82e23e897238bd268f6aa293ecd756f783e",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL295124",
+        "name": "BERBERINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "525e421bc6d60421010252463116034e6d1cb369e8412fd7c038442b9beba831",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1201560",
+        "name": "PEGINTERFERON ALFA-2A",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "52da10fb7b0d21d80acc765bf6963d5e053136b1ab69695fb131371b720bc204",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL223228",
+        "name": "EFAVIRENZ",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "5310f9e161c76c596f6a2ccaddf41cc55e38ac95b7a531edc9d0ca9d239b691f",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL4802178",
+        "name": "PF-04603629",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "53611b7d9b16fa4a23cf8d84c922cb07c84f934df9b1c51e2d082ceb2e8cea55",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1096",
+        "name": "AMLEXANOX",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "5398cde182f7ff8995ad43f7119aee11b52c36cecc9795dbb4c8fc332228b55d",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3617964",
+        "name": "ALVELESTAT",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "5413e0eeaf8fd7d8c13b367aa3e9f2c8d74438728cf562a94e28fda38560fc5a",
+      "maxClinicalStage": "EARLY_PHASE_1",
+      "drug": {
+        "id": "CHEMBL635",
+        "name": "PREDNISONE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "5476996ed96f8fd110b2dcd00325dbbb700407ed7335f8d9890628a2a4eb05ad",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3707347",
+        "name": "VERINURAD",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "56bfadb464163a07a3157236a3bce319d7b2094d07e53b71a26ddfe25cf0b875",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1201478",
+        "name": "POLYETHYLENE GLYCOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "5772b97059e3164579f69d283a5fb52e8c5d7550b24c65492f947819e804fcbd",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL8030",
+        "name": "TOLIMIDONE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "57843a3bc68666693fe9c1cad4517cfa8b4855500f59d938f2f6230658974340",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL6068487",
+        "name": "MACUPATIDE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "57a67dc953bbbf7abbcb828bc889b7aceb132605dcb2070c169529a3e3e0b68c",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL562668",
+        "name": "OTENABANT",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "57b84fd9ceda6feb896aac44e47a0088fff0e58b51d4944a8bfe253ec69375da",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297088",
+        "name": "CHLORHEXIDINE GLUCONATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "57ca3265df640370716e8c3e0bcd193fda1ecd121d455572caa8f694e8bf145a",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL187734",
+        "name": "TETRADECYLTHIOACETIC ACID",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "585f73a06774f156fd95088af4e29f8f9b027cb2f6d930555716d0a9045510f8",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1200511",
+        "name": "GONADORELIN ACETATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "5889556217111612173ea29a6d22e0682901a227adc934d547a17814549ee0b8",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2204263",
+        "name": "JNJ-41443532",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "58cb9e7cdb3ee2fbd61b2e4dcad4df506327e81b95c39866a41602ad6bd789a1",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL291962",
+        "name": "LEUCINE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "58e6cfdb0b67f9d75f04bf038e60b42ca3d10e9c61be7a0678ef4c23520bd61e",
+      "maxClinicalStage": "PRECLINICAL",
+      "drug": {
+        "id": "CHEMBL1193948",
+        "name": "AMIBEGRON",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "594ef6cd2fc7a2768bb9d850da1520650075b4080d2202f834da78bd389be504",
+      "maxClinicalStage": "EARLY_PHASE_1",
+      "drug": {
+        "id": "CHEMBL4650412",
+        "name": "OLESTRA",
+        "maximumClinicalStage": "EARLY_PHASE_1",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "5a468cb4091277744ed7b21ca7d6dc1d74d0b65efa7bb777dc623911176256b7",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL181",
+        "name": "DIAZOXIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "5a6d726f77d4ea77be38f54177847b06ec23c8b6a0dc5e1cd78e0ef4f2cbd0be",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297576",
+        "name": "EFINOPEGDUTIDE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "5a8500460d24e08fab482a35e08786aa855de1230abe6b5f246cff190a94758d",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1617",
+        "name": "RIFAXIMIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "5a985b22411b14ea28bd4c741317fbe30905195f073623d25c10109a7d1b319b",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL5314566",
+        "name": "VICASINABIN",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "5bb0614966aec5d0a0fe8853cda8291840a5a8958756ad77e95d8a837cde7a6d",
+      "maxClinicalStage": "EARLY_PHASE_1",
+      "drug": {
+        "id": "CHEMBL787",
+        "name": "MONTELUKAST",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "5c48330e708276529caae24569ac2d0611ad67cfdf3041ce22bcc099a6a4c5b9",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1201228",
+        "name": "CHROMIUM",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "5d13cd5ccb6da972e2b49a33980ca9fb5e638ac3deb649764d2b6e168ddc37db",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1236376",
+        "name": "COCARBOXYLASE",
+        "maximumClinicalStage": "UNKNOWN",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "5d7e8d6112c92a011c4d473fef07d62f6df515da0a045504f63cb174cbfc20d7",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL6068040",
+        "name": "ALENIGLIPRON",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "5d8ba4303a82fa2e419d04856401bcc50fc1ba41cf2b5fd67ec2e3384092236e",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL435",
+        "name": "HYDROCHLOROTHIAZIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "5eee9bedf4561f01b635875f35b851674b72f26e21b958e475e267203773ff0d",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1140",
+        "name": "NIACINAMIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "5fae15463b1a492e7734fff084a2a15a75ef292f71f636655201e5f76c531a7d",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL1522",
+        "name": "ESZOPICLONE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "60d56450115ad4e859c0896a0c0883772b0b592237c96510abf76831d9e1694d",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL4297658",
+        "name": "IPRAGLIFLOZIN L-PROLINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "611ac09b622ce022232dda3afdde6c775aa3af789362bb7764ebf443fe84e173",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1536",
+        "name": "ERGOCALCIFEROL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "6163b3a6d408900d414875601aaf702e46bd53e6af612cfb9a2d44c218683e7b",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1272",
+        "name": "REPAGLINIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "619ec82f7f2f496964892c195b42da76442dd28a5597a236d3425d04b0e4d532",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL4646510",
+        "name": "COFROGLIPTIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "62046ba86bc463c6783fd89e044b511f196c2fb405766496a2672d60e8ecd00a",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL2106191",
+        "name": "CALCIUM DOBESILATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "626eb9c83af73b8600f3758bf2324873d6e6e16cad579a95e7b35c7a4e6d2361",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL6068559",
+        "name": "RO-5027838",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "633809540138d55351ecf8664ea2838e5a9140141b64d9e247ba11738c5d4e55",
+      "maxClinicalStage": "PHASE_1_2",
+      "drug": {
+        "id": "CHEMBL224867",
+        "name": "TAUROCHOLIC ACID",
+        "maximumClinicalStage": "PHASE_1_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "6373188173aec23df90da600b6134cbc48bd48a708aa41a402d6e29440137612",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL3989695",
+        "name": "REGADENOSON",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "64e97dd356b85d4d2582d0d401c91bd7fd41d12e019feee4eeeb695b7ff6d397",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL193240",
+        "name": "ROFLUMILAST",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "64f98fc60e884de3811bcb0b4246dd7967df3e169eb1fdf91e7ac986362aefa3",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1201621",
+        "name": "SOMATROPIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "651c1813f36a2db1e21479c3311fb87bd5b85a4ed8fddd63acd8c38e54ccd767",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL645",
+        "name": "BISOPROLOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "66048a2dc9b82cc9de9fb7997b9931c243659c6c15c4fa12d1b0938a0937cece",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4457723",
+        "name": "BMS-741672",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "672c4102eda0920987e7b7a015ed017a5afd14ea0c61c86f0382a55cf7b9c055",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL1200501",
+        "name": "GOSERELIN ACETATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "6730159a177aa1777c3599d2c6b346de6450ece5ee04ddf23e05983fe30788e4",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL46740",
+        "name": "BAZEDOXIFENE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "67b66609b21e88e42a77d0179fdf19e394f0b83d4800f1b8a3bc19d56f67893b",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL41286",
+        "name": "DIACEREIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "67e41ff33f2a807e9139eff31d11028239730808fc7699e7c58b22f86fdebc3c",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1201834",
+        "name": "CANAKINUMAB",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Antibody"
+      }
+    },
+    {
+      "id": "68e5206500309045f735288a924f32ce28170b2a04b51bcc3f5a255455eede8f",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1201515",
+        "name": "PEGVISOMANT",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "6936fa7cde8f9409db9fd463e469f76f7dbb68763b4ebc4db4858599276b0eec",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL284906",
+        "name": "NICORANDIL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "6a06d2cf9efde655e55938d346d7cde4e7297df5cc70eabad001dc4a0f3bb077",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL5095267",
+        "name": "BEINAGLUTIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "6a1e6aa798667956d485d0bd54880723296c5f9bcb95838c761134a194bcd64a",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL204021",
+        "name": "DARAPLADIB",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "6a83ad942fbb1390c7e4d1569c639501972f16f406a1aacc8b52ff8dc27fa9ff",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL296306",
+        "name": "LACTULOSE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "6ab2b38fb2767d4b7a6632205a6f7ac2104ae20af8a8de3d922c5f4ebcf31e93",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297214",
+        "name": "PRALICIGUAT",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "6ab7331cf56eec8b44835ab9950dbe3f7bf90e0349281f1b8a0218db16fe107a",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL2109540",
+        "name": "ALIROCUMAB",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Antibody"
+      }
+    },
+    {
+      "id": "6b5bc40ea76ab6d88db8e900c7f91c3318a05bf45535f37473d07bcab0013721",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2153191",
+        "name": "AZD-4017",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "6c6bde056ee77fc3411985b33ed36a7272b8b30588e83c11ec3585ce7bfe2421",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL857",
+        "name": "BIOTIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "6c70ecf9778b8990f1a244b5e3ea1b5cd046ee6e0b232fef0656ad1a43293030",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL4802213",
+        "name": "PEGLOXENATIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "6cc9456093b3fbfb7c5d6492267965c83e6c2f0e12573366b519743fdbe0502a",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL6068241",
+        "name": "EFSUBAGLUTIDE ALFA",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "6cfb1274980dccfaa577ed729590656bb9121e3a0d6d1460a3edef1fdef4babe",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL4650349",
+        "name": "CHIGLITAZAR",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "6d4cd585030aed703dae875f20386d113fc69b95d0e9d1f62bccfc39f7fb97ba",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL5314983",
+        "name": "FRONIGLUTIDE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "6d630e5b549172e0e6a4bca6e2755d056d72054b827865dc68b96ab5166a0d43",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL91829",
+        "name": "RUBOXISTAURIN",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "6d731aa3a6ae043801337c371bac7c10980738cfd55f5fd74a5af0ed00abc520",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1095097",
+        "name": "EPLERENONE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "6d88f37693126126d045abe950d775ee4197f06a076e2a1baabbf60e453821c2",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1779710",
+        "name": "EVOGLIPTIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "6e4a4a96136d86cea488b610360b22c6fdfad6c5af7af930e2160c0ec44447dd",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL592054",
+        "name": "IMIGLITAZAR",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "6f6a28598c49899d6bd3d753b6c91fab53a4c33c1f719d726e072556c89b2e30",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL190461",
+        "name": "CANNABIDIOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "6f8e6739c9f5c703a73af1cea906a75875aa34a84fda0a2fd57f7b9d337b52e6",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL6068351",
+        "name": "ROTAVIRUS, LIVE ATTENUATED",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Vaccine component"
+      }
+    },
+    {
+      "id": "6fba515e5aaa84995117b824e0a8b02fb94fa4bdbfb5af50f70d25c46b280576",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL9194",
+        "name": "ATRASENTAN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "6fee01477c9a60a78106b803f428d4923abfacbce07943c1438a94ca6475c4da",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL5095142",
+        "name": "PEMVIDUTIDE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "6ff426360c313642688c4b07322c558fc4ec1ea1535c53c47aa6db510f482910",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1951143",
+        "name": "FIMASARTAN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "701096a5c8709ad930ce9096763a03468d58182057cb2d0d4a5e081dad8d1da2",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL5314955",
+        "name": "FIRUGLIPEL",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "708e225e5f6d4245654000e1899bf7ba8224ffa6129640d3ded94d87604501ca",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL5095485",
+        "name": "RETATRUTIDE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "70b405824be609833ceb362baa56f51c8c301e2359cefb971ddf1fa5350dcc46",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL414357",
+        "name": "EXENATIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "7171e5d3effd3a6e710e95851088beab7dd67e5fc03b7736773c41f0080931b9",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL5314704",
+        "name": "RILPARENCEL",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Cell"
+      }
+    },
+    {
+      "id": "722abb43230961276df272c194eed8625e71a81e841b4bb0c12c004d4b8a15da",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL508583",
+        "name": "TRODUSQUEMINE",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "7259c4e456be54fe6d3bb38950aa4f3b4c94ade7490796dad7aa4918b950666f",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL5314349",
+        "name": "SEVELAMER",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "728ede96cd24b64303a94cf4b571bea84b49077b78efd626552b629e743c754a",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL601",
+        "name": "AMINOLEVULINIC ACID",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "72a3218255962ff7bd32d819683d633ab01b0d52dfaaee9cc4c122f40f5594d7",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL4594217",
+        "name": "CANAGLIFLOZIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "72bb7f6e600b375720976fbb8e0be5bc33fb6888f4828b5327139390f750e65e",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2178573",
+        "name": "ILACIRNON",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "72f15f0e5814d64af93a523b2694d64f2f17d0891ed1e73614fe19ebca98aa21",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1643",
+        "name": "RIBAVIRIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "73013dd3bd9d6d199e7a74087d12cb4ee8cae4b8bdf28052a22f9a9428683c70",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4091374",
+        "name": "LANIFIBRANOR",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "73aeace05c966e68d93f9da3b117cbe0f8153c374c1af390a3e6787a61822425",
+      "maxClinicalStage": "PHASE_1_2",
+      "drug": {
+        "id": "CHEMBL1201574",
+        "name": "ONABOTULINUMTOXINA",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "747a504b59ec7ebc60b0c74d9fb408e1e8b8b4d79a4b1e0149b8ad53dba313b4",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL5095347",
+        "name": "INCB-13739",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "754901d5a664016ea8fa9b0dd988dce30183edb1b3e1971cdecc8f962f33f1d5",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL2107860",
+        "name": "TASPOGLUTIDE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "7550bb108a6f0b0ec3124944304ff07b103acca7fa6b099c297404dd488503c3",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1164729",
+        "name": "FEBUXOSTAT",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "75b3c2f1962baf8d2f6d9e5ceb637f44405ec9322a65fd832c76a02a3ad97d97",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL501259",
+        "name": "ERITORAN",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "762ca2ff0e1b78b3f4ca94a3a172350748391f1e8b4233e2f8584d30ad8bea0c",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL849",
+        "name": "TRICLOSAN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "76a38cb58878b6b7dfb43ea4a8edb8882215052dedfb301eb042a36264430f66",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3990804",
+        "name": "EDAGLITAZONE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "76aab7b6a0549cfbff8282a58c1bd3ae1beb578e62468a22a2c009b47941ed40",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL3780740",
+        "name": "LOBEGLITAZONE SULFATE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "77e5268bb369e37306d8bdce562007e076aefb718fca8b139f106b0c0e8bd870",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL4068611",
+        "name": "RELACORILANT",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "782e089426c6989722617be4e896578f02c6a4bdc5eaca5ab070723577ce6443",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL5095357",
+        "name": "INSULIN EFSITORA ALFA",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "7845fa77585f6e2032b692b3fec9f94ab7581e3fe40b981341abfdffaf82e95c",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL367149",
+        "name": "DOCONEXENT",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "787892d060c2b1defc3406a110641d94b9f9b21a0b60f5aa8bcdf6697430bbc5",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1528",
+        "name": "SODIUM FLUORIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "795c416141f67c5422a1a4b712aa7e7fc125a56edaed02659895a0ed29e66869",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2165620",
+        "name": "PF-04991532",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "797dca01ba0423463a73be176b6be1e6177caf6f667606733fe28b1dcb7a1eb7",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL398435",
+        "name": "TICAGRELOR",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "7999a7a88e3cc37d6e0e7eaf7ee88fa5a6a16909b83110ee3aa413ea93ec892d",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL997",
+        "name": "IBANDRONIC ACID",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "799b43588fbac0d4cd4c3f1a898059dc739102900fee922c09472aa1dfc322c5",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL5409389",
+        "name": "NT-0796",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "79a7709735d50e047327798addd2b180e3634f00539153e16cbd165ea9cdb348",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2109653",
+        "name": "BERMEKIMAB",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Antibody"
+      }
+    },
+    {
+      "id": "79f2e77320761f600afe359ac2fc468152debd13f5be6ac43b57fb673aeb245f",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL155886",
+        "name": "CERAMIDE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "79f3d698d3bf6bbcb241f5546a49511cb7432d7d73d898506562e1e9734b320f",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1269258",
+        "name": "CE-326597",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "7a8e402557a4071bf89a4a1149dbd48df32414a69ade9267832a1c240cb9a0e0",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1201290",
+        "name": "POTASSIUM",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "7ac93ca069c5f91f38d4aa7115b68f715840da065c8e24c312ec58f9465eb948",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL2181927",
+        "name": "FINERENONE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "7b5b790e53f9d4a14c47d72f5ba2506b20bce8aa7b4bf981246715fbe49c49fb",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL2105754",
+        "name": "TRELAGLIPTIN SUCCINATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "7b70cfeb0e99306cfc832f073547cc181ba9f3f2d98e3130dd2bce318108de0f",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL154111",
+        "name": "SALSALATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "7c4ddf04e285a1cf2f9269bfeb5b85f3b617bff45a26997db9df7557ee407480",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2381848",
+        "name": "PF-06291874",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "7c676d1ddd0e0d0b24181b906e1ce07da75197eed64c3b31d2d869b69b8ef84f",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4650495",
+        "name": "PEGSEBRENATIDE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "7d6a4fee08f045a37c9359736b8c405a68e5638061bc9259e00966d38079d137",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3707351",
+        "name": "ADOMEGLIVANT",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "7d7d4c935fbbcdbfe18787190d86d86b40423ee02697c3132115dd9af3e59c7b",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL227529",
+        "name": "ALOGLIPTIN BENZOATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "7dc9f7724e39863bcc34e37365b82256bfa15510239e2b3090030d9fccbbc607",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL490029",
+        "name": "MK-0533",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "7e06b48d81733378c858ff1a8707c6fd836266b4fbd705a3b4d2f0262fe9c5be",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL4650218",
+        "name": "DANUGLIPRON TROMETHAMINE",
+        "maximumClinicalStage": "UNKNOWN",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "7e06d34edb798db4a79918bbf48e11fb49955841ed70a27c536f6e61e571cf55",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1201651",
+        "name": "PROTAMINE SULFATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "7e82acc65069c9748a289dd887c469e86ee4823dd71a29e08c7fc602d126f898",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1508",
+        "name": "ESCITALOPRAM",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "7f2659d6d0f93f0d006cba133c6d57607f840f9b19121b94acb4efe1446741ae",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1215",
+        "name": "PHENYLEPHRINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "7fd9f18531837c6424c37ac1df82f3526c3d8ad4e6e837c32af03d7853cdc889",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL142703",
+        "name": "VILDAGLIPTIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "807097515d7afde1060160a07aeed4c8f0ddd5a8cb4c49e5ea6063d581c2b194",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL667",
+        "name": "ACETYLCHOLINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "8073a0d69e69ed04fb9903716afc3ee294e596b10f80f03a3d27f2684495d2ff",
+      "maxClinicalStage": "PHASE_1_2",
+      "drug": {
+        "id": "CHEMBL1560",
+        "name": "CAPTOPRIL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "80d17bb34ca2052ff7f8e88acb61bf52f91123ff6256991d05705d645554293b",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL3703921",
+        "name": "ENAVOGLIFLOZIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "827eff73a200b62b90744621e3f64c51df9feaabe2e0f9bb35678201ee4bd7b0",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL2107869",
+        "name": "INSULIN DEGLUDEC",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "82a087034ba90753b5d5bbc895e2e55a820249dbf18e489b596b071269dfeb69",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1201545",
+        "name": "INSULIN SUSP ISOPHANE BEEF",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "82ad00b2ee68c1f84c3b7eaff63c6c24b07faf936651fba4d191245d6460f001",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL111",
+        "name": "RIMONABANT",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "8330af5fe94badc7daf9243182ac58151d1c3fde3e079e90c4632a04914a1fa8",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL2447938",
+        "name": "OZONE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "834bcccc91ba700bfba076772f96f8e30b45461330ea10901f01425aefa9c477",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL107",
+        "name": "COLCHICINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "83b80382047ae83cb32787d40437c83006f8b17ed63e0f1e73fba7f30b2aaed0",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4303545",
+        "name": "SB-756050",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "840e6b57655a3a435a6a575e66098e2d33d892028daaabeb3932612fcafc0326",
+      "maxClinicalStage": "EARLY_PHASE_1",
+      "drug": {
+        "id": "CHEMBL945",
+        "name": "AMILORIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "8445c3fb2abc687b4faf36aa150925e8e7b691294b86360fb976b20768445fc9",
+      "maxClinicalStage": "EARLY_PHASE_1",
+      "drug": {
+        "id": "CHEMBL389621",
+        "name": "HYDROCORTISONE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "84541efe70d8444ca2936cc76296ed88b7a49a28c386575d670395ce39fbbfbc",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL52440",
+        "name": "DEXTROMETHORPHAN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "845b38749df9812e5f2a6bb1fedd476d7cd21dce52cf5e71541fc3d0a239e531",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL4297404",
+        "name": "MK-0767",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "847dbf48d68da5d5549a0837fc16a32ada338c061e8b616e386c2ee37d497891",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL2107910",
+        "name": "OLIVE OIL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "84bea0351796603cd1c381b4b435f3da619e903e55ddd74ec0103fb1cbf546ec",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL5314385",
+        "name": "CP-778875",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "84d47c0591b9cafba9d68f871be99c0446aa1cce8c36877624954bae5f84ae54",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL198362",
+        "name": "RIVAROXABAN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "84e785caf95aaf2dae09ac275e9211f38d4897da7128db8748614db75a052bad",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1703",
+        "name": "METFORMIN HYDROCHLORIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "84f9deb9c1f1d24f585fd53843de8298240cc84a07ab94d961f4f59392c6d193",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL5314448",
+        "name": "XELAGLIFAM",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "8538b0b0d125f46a809c5d1d4525f1e2a4726255e6548f8500b6e6755715fa52",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3359265",
+        "name": "PF-05175157",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "85b23b5b1e548093340dc551eb276037a21984695c44da8bd42836076d4dff58",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1401",
+        "name": "NITAZOXANIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "85f23a915d74338b4665d431fdd41a93d1be0cafeeb8eb33c646c430183f7d36",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL29411",
+        "name": "THYMOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "85f26f1f194014e7962880d78d040a97e7979b273a46a315b593b5fd38e346b1",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1650443",
+        "name": "TRELAGLIPTIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "86af18ea5d778db15394c26db0d65c48caae1d98e6da7a9249a63cef393fedb3",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL412262",
+        "name": "IBIPINABANT",
+        "maximumClinicalStage": "PHASE_2_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "87157c528d2775f239ef23a736af375739f1a4dca9c1e6eb9aa410f9fdafbc05",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL19019",
+        "name": "NALTREXONE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "87279f5ee13252b8623599510d91c9208756dacadbe95354fbe64bc9fbbc931f",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL374385",
+        "name": "NCX-4016",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "87b7cb3144c60815f82ecddf6f1d0ae9cc8f6cd41eb9e3546c81bb74177db8bf",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL5314631",
+        "name": "LOTIGLIPRON",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "87f94ce6817b1f0611fa5486b843f9e262b0b5602e2d0b323496058f97d41ac0",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3260505",
+        "name": "MBX-2982",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "885fd2ee32aa1af9dd6f7489167192323d832e00dbd6b202c44ff76ec8ede177",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL957",
+        "name": "BOSENTAN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "88767118b6ba77c84c33c2b75ae6cd3f465ffb5a066c6f2c0c7888d56fd45c09",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL571",
+        "name": "KETOPROFEN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "88f97fb3ec9dd095ad2f1d4a040671f14ae15da9e947deb4a13cfc6d6d3241c4",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1201087",
+        "name": "CABERGOLINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "896793aa3006d4cb03517342ce182367254c07cfefcdf140673ab5cbdb2777a6",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL360328",
+        "name": "LORCASERIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "89c8d6e6cc88c8f45fb29dfbf794ead909ab1fcf912b21bab10a3de6deabde5b",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297430",
+        "name": "BESIGLIPTIN TOSYLATE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "8a3696863b70c0a7b0b71da6469fd02bddbedab2ced43f88ca966f9e299a55b9",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1232583",
+        "name": "INDEGLITAZAR",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "8a91bcbd11ee7e199a8ae334bdd4e66e34d40266f7ecd34f9b1db6cbb197eeb7",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL578",
+        "name": "ENALAPRIL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "8ae55352856106b0098e6ce42e4c011148fe67c331d9c0039ca0fd9eb41c898c",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1464",
+        "name": "WARFARIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "8b084334b617b5706154b416885e8e07d317595581431e35a81652d638fa7a1d",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL5314402",
+        "name": "TC-6987",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "8b1223c9af56ff52a4603bacc2c591f65124974a5a54075e5287474ee76707d3",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1481",
+        "name": "GLIMEPIRIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "8bfccbc2d5d143a14cd13823c69a7ece3ff838f35bc0e2a9aeddd7961e794584",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL279260",
+        "name": "RAFABEGRON",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "8c1717088eb7647b4bc7e8d5b94e2dfde924207a9e1bb0643f9399fb995b128f",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1201716",
+        "name": "MECASERMIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "8c2c32a6fdaa5e4cb20d841c015699c2499d5d672835b1e50df3900addfbdbb7",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL4802169",
+        "name": "CAGRILINTIDE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "8c3b9d8c4723fdf309d266ad400b41a57d7cf1de5d5fda4cdbe4e3c14a17978b",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL493",
+        "name": "BROMOCRIPTINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "8d6e3b7d4e44561a7f2028243313e791e5ea4e1a231ca61975febe4ce0c1fff3",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL499",
+        "name": "TIMOLOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "8d78b46700e94d5e7851acf6bb68d29aa5fdcbd9f19d0a125c7c47cd50440d19",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL3707365",
+        "name": "BEMIPARIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Oligosaccharide"
+      }
+    },
+    {
+      "id": "8d9fbe4759c3536f6e21de90c209a57fbaed9aee77b51cda99b5228d75c69f1a",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL19",
+        "name": "METHAZOLAMIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "8e2f2447aa6bf5fe655b758c90c5bcd032c9f143284ff8b9ee346635eec9f6d1",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL4297508",
+        "name": "DORZAGLIATIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "90b5b5221e87f2610d4535a3065a746b3d8329dc5667a75acaef04e0c78a1554",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2104984",
+        "name": "SODELGLITAZAR",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "90f286fd5c2954f131aeccd506760802dee10a5ff66ea301a448d3895d06143d",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL5095262",
+        "name": "CADISEGLIATIN",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "910072f5c323f9641b0256f60dedea7d155f3499f577b9783c33fe264a4e3d98",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3989943",
+        "name": "DAPANSUTRILE",
+        "maximumClinicalStage": "PHASE_2_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "918bb5cd9019e8a8d52ea51150dac1025f1a37f36b7554973e9e1961c601a04b",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL5314949",
+        "name": "ATIGLIFLOZIN",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "923c4a3230ace5a7236853c712a3621ecb373a6b629f986954f4be6c8c51c29f",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297302",
+        "name": "MK-0941",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "9263247543b868a7ec8a6961e35be715d19290ce49e8b647db1e827d79403841",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL429844",
+        "name": "ORE-1001",
+        "maximumClinicalStage": "PHASE_1_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "92e045a07417fb109d89c4bc70f302d112f95e81ba02c19d4fa0a20a4885dda5",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1201473",
+        "name": "COLESEVELAM HYDROCHLORIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "931dc05cc59a625655b23685a255cccf75a0ab690ca30ad06582307ee4c63443",
+      "maxClinicalStage": "PHASE_1_2",
+      "drug": {
+        "id": "CHEMBL438497",
+        "name": "NICOTINAMIDE RIBOSIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "9477b292dc1cfa59770c4649ccbfbd2e9ffff2ee88fda9c080d6d2117f8664a2",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL5219660",
+        "name": "JT-001",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "9562b3d4a956d7bd602f3f000de322fbad19977354b6f787b0422f54b1084d9b",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1502",
+        "name": "PANTOPRAZOLE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "95c37ed9cf1bc608a6fec07f3ddfedc3da9c0ae51f963f9918141f10d3a28d86",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL6068617",
+        "name": "MEDI-7219",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "95e7a2fbc15a55d6d21126d3f6c9873009b108a144e5cf939bcc0c6850739436",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1431",
+        "name": "METFORMIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "967733d3eb4c42e60881e08bf8475209c644941a12c1e8653effacf458906a1c",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL2108027",
+        "name": "DULAGLUTIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "9897a36b04e3254f5d0c3bfbf014e5c4d792ffe3a204476174af37913c39d719",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL2107830",
+        "name": "EMPAGLIFLOZIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "98c654f50845227013cce49ce5e649c2a4a24eb50b17a8d89dcf5a9f3bc545bb",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4298075",
+        "name": "PROPOLIS WAX",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "98dd23f6de185a3d42814f8383d295722137aab4cb84451b34b4b982ac62fe73",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL812",
+        "name": "PYRIDOSTIGMINE BROMIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "99ad3a9dc33f0bc60e8565006f2e52f139342f5fee3ce3ca61324a0a69d738fe",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL429910",
+        "name": "DAPAGLIFLOZIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "9a12e44b5fef37a84ca6e21fd76e2de4251c01097f7663922753521f3caeaad4",
+      "maxClinicalStage": "PHASE_1_2",
+      "drug": {
+        "id": "CHEMBL443728",
+        "name": "SODIUM TAUROCHOLATE",
+        "maximumClinicalStage": "PHASE_1_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "9a50664be8ad829f6176af87a0431982bbea434e395620cd7ea361ed6478cbf0",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL2108545",
+        "name": "ORGOTEIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "9a9d3e9a81193583f1f227d8ee946f38fe05f6daab6005868629a217d4759899",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1201496",
+        "name": "INSULIN ASPART",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "9aa7bf18a105522aab0c6b7a9eabb669ef97e8e6c3fff9fa74f1b338a8db2b61",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL1835919",
+        "name": "PF-04620110",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "9abd1c01d65e44a0f56f8498445c91434a79b2dc9509978856360d6e3026d76d",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL501174",
+        "name": "LYCOPENE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "9ad89805fcea1a6a68e46558b6b7ebd3bb757d4f7739d74c239b592ac560b2c9",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL409",
+        "name": "BICALUTAMIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "9d8ca6613deb35f5f3e6f8a6ea46943b88aab03a5a8ea0ca1988eba91c4b8c92",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL2048484",
+        "name": "CANAGLIFLOZIN ANHYDROUS",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "9da339f19838aa614630b3ebf8919df0e224d52e76141ec4aa8f68efe49ff60a",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL4297909",
+        "name": "FAZPILODEMAB",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Antibody"
+      }
+    },
+    {
+      "id": "9e47b4042eaad8167552e86e5a2d495f07b6b15c55a078723c7d5f6f3b076eb6",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL4297431",
+        "name": "HENAGLIFLOZIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "9fb47856480e885a7319001836f1a59119513f62aae71e84e86e9d3c69b71d08",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL82202",
+        "name": "PYRIDOXAL PHOSPHATE ANHYDROUS",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "a17699a8fd08b0aec0fee4be353c9dabec5ca43ef79dcc74c961ffb4f9c36eb2",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL5314744",
+        "name": "GULGAFAFUSP ALFA",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "a1847462f55fea6ea3184c2f424316dc4a33430ecec506b76bd8b1fc00694e48",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL240597",
+        "name": "CHENODIOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "a1b42c79f209c04e44c6cb92e79186803bdf4ca30440eb3b9f947f641c569fd1",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1767408",
+        "name": "DIQUAFOSOL TETRASODIUM",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "a1d72a271c8d580e0bf03e76ea3c51dbf25fdd06c340b826bff721c0a598bfcc",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL139835",
+        "name": "CYPROTERONE ACETATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "a20f685485ca65f803ec162d8603f3a90b70f2f26a667ad9a06c503248669f73",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL314691",
+        "name": "BQ-123",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "a2cd7e094412c41c8d5e74ca5613206668b44ed7161603ad32f95151eaba4a45",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL220492",
+        "name": "TOPIRAMATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "a334c20bd6d02d7b63746fe500396a68b2f258003c67ac4d69ca45eec041d8a9",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL3915620",
+        "name": "LY2881835",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "a3d4203ccf44396026cbcc649824663dc17608ee80e4fd5253656ee87fcd532c",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL2108506",
+        "name": "INTERFERON ALFA",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "a436fc969a68ce54c90fc7bada579a707eaee141254a1b84da104a10209bfba2",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1556",
+        "name": "INOSINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "a45bb65ae29bf1ca7dee43fc63adc1a52d1389894cb820c0f05f33534e6bf7f8",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2110731",
+        "name": "TOFOGLIFLOZIN ANHYDROUS",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "a4b3c2191c6cc2a9743a858e2e7dd2b90d738a184563cce6a76c6ca8e529b402",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1200667",
+        "name": "ENCLOMIPHENE CITRATE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "a51da327dcde1c7baf0db37ab2021debc2d3c04bfd8e352e2f1013193fceaab5",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL782",
+        "name": "TOLBUTAMIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "a532c5b8f2b65a19cd5ed353b345b17d78e2586039bded5fc96b7fca238c140f",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1938870",
+        "name": "MK-8245",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "a5f877647bd0965e4269208bb94f13383d3515716186e46d7d8d20664b2c8c2a",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1201538",
+        "name": "INSULIN LISPRO",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "a6212239799fe05d6bb8bad79e3289a6255ef3bcb82bdef0db40d4294374f687",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL5095182",
+        "name": "GLOBALAGLIATIN HYDROCHLORIDE",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "a70b79926c0870438caf2d76a40bcb4cc2834a3f16369414ae86be8046eb78c9",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL2359370",
+        "name": "MECOBALAMIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "a72ee607df6916124a13bb506cc7d2fa190efe32558e2eba0d69f63685649f63",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2104988",
+        "name": "TIPELUKAST",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "a7babf85ff7fd3db6014c3f479e522e524249c3a35e1a45385ba34cb792f57be",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2219536",
+        "name": "MIPOMERSEN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Oligonucleotide"
+      }
+    },
+    {
+      "id": "a7e13daec8ff36d130f63cf55f1e20892641f04978279ec71fb9ab651679f839",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3545305",
+        "name": "CIBINETIDE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "a8aa6a8fd421ce260d6ebe47d25dc8e72a09f577355841f828d5e37d666a0914",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL2109092",
+        "name": "EPOETIN BETA",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "a9080e087dd224d95009d5d41b20adb92a835857ab0bbfcb34ad850b5338e15c",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL4802179",
+        "name": "PHYSIONEAL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "a97d5791d543067709b00a1e8221cdff53b9c0c5319af8fbc97f792b89a5f71f",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL106",
+        "name": "FLUCONAZOLE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "a9b1049149e600ae26d4aae3b8e65535117567d1d0917fc2254611a6c0834e5e",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL35",
+        "name": "FUROSEMIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "a9e98770c35a73eea33d4c6ced47186109e02ad0be23b8f98e855a8482ffdd9e",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL3287218",
+        "name": "PF-5190457",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "aa05a8c348217afedc7240b35da8cfb60fa54d5c171b3c9e429d8f01e082a202",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL5095358",
+        "name": "MAZDUTIDE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "aa150a5771f3aeff78b2c0ad3b61e37405709c4e28805c697ff4f10fb9ca07b3",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1201539",
+        "name": "INSULIN PORK",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "aa5bcd06535346a22f3c8709aa50a190a4c39ad4aa3efdd37a6a9dddd1d745da",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL573",
+        "name": "NIACIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "aaa2c58a50b78c190954ff85b5699edcfaf03445d16bfee4b3ca1e0f5fecedca",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL4297284",
+        "name": "BEZISTERIM",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "aaa7f563a80d4e60c8707de73bec94f012f2f74b256e6a08ce778f9f6d79595b",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1933349",
+        "name": "MK-0893",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "ab1040dcfa71f6bd88ae8587cabd7af0bd3c871f71e7162a7041b82d39fb1e26",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL4297965",
+        "name": "GSK-1614235",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "ab21b2ceb234702fc72256527904bb81fa356909c05fae449029c6eab1070a8d",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1236183",
+        "name": "TAGATOSE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "ab7bf9fd6449916291407d17e5b5a1a1a573aaf70115eafa24487d241c27d337",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1201631",
+        "name": "INSULIN HUMAN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "ab94dff5b57d457012ac463da2dfc438855fd9771ff6df835d983b607aaeebab",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1240772",
+        "name": "GLP-1",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "abc32fa341d6edca1e49941476ae70728904ff124c049e9d35ba7a0ff29d72eb",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL595",
+        "name": "PIOGLITAZONE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "ac2b5fe39812466cd63ae3578116eda21a0511ca5f0cf9c14cb3d2021ccfc9c1",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2165615",
+        "name": "NERIGLIATIN",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "ad465f2f0a28225beefb84d86ba568cf8d5537d5f278147268d786fd40a16348",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL2108463",
+        "name": "GARLIC",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "ad4ecf57951314b99e71613aa02776c545c70a3dac47f343a44715ba7cfb2e68",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1276308",
+        "name": "MIFEPRISTONE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "adbd1e6ee3b13b7447b22be40d77bb726f1dd6cb900d901402e5b34eca0a353d",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL9509",
+        "name": "SILIBININ",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "add96a3800be61783165e411bbf043967a96977daa79706edfbd6ae1ce2eed6f",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL427216",
+        "name": "GLICLAZIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "ae61bcdd67886eb78ca091d11d1442cc91ac8a640be230fcb6a1ca5ee2b5768d",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL5095242",
+        "name": "NINERAFAXSTAT",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "ae7f2d1837833e8a40396e1609a4fff7ae2af8bd765cd37810c5ae9e9ea65eaa",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL146624",
+        "name": "MITOGLITAZONE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "aeab9dfa7ddd89b653e9c187329e522fb3f39195d7acdecbc0b6a236b03cc0a4",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL222813",
+        "name": "ZANAMIVIR",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "aefb44f0d8057c57031f96ac28021441b6f9b6d990d94fec52946cc9532ef0fc",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL165",
+        "name": "RESVERATROL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "afcdbd94ce21d9135d43a281ac5a99a2aefd18b223dea65115abe8fbcaa782f8",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL1177",
+        "name": "PEMOLINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b0617863ff81e9fd7034b13f154dddd7bc70723057b480bf805e93dd1e2a0629",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL5314971",
+        "name": "MENAQUINONE 6",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b0b6412c0800dde301115774679fbdfc937dfa26978cac657706f444e242b645",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1200622",
+        "name": "PARICALCITOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b1249eb5fef610bff13b16006939cf6eea4165b6d3ff729324ffe29679653f25",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL5314895",
+        "name": "VISEPEGENATIDE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "b1669a6e33d586b0fd5fdddab41d58dca1b4acb5c2fee1115b3346b25b9b99eb",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL2108924",
+        "name": "CINNAMON",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "b222a9e95ee29d162683d746401a4f54529aca9ea27eaa1cd5f99e6d67138b36",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL2108964",
+        "name": "INSULIN, ISOPHANE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "b27b51dedefd3e2fe15d26f03e825c13644cac4225650a97712eced4c95b8fc3",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL691",
+        "name": "ETHINYL ESTRADIOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b2ad50170c786a21a4df509a74805e08ba10578f083737fa34319347ff883351",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL779",
+        "name": "TADALAFIL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b3563e1748253470f1a51710d6d95ca8e964fda8e1899a224701fb582199067d",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL995",
+        "name": "LOSARTAN POTASSIUM",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b37d89795d88e0c2b55812c057971a61442c95e5d020cb211b3b800a23e2aeb3",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL118",
+        "name": "CELECOXIB",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b3d9502d5d7e4e048d7bb06ec73fcaf9064b1671ae25b6f532b31bc0ebf9614c",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL526",
+        "name": "PROPOFOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b418217a04cff4721b38fa64953a343e29ca8195e02723cf32ab0a58353201e4",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL3989578",
+        "name": "ENGLITAZONE SODIUM",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b4209f7e7e90bd463de9cac87484a5c5e2f15386ff79f062b810308084d83de3",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3707395",
+        "name": "ELAFIBRANOR",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b46406ac8fef9ec41d8c54d1419fb0dbe7ef41f459e742f3c8093454bdf9788d",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297625",
+        "name": "LICOGLIFLOZIN",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b48202cea45a1672d089cf4bdea719fa53cff54ab571e64046ac683ad71054ea",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL569766",
+        "name": "CHEMBL569766",
+        "maximumClinicalStage": "PHASE_2_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b51087a6d6d8c738a77c7eda551cad8b804232893e024d6edf2731e603f5d5be",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL2103745",
+        "name": "SAXAGLIPTIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b52c6e5217dc6455717da75a66510144de4f69ce44c43179030a32db757e9a66",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL2028661",
+        "name": "AZILSARTAN MEDOXOMIL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b5a1ca6e778d222fe6306612ea7a903e1875bc8a04b2a07ec1c40f7611d09c13",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1042",
+        "name": "CHOLECALCIFEROL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b5a9dd9ead703358d8946d7833a2ab248e0aa6ae76cf987e2dd605d0a3ab9200",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL186179",
+        "name": "MURAGLITAZAR",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b5dcab9c50f4f03c6a34e99c5983f2dee6c19b63df7c31146ed4a76adc7afdac",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL3338194",
+        "name": "BMS-903452",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b5faeee423cbcfe39a9afd7c678476d73f12bdb83a1098b3d52d243fee8d890f",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL2103802",
+        "name": "DAPAGLIFLOZIN PROPANEDIOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b6f4ce96e900c2b071f45517065ed3353e7645a35f32d04128188c20c13d8fe1",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL426559",
+        "name": "LAROPIPRANT",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b7697a1e6c1e60a4c98d9609de0a64d7e8a34b97893829c9dd5af22ce4a39b3e",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1201472",
+        "name": "ICODEXTRIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "b76b008441ded47ae5ee0a62a9e07ea18def8a84b4e09e8f1606128ed4d52731",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4298197",
+        "name": "VUPANORSEN",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Oligonucleotide"
+      }
+    },
+    {
+      "id": "b79055d5b5726c66728637345d1586d5bdf774154f72a692753cd579de131575",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL545",
+        "name": "ALCOHOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b798d692ee332076d831b23298a113513a66a6cc5ac9fdbedb9a5d1fd4b0348e",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL3989727",
+        "name": "VITAMIN E",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "b840d8997c9a9a74e7d4b2f8d6255778d88ba55ce46d4e9cc6c7d1a83ac45c71",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL783",
+        "name": "NATEGLINIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b844a88f31aa3e4fb1754f2c3f01de3a7fefdae87faba04be53125191068bd09",
+      "maxClinicalStage": "PHASE_1_2",
+      "drug": {
+        "id": "CHEMBL4298213",
+        "name": "VOLAGIDEMAB",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Antibody"
+      }
+    },
+    {
+      "id": "b886ef46c6ec58978f23d7987ba66448b4d68bd353d66dd62643a4c06b492025",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL4297949",
+        "name": "AVEXITIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "b8cb241d9d049e71fcb131cf2b9fd49d4d49e550562ea3152b84792895e9b17f",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1236924",
+        "name": "INT131",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "b8fa5a846ba8890c90e086b3c1c8a526f4a66acedf477b5ace7d2cbb63326528",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL33864",
+        "name": "LIPOIC ACID, ALPHA",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "ba5d8486899cabfb0a862ed14575444e85c6c4d54430bc408275b2766d7ceebe",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2107920",
+        "name": "OX BILE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "bc1dff752790b1198ce0ec75560ebc0bb7143d72ce03f0f29efedfb3cbdf24d1",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL2106618",
+        "name": "GLISOXEPIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "bc24fab316936642d3f843d7348698bbe7cad3bb02d7fe541246cac532d87463",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3545393",
+        "name": "XL550",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "bc2bf4fe5c06e9b8f644f1538e2256ba790a3581f734a173c6f169aa0cbb3d85",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL25",
+        "name": "ASPIRIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "bc6f94652d0064c55ba8268cd48405bd4d6407a6f2a092b62814ed5054ad0bb1",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL489095",
+        "name": "CAMICINAL",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "bce2826d8489bf236ddce61d4765d830ba2cb1f96354eb3d2ec25200f557c23c",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL113",
+        "name": "CAFFEINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "bd023f4934c30073232e0a651a01657e1d57154f1b096f92caff199aab2dcfbd",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1639",
+        "name": "ALISKIREN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "bd2543c6305f395cb89bfdca3165ef9d4b4b2d67672b7e5ae263f7f80a624898",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL3185022",
+        "name": "CHROMIUM PICOLINATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "bf93b72e1ab81db9acf76c955ff906de7b8b9b15af9273ef87d1499ce3a43f79",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL5315049",
+        "name": "SITAGLIPTIN FUMARATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "bff4a574da731ad63fc0d1ce692bbd2b0dc5eb3350708517472d49ccd47a2d1f",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1082462",
+        "name": "DBPR-108",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "c01e81bb365a84df775bef6b157ecf961b2f938078cff339ddeb9d780e1eda0b",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL83626",
+        "name": "SUCCINOBUCOL",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "c05bec6d9c7cfaeee6cbbdca2120d7b3f662dfbd25fb00079bebb49ba3de31d0",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL189568",
+        "name": "BULOXIBUTID",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "c130deaf13a37e68e0b1aace3eb3f05a64326cfef151b865f57080560b6214ff",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1574",
+        "name": "PHENTERMINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "c14306c3ad1b40db18243b086f7fe3e650783c0641408d9198f92913bcb8c3c3",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL498",
+        "name": "CHLORPROPAMIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "c2215ae345d3779ca9e42e2b163cb87b5a8fa83cb4864681d040bc881a6eb9d6",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL465",
+        "name": "DRONABINOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "c27163c1bc3861df3c61bbe855370b550c477b91ccb955c9eb2115ccd575be35",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL3137301",
+        "name": "SACUBITRIL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "c3161752ff9e4b6512b6c548b8483b0380dcef5c22a691704484a973b50b134b",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL5315054",
+        "name": "ERTUGLIFLOZIN PIDOLATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "c3faf79e99b3a15ea65855451cb0271c94bc93b9d4cf7e692237d9e187def9e7",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1753",
+        "name": "CLINDAMYCIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "c438ac93c4a7e5c99aa23e3b9e12e7b12083d95cd54f0462df5a8a3db1aa86f1",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL220360",
+        "name": "TARANABANT",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "c49c88ef7420c43c61f6592086f835351c0332b58bddf91a01ebdce15cf0d09b",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL471737",
+        "name": "IVABRADINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "c50c3dcb75b84667f14efb9a39e1d8528aac1ea36e12d11329e7d40e38c0b578",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL5072532",
+        "name": "BMS-820132",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "c600d35f2efff159b5c8a5e736acb8150f477c3e1b2e4a0b677690fcaab84b11",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL483254",
+        "name": "PANOBINOSTAT",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "c7cd56d7f66fff9e966bf8d2c0a8cefccd729770aa2207aa5d4c52b3b2d2a49c",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL12089",
+        "name": "BERBERINE CHLORIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "c8a6c602159e12a6947fcef70a9448dbe7eb652b9d7ccbb139e67eb3b776d01a",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL57242",
+        "name": "AZILSARTAN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "c91b1a29d5bddb6a452923433aa1008d33bb6fcd3ffa6b8c0af493286be872b3",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL282686",
+        "name": "TESAGLITAZAR",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "c99a680ea96bd3866da85daa95e1872f37ed8951a683d025ae71178da8ab78d0",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL4297535",
+        "name": "FISH OIL TRIGLYCERIDES",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "c9e4326d1b495f066be4d951f043caa6396ba17770fe37b2d7141a7bfa877591",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4207852",
+        "name": "MIZACORAT",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "ca9b0105326ae62f1f03a5837ee904e3396563c52a7bbe53f1ab2ea1699d3560",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1201743",
+        "name": "SAXAGLIPTIN HYDROCHLORIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "cc5caca408416609b00d928d3869e6079d53fa1a057482b59a6f3599fa7b2090",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1551",
+        "name": "URSODIOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "cc94c40dd8c83c27c3a359c5a52053c3895c56d94ddbd37e37752e9ba19adc99",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL1476022",
+        "name": "NOMEGESTROL ACETATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "ccc2a7e656f4a76953e50f2d850f9a42cee24ec9f7ea4eac9128aadf033810f2",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1933350",
+        "name": "MK-3577",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "cd6ed809d8ca15e731e2d55fd006189d24772be0e311fb16151081c20e6668bc",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297618",
+        "name": "GRANOTAPIDE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "cd882d440bc4a860d84513f66ba72917fb2781d8a5eae999a94b1dc7844ab201",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1504",
+        "name": "TRIAMCINOLONE ACETONIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "ce2dac1ac682cbf6d6eb156e29ce27c6bbdc53c11a2f855aac1ef4bd73915361",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL1215331",
+        "name": "PF-03882845",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "ce9c85b4d0f5bb6842ada4b69ed62ab9af9d6ccb668b11080e18b36a4cdcaed2",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL267476",
+        "name": "LINOLEIC ACID",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "cfb6a1ce320eba3379c0878960ab9e6ceecd1cff87d7841516fa184b26338e08",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL4446782",
+        "name": "ORFORGLIPRON",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "cfe40b2ac23f6ed127cdc78a1dba3ccbd46a313b5b79dee7ad40e54dbc3792d2",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL434394",
+        "name": "NEBIVOLOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "cfe4e8c38c5d861f886b1e5ffc531285f10224c246ecd7e9ac312d4bf28be749",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL5314577",
+        "name": "ORFORGLIPRON CALCIUM",
+        "maximumClinicalStage": "UNKNOWN",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "cfe5c2c9250963376d4be69e1a560f1857df7b18d0c3a907250e013df7c35c3d",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL1148",
+        "name": "TORSEMIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "d12b628757a3fb16621e883e738230b49c2352514be65fe715ca311e2828ca2d",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL985",
+        "name": "UREA",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "d1b0980fcc15ea7f5748e6748343e1b76a0a633327413731ae45cf9f58252f05",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL13",
+        "name": "METOPROLOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "d1c19f6a72f8e17d78cbe7d0370a18ab78a49f5f384820b3e54b9dcccfa1cb7e",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2028665",
+        "name": "REMOGLIFLOZIN ETABONATE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "d1cce9f7d8b2557ba1d50aa31502c66c917daa2acdc1074885d207e4a0b7bbde",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL6966",
+        "name": "VERAPAMIL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "d35f71ae313e615be4babd806b213347950fdff47c3394019cd598e6e26c1fa1",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL4802140",
+        "name": "BMS-686117",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "d3754ce957f18e5b890cf22059e2ac974d8397ac1e0bf1da2aa962fc535a057f",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL1503",
+        "name": "OMEPRAZOLE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "d3b58af267ac18833c18cc5307988c263c0ab517f01412f1bce598239d10c282",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL2103825",
+        "name": "CETILISTAT",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "d425cb53c69d06d6ac6db1c99155f7582fd587c53f7df879f8f09d72336518f5",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL914",
+        "name": "FEXOFENADINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "d437f3dbbc3a4e9f6e9d437dacda8c6dbd496507af5c16996288fee14419f87e",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3545313",
+        "name": "BEMPEDOIC ACID",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "d45fac6250e1d1deea9b871e464f5287949c03da3c33b80a289e9d759d87f661",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL4297526",
+        "name": "REMIMAZOLAM",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "d489d7fd9ffff1b23a0849cb92606857b37d492adf68b7427fda60ab1f32ebdc",
+      "maxClinicalStage": "EARLY_PHASE_1",
+      "drug": {
+        "id": "CHEMBL4297672",
+        "name": "METHYLCOBALAMIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "d4a841afebe2d488b304af95c7fc18648f195b3ba153248e05832cc2af4ddd28",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1144",
+        "name": "PRAVASTATIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "d4ccace29d30fcb1175c8e5840fe7c6aa5c4a4060e05beed472dca5096dfd8ef",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL3673096",
+        "name": "JTT-251",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "d4f324c173cb136db6bafd466b8bd2dc1e1f99edaf4e2248ddecb81200566643",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297578",
+        "name": "PEGBELFERMIN",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "d512f311e28b89d9d249f89a908548c122d9224f29e7563bc673fea2b5ffbe67",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1697733",
+        "name": "ACETYLCARNITINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "d514d2d88bc7a701d6c1a6317e1d5ce4d2b6bc10385c37146f7132ca3073f82b",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3545020",
+        "name": "MBX-2044",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "d51c0fa80fe53916271f5a4487b240d65a0b1a27ed35d571160a926c3350d9e3",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1201565",
+        "name": "EPOETIN ALFA",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "d63d4adcff024da5d773f7947f54d46d5061ebc559231b7af4f20a1e0294c955",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL2108305",
+        "name": "INSULIN TREGOPIL",
+        "maximumClinicalStage": "PHASE_2_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "d65bee4e28e56d93556422f809da7d77469cc690ef9c36852cf98565c7547175",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1200574",
+        "name": "SODIUM CHLORIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "d664389d537f1ebdccb4cd34a5792a1b2b8906b797bf8285c74e749107cefd53",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL435224",
+        "name": "LAPAQUISTAT ACETATE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "d719ecbc82037feefd9b87ed5d8b32a6491db1d1bd64f97906d5a95c20903b76",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL4650470",
+        "name": "EFPEGLENATIDE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "d72b0576cab6570b21cba840c6c35da1ded2ade3e765250afe2d15262dfc8c28",
+      "maxClinicalStage": "PHASE_1_2",
+      "drug": {
+        "id": "CHEMBL4297936",
+        "name": "RECOMBINANT HUMAN KALLIKREIN-1",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "d7304709aa406802d5bd76d4e70547e417e8ad974c61db69204bfbd5d854438e",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL480",
+        "name": "LANSOPRAZOLE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "d9185b63d983afaccfd05572a70ec2040b886c5e66c56354619fb39c34269524",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297626",
+        "name": "NIDUFEXOR",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "d9f7488302b76c2b10f134f8acf7e9c0ee10fbbcee6af75644396f4aadfa934a",
+      "maxClinicalStage": "PHASE_1_2",
+      "drug": {
+        "id": "CHEMBL659",
+        "name": "GALANTAMINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "da57f1d625f3c575b20f60bdee5f23690192bd1507b8961705048ebc9b80e038",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1311",
+        "name": "ISOSORBIDE MONONITRATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "db93f1620df68b97388a3418bd25f1ca85c438d28116dceda263365752053a96",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL5314864",
+        "name": "PETRELINTIDE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "dc1d498e39a9b3fae3bb940a49b4d324bdd12902061e0141144f1c9df5d2bf8a",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1076903",
+        "name": "VARENICLINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "dc360d556d613ed9433fee939ae88e2eb59043d71c2ccf9b537caf148e21ea1e",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL85398",
+        "name": "THIAZOLIDINEDIONE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "dc447e125aabc58c542192246174991b9a31c1e9bef71e89d6fd87f5ed33f615",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1929396",
+        "name": "ANAGLIPTIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "dceb0a3105dafc7049a92b24c7e5098b4fc9ce51c115bedca24697f6037ffe65",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL4297471",
+        "name": "MK-8666",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "dd63264f45849920af47a8629b83d9893d8f9c502a19da10942e6e39eba5ae2e",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1534",
+        "name": "RIBOFLAVIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "de2452aa3c4dd74d90d83b6dd2b19113d8dc68e3355bffe46f74447481f1ee1d",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL2108299",
+        "name": "METFORMIN GLYCINATE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "de3221c158c5ab44a352a28054ce35e6ac1e3178a144215aae9b10c7191a853e",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL2103824",
+        "name": "ARHALOFENATE",
+        "maximumClinicalStage": "PHASE_2_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "de5fcf76c2dc8eb4a80b6de1d042965b987d6ad926edb69de055949b266ecf9f",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL184041",
+        "name": "ERTIPROTAFIB",
+        "maximumClinicalStage": "UNKNOWN",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "de8fc31745b174b78ecb527aef112b95d6f287f42eda239985c5d4337c761d25",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL286080",
+        "name": "SKF-38393",
+        "maximumClinicalStage": "UNKNOWN",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "deecb040ecde9639fbde136775049cce4bebbd1ab2c197bff1e3853975013c45",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL4297654",
+        "name": "BIGUANIDE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "df63528828c73b84f43864b16c7a8b7479fda67a3c3c10e112520b01e016262e",
+      "maxClinicalStage": "PHASE_1_2",
+      "drug": {
+        "id": "CHEMBL157101",
+        "name": "KETOCONAZOLE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "dfe9a1718bf02428c900d017430c67c0e0a3e1e9b9649088395ca9fb08622dd7",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL2393130",
+        "name": "APABETALONE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e0600a9ecf71cbd80b3a8720ad41fe68aa269e94c5545ee34d6104ed52112f04",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1771",
+        "name": "CLOPIDOGREL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e0938c7146389269ba1907a6aec8b6bea808d9a01b40d3638893e76d4c3517c0",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1628688",
+        "name": "ZIBOTENTAN",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e0eaab710a1e2cfed12ebf88f252ae5f9eeb675be5114203af18b426dab27fa6",
+      "maxClinicalStage": "EARLY_PHASE_1",
+      "drug": {
+        "id": "CHEMBL510095",
+        "name": "GINSENOSIDE RE",
+        "maximumClinicalStage": "EARLY_PHASE_1",
+        "drugType": "Oligosaccharide"
+      }
+    },
+    {
+      "id": "e18de5f088ed2b2d0f8c58e1dd9868b85f239907dea1aa785f085e184e0cedbe",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL5750400",
+        "name": "OFIRNOFLAST",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e1aa8b50135688f818c96e63dd69557ccb5731b78a4d3e10fdb612f9a02340e3",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1829174",
+        "name": "FASIGLIFAM",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e1b5702fe65597acf67392d3b3936a48644f69def76f004453e69e5825d65a67",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4802167",
+        "name": "BMS-770767",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "e1f2e24a4329ec916c183bbf089a8171cff1dc4b5d733de2bbcd90aea53a170c",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL419213",
+        "name": "LISINOPRIL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e2099455c5e1001c8cdb35624e3393664279aab958688f20ca59edf26b2615dc",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL2109475",
+        "name": "PG-102",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "e20fb063e18c8d23cbaba195516c5a4eb6b90a51c5953fc082d1a6df56ed4551",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL462653",
+        "name": "ISOSTEVIOL",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e2865e7624bb203d959210b84a272654eecbd72d67d6d22855acd21147e58ee1",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3669417",
+        "name": "BI-187004",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e2dd93826dcdbd3c262e3c1ed9baff18c248e05cf3390642159d0d02f68096ee",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL5314927",
+        "name": "RONGLIFLOZIN",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e342f6c385211bad1f861484ab8ab2ed1989da6480ccab435e68fd2577b46126",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL112",
+        "name": "ACETAMINOPHEN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e356cff5877a7b8e6102e48a58191980780ddd8670aaa79c4edd9a4a7636e296",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297514",
+        "name": "IMEGLIMIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e3dce59c6e547bb5b96b9008aa5479b938563c5303f1fd711ad95c2a099e4d5e",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL2108494",
+        "name": "INTERFERON",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "e41c58eb84d5c390cd77cdda9d3194f5cf0f3bdf5ff176b21b01949b5fb3b4b8",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1373",
+        "name": "MODAFINIL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e431f580525b591981111bb4bc66191f2278622ea79b9daf0095b39aafe9c342",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1201772",
+        "name": "PRASUGREL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e514f9f50ea75a9638d25cc0b97be6ae16dc5f059beba1aa1b087130ff51ab97",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1561",
+        "name": "MIGLITOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e56a80800a7f743a5ccdd7b2a2b4761ebbd9169d7a1d7c43dd6c0969d5ebe817",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1201753",
+        "name": "PITAVASTATIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e56fa9ac9812c8a74b0cb334cd1c50a8282463838abd821ed3b13a8e44787ffc",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1364",
+        "name": "PYRIDOXINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e57102d50421f2d0782e22491d25300b4f5c60d8f6403b9ff198b9d71128d15d",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1770248",
+        "name": "ERTUGLIFLOZIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e5e5358172fc35e89f0569f73bba41bb9cde5266620a1a923b870f470c074fdb",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL6068035",
+        "name": "VICADROSTAT",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e5ff98bdb84afd94f875455ca87109f703ba76f3a5667f33d69ff17f715bf0ee",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL454801",
+        "name": "UBIDECARENONE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e621eeaeb0d699c6cadfc737247013c8c90bb7cd8cad948e51a8615362ac89cb",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1743026",
+        "name": "GEVOKIZUMAB",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Antibody"
+      }
+    },
+    {
+      "id": "e70aea62c5df66ab2ad4629433c408f24d95f3754a189b645afe9a13a06e23c8",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL4594389",
+        "name": "EFRUXIFERMIN",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "e798f0b26db1503d5acc1e2e32529c9fa25d619d32569c572f095d8065da8df9",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297469",
+        "name": "LGD-6972",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e7d228ae375a593cd10d651551f1fd1f3dc281990d6a43a2e7393e6b2cc8186c",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297504",
+        "name": "BELORANIB",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e88d05e70834600bb91b3053e7061d336a683f9c374edd57c45afb239ebce3fa",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL5314776",
+        "name": "SURVODUTIDE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "e991057a94f3e8bb94975527b5317ae75d73057f389344ff841ca94a89692c3c",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL3039507",
+        "name": "SOTAGLIFLOZIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "e9fb574b71ff9aa076dd64fce400401f7619ab2560f5fab0945957fdc6a249cc",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL3989750",
+        "name": "GLUCOSAMINE SULFATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "eab834e4be1060eb99d250cd5857bd6a787170a2b644303cba1ebaf49409002b",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL5315027",
+        "name": "LY-2405319",
+        "maximumClinicalStage": "PHASE_1",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "ebdcb2af5ff5b99999cf028ab209643771799c25fedcf15239e64b672b71044d",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL600",
+        "name": "ACETYLCYSTEINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "ebeca9a93ad64a355bca8947ac41ab756c2db5344b71287957ea33f8ff6cb1c9",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL6068358",
+        "name": "ROTAVIRUS, LIVE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Vaccine component"
+      }
+    },
+    {
+      "id": "ec560592c39d993dea9ba8a4248a51eaa90ed9f5a0a599ba021fcfbebcf07231",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL121",
+        "name": "ROSIGLITAZONE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "ee8416bad83c04a3e24fe615a2cb1613ca65fb357166cde298aed12c3c941b7f",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL660",
+        "name": "AMANTADINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "eeea532aa01f76f17edc218a46cb3a862c3f69f7fc20e99410d58ae93c97db22",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1064",
+        "name": "SIMVASTATIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "ef2f1e80c4b920f2a5176c59f1a4833227e89954893324c7c0d6b8beb52e58ac",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL6068331",
+        "name": "COLESEVELAM",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "efcc8ad350b5cb2573a78b27fa7d5b9a0597b04dde632df3593d21e6f33baa4e",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL4297203",
+        "name": "DUTOGLIPTIN TARTRATE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "efdff9cd217868be8a0613d75b6655419950d7b86a3ea3e538f41ba3d06a4089",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL4298065",
+        "name": "OMEGA-3 FATTY ACIDS",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "f05dde8bd71067db5a472b2909bce883dce6e94607fc596dcdb535552fae6d43",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4297651",
+        "name": "ACLIMOSTAT",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "f086174ca83bf95dbec4f4c07b0770409477fab0fa7425db7739c84c8c7c4737",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL813",
+        "name": "EPROSARTAN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "f12244c8ed47d255ecf1297464dfdbce417a1334c9573c076a7b51c7afaade9d",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1200929",
+        "name": "ZINC SULFATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "f1923a0dd7e7e83f83e4b0c6c2641db9728c1e6f2da196ab51f997456916123d",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1437",
+        "name": "NOREPINEPHRINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "f1b7bf3bf3e6b3ef8ab5ecc385339cd0a5e596c4284ff2d5dcfa20d877915fcd",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1200503",
+        "name": "BROMOCRIPTINE MESYLATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "f1cd1c1d1cc43b8b2aee05387658149838cd31901177c8fcc4681b8319011c38",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1237026",
+        "name": "TESAMORELIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "f2353e7f4d2fc6ca5ff05266cc8274bebe28343826fffab601186ae56f40dcc1",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3989690",
+        "name": "TESOFENSINE",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "f2feb8dc16e1ef2d51e66bcccbd18a5e9e749fc4974ef87440a0d053812f8de3",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL3989798",
+        "name": "FORMOTEROL FUMARATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "f300c94608147767ce5f372ca1ccffce4f7f705b958c76ac3259a95a07560e99",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1535",
+        "name": "HYDROXYCHLOROQUINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "f31e6370a85e5665ce603aef7ac2d02387e606dbcf9be638ab4d429bd27e14da",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL44",
+        "name": "GENISTEIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "f32469218ed3e1f0ffbc8dc7267bf4694eded40eb1b4ab7b3f68ee1c2066a1f7",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL376359",
+        "name": "ALOGLIPTIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "f3bde1f05cac65136eb130a1897114d47dd36eb84474b3be5399706bb0ef6e3f",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL2108597",
+        "name": "FERRIC CARBOXYMALTOSE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "f412b0416667a5f7bed10c4e532a4f619a95cc2fdb10832ea4a7b7ce95b37345",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL2104753",
+        "name": "RIVOGLITAZONE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "f46f6679831a69df36291d1f1844b6dbcaa5f3ddc07249347bbb03700a329d38",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1016",
+        "name": "CANDESARTAN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "f4bcf1efeba67c752f24f93565a4dc22adc4dcb9a3aad3bfd560d953728980f1",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1743020",
+        "name": "FORALUMAB",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Antibody"
+      }
+    },
+    {
+      "id": "f4e68ef46ceecb5091e291ad13cb9b1162314f3a4620995307e81bc776249628",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL4297912",
+        "name": "BIFIDOBACTERIUM SPP.",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Unknown"
+      }
+    },
+    {
+      "id": "f56ee614b85e044c9f568a0ccb8685c2a67f0d72b634f342767c8c7e1adf19a5",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL211456",
+        "name": "EPHEDRINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "f5744b04545df34948b31c79bbc38fe16db70bd9be9c6ea48066d7a489d4a8e6",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL6068334",
+        "name": "SITAGLIPTIN HYDROCHLORIDE MONOHYDRATE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "f5f6777b13082c0815d9f4e77c6df1b3043ecd854b7be8673f45875344141502",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1201566",
+        "name": "DARBEPOETIN ALFA",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "f6160609dc668ce992aaa911dbac42543be61493f4ea765538bea43456264274",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL655",
+        "name": "MIDAZOLAM",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "f682e26daaa8d4402f643e6f1005b5e231e359c7e2598e5514ca12b41916a81b",
+      "maxClinicalStage": "PHASE_1_2",
+      "drug": {
+        "id": "CHEMBL4650398",
+        "name": "HEPALATIDE",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "f68715a34e93184440b0f1a9df053631800339703419f0f100e4443d05c6683b",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL472",
+        "name": "GLYBURIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "f6e2983bed1395a70c329b25890e81b9f13b9f5a80d5d25931b7f1894643baf7",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1496",
+        "name": "ROSUVASTATIN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "f7e6c7fae7832603d9fab40be424b4c5b023ea5582c4a5afc17335266f464058",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL3187503",
+        "name": "GSK-1292263",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "f8685750910aaef9f1bef6a3f5b8064065d926b376b0d3aeeb163d5134f2c712",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1237022",
+        "name": "TOCILIZUMAB",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Antibody"
+      }
+    },
+    {
+      "id": "fa135e524d77d042c9fb8e19a95b4c55a53085c01813a83fef283944b716f539",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL4549658",
+        "name": "PF-06835919",
+        "maximumClinicalStage": "PHASE_2",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "fa2964d16658450e5e6c83c85b43e1326e7b5e08b0c5125ffbf3001b6b5b9618",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL1201718",
+        "name": "HYALURONIDASE (HUMAN RECOMBINANT)",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Enzyme"
+      }
+    },
+    {
+      "id": "fa336d177a05320d37a51c46b10e288fc1c7bb05a0cfc2fa7749e03c64a41f4b",
+      "maxClinicalStage": "APPROVAL",
+      "drug": {
+        "id": "CHEMBL1622",
+        "name": "FOLIC ACID",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "fa5718f7a5a0227434005a57f58e2147ce8811d5db96a305759fc5428d52ab0b",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL1646",
+        "name": "INDOCYANINE GREEN",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "fa8fb9dbcd0015825db6fcafd812cf02ec7937a968b98a046907a93fbd54176f",
+      "maxClinicalStage": "EARLY_PHASE_1",
+      "drug": {
+        "id": "CHEMBL4594475",
+        "name": "GLUCAGON-LIKE PEPTIDE 1",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "fa9a01fc349d602c4cc304e0c535eef293542a257e713d61a8ae6e27b339b8c6",
+      "maxClinicalStage": "EARLY_PHASE_1",
+      "drug": {
+        "id": "CHEMBL1236395",
+        "name": "TREHALOSE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Oligosaccharide"
+      }
+    },
+    {
+      "id": "fad6d0c6de4613210f1c7df1c5c3ad05770ac4a416008ea69b08e27ef3d4cd01",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL400599",
+        "name": "BENFLUOREX",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "fad93267a2135e680e722c259d2e54fb1cf5b3f5d14f5acaf087a9353f8165c8",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL42115",
+        "name": "THYROXINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "fadb654046a48ab9828aabc0be142bd7a8e2ea33eafb0d596d5b2ac65f20c093",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL778",
+        "name": "DEXMEDETOMIDINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "faddbc91c990d2239608740509e6fe232d936074b107b27645c211e356c0dc83",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL3187683",
+        "name": "ARUNDIC ACID",
+        "maximumClinicalStage": "PHASE_2_3",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "fb693054446b500ec35fa2af72c09ba6bbf282fe072d1185fdf6ec4a92757dab",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL1201613",
+        "name": "INSULIN GLULISINE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "fc7d7d1c20e6c6a5543d90f443ca11feca750559172aa95548f6192471deb8ca",
+      "maxClinicalStage": "PHASE_2_3",
+      "drug": {
+        "id": "CHEMBL846",
+        "name": "CALCITRIOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "fe3fd4e91ed34e8d5e93507c853644629d63798240c81288517552629393504e",
+      "maxClinicalStage": "PHASE_2",
+      "drug": {
+        "id": "CHEMBL131",
+        "name": "PREDNISOLONE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "fe7619d1322b82206b061ad4ae82f56ec7e7366868ae987a2e69eaeb99216c14",
+      "maxClinicalStage": "UNKNOWN",
+      "drug": {
+        "id": "CHEMBL1200409",
+        "name": "LIDOCAINE HYDROCHLORIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "fee4cdb0a2e60007be15efd6fc6c9063acbfd953aae1ef8df09021199ec0fb53",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL2103758",
+        "name": "PRAMLINTIDE",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Protein"
+      }
+    },
+    {
+      "id": "ff0d7dd80ade15bf1f4d77c9c45305f5b4080de2b76bf03dcdf15780dd6862bb",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL272427",
+        "name": "TAURURSODIOL",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Small molecule"
+      }
+    },
+    {
+      "id": "ff38af6be9461045d5a79503c9b420e86be4a4cd922b4b8628c21cdef35aca64",
+      "maxClinicalStage": "PHASE_3",
+      "drug": {
+        "id": "CHEMBL2364655",
+        "name": "EVOLOCUMAB",
+        "maximumClinicalStage": "APPROVAL",
+        "drugType": "Antibody"
+      }
+    },
+    {
+      "id": "ffba5988060ee91618ea0922da19a88d811c5ebadc0f464b22520a3a1e930114",
+      "maxClinicalStage": "PHASE_1",
+      "drug": {
+        "id": "CHEMBL2109377",
+        "name": "PAMREVLUMAB",
+        "maximumClinicalStage": "PHASE_3",
+        "drugType": "Antibody"
+      }
+    }
+  ]
+}

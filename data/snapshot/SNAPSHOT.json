@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "query_date": "2026-12-22T23:08:42.587845Z",
+  "platform": {
+    "name": "Open Targets GraphQL & REST API Beta",
+    "product": "platform",
+    "data_prefix": "platform2609",
+    "data_release": {
+      "year": "26",
+      "month": "09",
+      "iteration": null
+    },
+    "api_version": {
+      "x": "26",
+      "y": "9",
+      "z": "0",
+      "suffix": null
+    },
+    "endpoint": "https://api.platform.opentargets.org/api/v4/graphql"
+  },
+  "licence": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "platform_docs": "https://platform-docs.opentargets.org/licence",
+    "note": "Platform data is CC0 1.0; underlying sources carry their own terms.",
+    "citation": "Buniello, A. et al. (2025). Open Targets Platform: facilitating therapeutic hypotheses building in drug discovery. Nucleic Acids Research. https://academic.oup.com/nar/article/53/D1/D1467/7917960"
+  },
+  "config_hash": "d7f67d7161007ea86b490f235eba40bb71efbc2306e8accd4897d16bbd2d9d53",
+  "git_commit": "f58075b59a45de797c376c1b82a5d44d08a70a5d",
+  "snapshot_policy": {
+    "target_selection": {
+      "rule": "stratified_association_bands",
+      "count_per_disease": 50,
+      "bands": {
+        "high": {
+          "count": 20,
+          "score_min": 0.5,
+          "score_max": 1.0,
+          "score_max_inclusive": true
+        },
+        "medium": {
+          "count": 15,
+          "score_min": 0.2,
+          "score_max": 0.5,
+          "score_max_inclusive": false
+        },
+        "low": {
+          "count": 15,
+          "score_min": 0.0,
+          "score_max": 0.2,
+          "score_max_inclusive": false
+        }
+      }
+    },
+    "within_band": "highest_score_first",
+    "literature_evidence_max_rows_per_target": 3,
+    "max_sentences_per_evidence": 5,
+    "literature_datasources": [
+      "europepmc",
+      "uniprot_literature"
+    ]
+  },
+  "schema_fields": {
+    "association_overall": "Disease.associatedTargets.rows[].score",
+    "association_by_evidence_type": "Disease.associatedTargets.rows[].datatypeScores[].{id,score}",
+    "association_by_datasource": "Disease.associatedTargets.rows[].datasourceScores[].{id,score}",
+    "tractability": "Target.tractability[].{label,modality,value}",
+    "safety_liabilities": "Target.safetyLiabilities[].{eventId,event,datasource,literature,url,effects,studies,biosamples}",
+    "drugs_clinical_stage": "Target.drugAndClinicalCandidates.rows[].{id,maxClinicalStage,drug{id,name,maximumClinicalStage,drugType}}",
+    "disease_drugs_clinical_stage": "Disease.drugAndClinicalCandidates.rows[].{id,maxClinicalStage,drug{id,name,maximumClinicalStage,drugType}}",
+    "previous_symbols": "Target.obsoleteSymbols[].{label,source}",
+    "identifier_synonyms": "Target.symbolSynonyms[], Target.nameSynonyms[], Target.obsoleteNames[], Target.synonyms[]",
+    "free_text_target_function": "Target.functionDescriptions[]",
+    "free_text_safety": "Target.safetyLiabilities[].{event,effects[].{direction,dosing},studies[].{name,type,description},biosamples[],datasource,literature,url,eventId}",
+    "free_text_literature": "Disease.evidences(...).rows[].textMiningSentences[].{text,section}; rows[].studyOverview; rows[].statisticalMethodOverview; rows[].projectDescription"
+  },
+  "queries": {
+    "meta": "\nquery SnapshotMeta {\n  meta {\n    name\n    product\n    dataPrefix\n    enableDataReleasePrefix\n    apiVersion { x y z suffix }\n    dataVersion { year month iteration }\n  }\n}\n",
+    "disease_search": "\nquery ResolveDisease($queryString: String!) {\n  search(queryString: $queryString, entityNames: \"disease\", page: {index: 0, size: 5}) {\n    total\n    hits { id name entity score }\n  }\n}\n",
+    "associated_targets": "\nquery AssociatedTargetsPage(\n  $efoId: String!\n  $orderByScore: String!\n  $pageIndex: Int!\n  $pageSize: Int!\n) {\n  disease(efoId: $efoId) {\n    id\n    name\n    associatedTargets(\n      enableIndirect: false\n      orderByScore: $orderByScore\n      page: {index: $pageIndex, size: $pageSize}\n    ) {\n      count\n      rows {\n        score\n        target { id approvedSymbol approvedName }\n        datatypeScores { id score }\n        datasourceScores { id score }\n      }\n    }\n  }\n}\n",
+    "target_detail": "\nquery TargetDetail($ensemblId: String!) {\n  target(ensemblId: $ensemblId) {\n    id\n    approvedSymbol\n    approvedName\n    biotype\n    functionDescriptions\n    obsoleteSymbols { label source }\n    symbolSynonyms { label source }\n    nameSynonyms { label source }\n    obsoleteNames { label source }\n    synonyms { label source }\n    tractability { label modality value }\n    safetyLiabilities {\n      eventId\n      event\n      datasource\n      literature\n      url\n      effects { direction dosing }\n      studies { name type description }\n      biosamples { cellLabel tissueLabel tissueId cellId cellFormat }\n    }\n    drugAndClinicalCandidates {\n      count\n      rows {\n        id\n        maxClinicalStage\n        drug { id name maximumClinicalStage drugType }\n      }\n    }\n  }\n}\n",
+    "literature_evidence": "\nquery LiteratureEvidence($efoId: String!, $ensemblId: String!, $size: Int!) {\n  disease(efoId: $efoId) {\n    evidences(\n      ensemblIds: [$ensemblId]\n      enableIndirect: false\n      datasourceIds: [\"europepmc\", \"uniprot_literature\"]\n      size: $size\n    ) {\n      count\n      rows {\n        id\n        datatypeId\n        datasourceId\n        score\n        literature\n        studyOverview\n        statisticalMethodOverview\n        projectDescription\n        publicationYear\n        textMiningSentences { text section }\n      }\n    }\n  }\n}\n",
+    "disease_clinical_candidates": "\nquery DiseaseClinicalCandidates($efoId: String!) {\n  disease(efoId: $efoId) {\n    id\n    name\n    drugAndClinicalCandidates {\n      count\n      rows {\n        id\n        maxClinicalStage\n        drug { id name maximumClinicalStage drugType }\n      }\n    }\n  }\n}\n"
+  },
+  "diseases": {
+    "type-2-diabetes": {
+      "config_name": "type 2 diabetes",
+      "slug": "type-2-diabetes",
+      "id": "MONDO_0005148",
+      "name": "type 2 diabetes mellitus",
+      "search_hit": {
+        "id": "MONDO_0005148",
+        "name": "type 2 diabetes mellitus",
+        "entity": "disease",
+        "score": 3280.491
+      },
+      "target_count": 50,
+      "band_counts": {
+        "high": 20,
+        "medium": 15,
+        "low": 15
+      },
+      "evidence_type_target_counts": {
+        "animal_model": 18,
+        "clinical": 9,
+        "genetic_association": 50,
+        "genetic_literature": 15,
+        "literature": 39,
+        "rna_expression": 1,
+        "somatic_mutation": 6
+      },
+      "passage_counts_by_kind": {
+        "literature_evidence": 345,
+        "safety_liability": 75,
+        "target_function": 56
+      },
+      "record_counts": {
+        "targets": 50,
+        "passages": 476,
+        "tractability_records": 1372,
+        "safety_liability_records": 75,
+        "target_drug_rows": 132,
+        "disease_drug_rows": 613,
+        "literature_evidence_rows_fetched": 99,
+        "literature_evidence_available": 21347
+      }
+    },
+    "rheumatoid-arthritis": {
+      "config_name": "rheumatoid arthritis",
+      "slug": "rheumatoid-arthritis",
+      "id": "MONDO_0008383",
+      "name": "rheumatoid arthritis",
+      "search_hit": {
+        "id": "MONDO_0008383",
+        "name": "rheumatoid arthritis",
+        "entity": "disease",
+        "score": 5838.0728
+      },
+      "target_count": 50,
+      "band_counts": {
+        "high": 20,
+        "medium": 15,
+        "low": 15
+      },
+      "evidence_type_target_counts": {
+        "animal_model": 1,
+        "clinical": 20,
+        "genetic_association": 37,
+        "genetic_literature": 5,
+        "literature": 45,
+        "rna_expression": 9
+      },
+      "passage_counts_by_kind": {
+        "literature_evidence": 507,
+        "safety_liability": 140,
+        "target_function": 72
+      },
+      "record_counts": {
+        "targets": 50,
+        "passages": 719,
+        "tractability_records": 1400,
+        "safety_liability_records": 140,
+        "target_drug_rows": 485,
+        "disease_drug_rows": 454,
+        "literature_evidence_rows_fetched": 131,
+        "literature_evidence_available": 27492
+      }
+    }
+  },
+  "checksums": {
+    "type-2-diabetes/targets.json": "3dac5ce8a02312525722ca539630515939a87fec47fa389a8f280ba37e082964",
+    "type-2-diabetes/passages.json": "d41723b2ddba632a80e3446191eaa125af269657eb87aca4465f60e784320baf",
+    "type-2-diabetes/clinical_candidates.json": "8758cb8914277a128b2a38b4c428879af96099227f8d72fbcd7e2a5acfd21b23",
+    "rheumatoid-arthritis/targets.json": "b7464721f96bd29b4f882dcf63cbd102872492d02e9a6d35120082832c7610a4",
+    "rheumatoid-arthritis/passages.json": "b76c27b7ecbae51ceafddf8a111bb48d307e4b7352e6b499ab67b61b3a4fb469",
+    "rheumatoid-arthritis/clinical_candidates.json": "24c043ddd7781223b58eefa112614210076193ec85bf75b952cd7785a72ec5a7"
+  }
+}

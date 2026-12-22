@@ -32,7 +32,7 @@ honest partial repository beats a rushed whole one.
   planted fake key in a fixture and passes on the clean tree; no real key
   appears anywhere in the repository or its history.
 
-- [ ] **Task 2 — Pinned snapshot, two diseases.**
+- [x] **Task 2 — Pinned snapshot, two diseases.**
   `scripts/fetch_snapshot.py` as described under "Data" in AGENTS.md: read the
   live schema, resolve each disease id by search, select targets by the
   declared rule, fetch, write `data/snapshot/<disease>/` and `SNAPSHOT.json`.
