@@ -1,0 +1,137 @@
+{
+  "categories": [
+    "lookup",
+    "comparison",
+    "multi-hop",
+    "evidence-limits",
+    "not-in-snapshot"
+  ],
+  "config_file": "configs/default.yaml",
+  "config_hash": "1ac35f143f8e3323a9bface8ef71c238c018e1747b7185b6bfe5ff8b209381f1",
+  "counts": {
+    "by_category": {
+      "comparison": 24,
+      "evidence-limits": 24,
+      "lookup": 24,
+      "multi-hop": 24,
+      "not-in-snapshot": 24
+    },
+    "by_category_disease": {
+      "comparison": {
+        "rheumatoid-arthritis": 12,
+        "type-2-diabetes": 12
+      },
+      "evidence-limits": {
+        "rheumatoid-arthritis": 12,
+        "type-2-diabetes": 12
+      },
+      "lookup": {
+        "rheumatoid-arthritis": 12,
+        "type-2-diabetes": 12
+      },
+      "multi-hop": {
+        "rheumatoid-arthritis": 12,
+        "type-2-diabetes": 12
+      },
+      "not-in-snapshot": {
+        "rheumatoid-arthritis": 12,
+        "type-2-diabetes": 12
+      }
+    },
+    "by_disease": {
+      "rheumatoid-arthritis": 60,
+      "type-2-diabetes": 60
+    },
+    "by_split": {
+      "dev": {
+        "by_category": {
+          "comparison": 14,
+          "evidence-limits": 14,
+          "lookup": 14,
+          "multi-hop": 14,
+          "not-in-snapshot": 14
+        },
+        "by_category_disease": {
+          "comparison": {
+            "rheumatoid-arthritis": 7,
+            "type-2-diabetes": 7
+          },
+          "evidence-limits": {
+            "rheumatoid-arthritis": 7,
+            "type-2-diabetes": 7
+          },
+          "lookup": {
+            "rheumatoid-arthritis": 7,
+            "type-2-diabetes": 7
+          },
+          "multi-hop": {
+            "rheumatoid-arthritis": 7,
+            "type-2-diabetes": 7
+          },
+          "not-in-snapshot": {
+            "rheumatoid-arthritis": 7,
+            "type-2-diabetes": 7
+          }
+        },
+        "by_disease": {
+          "rheumatoid-arthritis": 35,
+          "type-2-diabetes": 35
+        },
+        "total": 70
+      },
+      "test": {
+        "by_category": {
+          "comparison": 10,
+          "evidence-limits": 10,
+          "lookup": 10,
+          "multi-hop": 10,
+          "not-in-snapshot": 10
+        },
+        "by_category_disease": {
+          "comparison": {
+            "rheumatoid-arthritis": 5,
+            "type-2-diabetes": 5
+          },
+          "evidence-limits": {
+            "rheumatoid-arthritis": 5,
+            "type-2-diabetes": 5
+          },
+          "lookup": {
+            "rheumatoid-arthritis": 5,
+            "type-2-diabetes": 5
+          },
+          "multi-hop": {
+            "rheumatoid-arthritis": 5,
+            "type-2-diabetes": 5
+          },
+          "not-in-snapshot": {
+            "rheumatoid-arthritis": 5,
+            "type-2-diabetes": 5
+          }
+        },
+        "by_disease": {
+          "rheumatoid-arthritis": 25,
+          "type-2-diabetes": 25
+        },
+        "total": 50
+      }
+    },
+    "total": 120
+  },
+  "dev_hash": "4c547ca4571d202f29445e0e916cdb2a99975760e0ac5dbcf6f36aed4d2259ba",
+  "diseases": [
+    "type-2-diabetes",
+    "rheumatoid-arthritis"
+  ],
+  "question_set_hash": "84a44b0420c4d4a018052b519abeb79414a3f886e3632b7a3c5056feff3171bb",
+  "sampling_seed": 42,
+  "schema_version": 1,
+  "seed": 42,
+  "snapshot_file": "data/snapshot/SNAPSHOT.json",
+  "snapshot_hash": "bb405aae767345960e81de13e9781065d276fdbcb06dfe3f0b338b38a497d69a",
+  "test_hash": "0031625b52b27eb80828809cf3408fb8ffb8c5c9ceac6b5d52d29612d190b633",
+  "well_studied": {
+    "min_records": 5,
+    "rule": "literature_record_count"
+  }
+}

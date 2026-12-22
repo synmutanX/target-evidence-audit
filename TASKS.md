@@ -70,7 +70,7 @@ honest partial repository beats a rushed whole one.
   valid structured answer and a schema failure; traces hold no secrets; one
   real question answered by hand is in `NOTES.md` with its model and cost.
 
-- [ ] **Task 5 — Question set.**
+- [x] **Task 5 — Question set.**
   `evals/questions.py` generates the five categories from AGENTS.md from the
   snapshot, answers computed in the same code, tagged by disease and by
   well-studied versus little-studied. Split once with the configured seed into

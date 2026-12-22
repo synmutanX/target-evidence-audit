@@ -42,3 +42,43 @@ target_selection:
 well_studied:
   rule: literature_record_count
   min_records: 5
+
+question_generation:
+  evidence_plans:
+    type-2-diabetes:
+      lookup:
+        - evidence_type: genetic_association
+          count: 12
+      comparison:
+        - evidence_type: genetic_association
+          count: 12
+          group_size: 4
+      multi_hop_association: genetic_association
+      evidence_limits:
+        - rna_expression
+        - somatic_mutation
+        - animal_model
+      not_in_snapshot:
+        evidence_type: rna_expression
+        requested_field: rna_expression_level
+    rheumatoid-arthritis:
+      lookup:
+        - evidence_type: literature
+          count: 6
+        - evidence_type: clinical
+          count: 6
+      comparison:
+        - evidence_type: literature
+          count: 8
+          group_size: 3
+        - evidence_type: clinical
+          count: 4
+          group_size: 3
+      multi_hop_association: literature
+      evidence_limits:
+        - genetic_association
+        - animal_model
+        - somatic_mutation
+      not_in_snapshot:
+        evidence_type: somatic_mutation
+        requested_field: somatic_mutation_evidence

@@ -32,6 +32,40 @@ type; each disease has 50 selected targets.
   2.4 (`MCPServer`) with nine tools, BM25 passage retrieval, alias resolution,
   trace logging and offline tests. `mcp>=2.4,<3` is declared in
   `pyproject.toml`.
+- Task 5: generated 120 deterministic questions in code from the snapshot
+  (12 per category per disease; 70 dev / 50 test; question-set hash
+  `84a44b0420c4d4a018052b519abeb79414a3f886e3632b7a3c5056feff3171bb`).
+  Evidence plans live in `configs/default.yaml` under
+  `question_generation.evidence_plans`, not in generator code.
+
+### Task 5 question counts
+
+| Category | type 2 diabetes | rheumatoid arthritis | Below 8 flag |
+|---|---:|---:|---|
+| `lookup` | 12 | 12 | none |
+| `comparison` | 12 | 12 | none |
+| `multi-hop` | 12 | 12 | none |
+| `evidence-limits` | 12 | 12 | none |
+| `not-in-snapshot` | 12 | 12 | none |
+
+Dense cells feed lookup and comparison: type 2 diabetes
+`genetic_association`; rheumatoid arthritis `literature` and `clinical`.
+Sparse/empty cells feed evidence-limits and not-in-snapshot: type 2
+diabetes missing `rna_expression`, `somatic_mutation` or `animal_model`;
+rheumatoid arthritis missing `genetic_association` (4 questions use the 13
+targets without it), `animal_model` or `somatic_mutation`; not-in-snapshot
+asks for type 2 diabetes RNA expression levels and rheumatoid arthritis
+somatic mutation evidence.
+
+### Task 5 well-studied threshold check
+
+The configured rule is `literature_record_count`:
+`literatureEvidence.availableCount >= 5`. It does not rest on genetic
+evidence. It separates both diseases: type 2 diabetes has 26 well-studied
+and 24 little-studied targets; rheumatoid arthritis has 40 and 10. The
+baseline is therefore kept; a genetic-evidence basis would have put all
+50 type 2 diabetes targets in the same class.
+
 
 ## Decisions for Sofyan
 
@@ -63,8 +97,13 @@ type; each disease has 50 selected targets.
 - Tool responses use `status` (`ok`, `no_record`, `not_found`, `invalid`) and
   `record_ids`; every call appends a trace entry with `tool`, `arguments`,
   `status`, `record_ids` and `result_count`.
+- Question evidence plans are declared per configured disease in
+  `configs/default.yaml` under `question_generation.evidence_plans`, so
+  `evals/questions.py` contains no disease-specific evidence table.
+- Questions split 7 dev / 5 test per disease-category cell with the configured
+  seed; the manifest records the full, dev and test canonical hashes.
 
 ## Spend log
 
-- Task 1: no model calls. Task 2: no model calls; public Open Targets API only.
-  Total spend: $0.00.
+- Tasks 1–3 and 5: no model calls. Task 2 used the public Open Targets API
+  only. Total spend: $0.00.
