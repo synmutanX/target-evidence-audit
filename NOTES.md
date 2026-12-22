@@ -65,7 +65,11 @@ evidence. It separates both diseases: type 2 diabetes has 26 well-studied
 and 24 little-studied targets; rheumatoid arthritis has 40 and 10. The
 baseline is therefore kept; a genetic-evidence basis would have put all
 50 type 2 diabetes targets in the same class.
-
+- Task 6: implemented correctness scoring (`correct`, `wrong`, `overclaim`,
+  `hallucination`, `refused`) and the evidence audit (claim coverage,
+  evidence support, unsupported and misattributed counts) against fixture
+  claims, traces and records. The audit uses the union of record ids returned
+  in the trace and is independent of correctness scoring.
 
 ## Decisions for Sofyan
 
@@ -102,8 +106,16 @@ baseline is therefore kept; a genetic-evidence basis would have put all
   `evals/questions.py` contains no disease-specific evidence table.
 - Questions split 7 dev / 5 test per disease-category cell with the configured
   seed; the manifest records the full, dev and test canonical hashes.
+- Checkable claim vocabulary: `association_score`,
+  `literature_evidence_count`, `ranking`, `tractability`,
+  `safety_liability_count` and `drug_stage_present`. Other claim types count
+  toward total claims and coverage only.
+- Audit classification: unsupported when `evidence_ids` is empty or any cited
+  record was not returned in the trace; misattributed when all cited records
+  were retrieved but at least one does not bear out the claim; otherwise
+  supported. Coverage and support are computed independently of correctness.
 
 ## Spend log
 
-- Tasks 1–3 and 5: no model calls. Task 2 used the public Open Targets API
+- Tasks 1–3 and 5–6: no model calls. Task 2 used the public Open Targets API
   only. Total spend: $0.00.

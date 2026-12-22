@@ -80,7 +80,7 @@ honest partial repository beats a rushed whole one.
   a test regenerates the set and reproduces the hash; no test-split result
   exists anywhere.
 
-- [ ] **Task 6 — Scoring and the evidence audit.**
+- [x] **Task 6 — Scoring and the evidence audit.**
   `evals/scoring.py` scores correctness by category (correct, wrong,
   overclaim, hallucination, refused). `evals/audit.py` implements the audit
   from AGENTS.md: claim coverage; evidence support; and separate counts for
