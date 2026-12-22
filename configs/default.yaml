@@ -1,0 +1,44 @@
+provider: google
+model: gemini-2.5-flash
+api_key_env: GEMINI_API_KEY
+
+workers: 4
+
+seeds:
+  split: 42
+  sampling: 42
+
+budget:
+  max_model_calls_per_run: 500
+  max_tokens_per_run: 1000000
+  max_cost_usd_per_run: 5.0
+
+diseases:
+  - name: type 2 diabetes
+    slug: type-2-diabetes
+  - name: rheumatoid arthritis
+    slug: rheumatoid-arthritis
+
+target_selection:
+  rule: stratified_association_bands
+  count_per_disease: 50
+  bands:
+    high:
+      count: 20
+      score_min: 0.5
+      score_max: 1.0
+      score_max_inclusive: true
+    medium:
+      count: 15
+      score_min: 0.2
+      score_max: 0.5
+      score_max_inclusive: false
+    low:
+      count: 15
+      score_min: 0.0
+      score_max: 0.2
+      score_max_inclusive: false
+
+well_studied:
+  rule: literature_record_count
+  min_records: 5

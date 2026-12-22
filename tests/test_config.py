@@ -1,0 +1,97 @@
+"""Tests for the default configuration and environment template."""
+
+from pathlib import Path
+
+import yaml
+
+REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def _load_default_config() -> dict:
+    raw = (REPO_ROOT / "configs" / "default.yaml").read_text(encoding="utf-8")
+    config = yaml.safe_load(raw)
+    assert isinstance(config, dict)
+    return config
+
+
+def test_provider_and_model_defaults() -> None:
+    config = _load_default_config()
+
+    assert config["provider"] == "google"
+    assert config["model"] == "gemini-2.5-flash"
+    assert config["api_key_env"] == "GEMINI_API_KEY"
+
+
+def test_budget_caps_are_positive() -> None:
+    budget = _load_default_config()["budget"]
+
+    for key in ("max_model_calls_per_run", "max_tokens_per_run", "max_cost_usd_per_run"):
+        assert key in budget, f"missing budget cap: {key}"
+        assert isinstance(budget[key], int | float)
+        assert not isinstance(budget[key], bool)
+        assert budget[key] > 0
+
+
+def test_seeds_and_workers() -> None:
+    config = _load_default_config()
+    seeds = config["seeds"]
+
+    assert seeds["split"] == 42
+    assert seeds["sampling"] == 42
+    assert isinstance(config["workers"], int)
+    assert not isinstance(config["workers"], bool)
+    assert config["workers"] > 0
+
+
+def test_exactly_two_diseases_with_names_and_slugs() -> None:
+    diseases = _load_default_config()["diseases"]
+
+    assert isinstance(diseases, list)
+    assert len(diseases) == 2
+    assert [(d["name"], d["slug"]) for d in diseases] == [
+        ("type 2 diabetes", "type-2-diabetes"),
+        ("rheumatoid arthritis", "rheumatoid-arthritis"),
+    ]
+
+
+def test_target_selection_rule_and_bands() -> None:
+    selection = _load_default_config()["target_selection"]
+
+    assert selection["rule"] == "stratified_association_bands"
+    assert selection["count_per_disease"] == 50
+    bands = selection["bands"]
+    assert set(bands) == {"high", "medium", "low"}
+
+    expected_bands = {
+        "high": (20, 0.5, 1.0, True),
+        "medium": (15, 0.2, 0.5, False),
+        "low": (15, 0.0, 0.2, False),
+    }
+    for name, (count, score_min, score_max, max_inclusive) in expected_bands.items():
+        band = bands[name]
+        assert band["count"] == count
+        assert band["score_min"] == score_min
+        assert band["score_max"] == score_max
+        assert band["score_max_inclusive"] is max_inclusive
+
+
+def test_well_studied_threshold() -> None:
+    well_studied = _load_default_config()["well_studied"]
+
+    assert well_studied["rule"] == "literature_record_count"
+    assert well_studied["min_records"] == 5
+
+
+def test_env_example_lists_expected_keys_with_empty_values() -> None:
+    lines = (REPO_ROOT / ".env.example").read_text(encoding="utf-8").splitlines()
+    entries = {}
+    for line in lines:
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        key, separator, value = stripped.partition("=")
+        assert separator == "=", f"malformed .env.example line: {line!r}"
+        entries[key.strip()] = value.strip()
+
+    assert set(entries) == {"ANTHROPIC_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY"}
+    assert all(value == "" for value in entries.values())
