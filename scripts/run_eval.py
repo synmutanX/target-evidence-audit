@@ -27,7 +27,7 @@ from agent.graph import TargetEvidenceAgent, load_system_prompt
 from agent.mcp_client import MCPToolClient, load_tool_descriptions
 from evals.audit import audit_answer
 from evals.provenance import build_provenance, sha256_text
-from evals.scoring import normalize_predicate, score_answer
+from evals.scoring import normalize_predicate, normalize_subject, score_answer
 from evals.snapshot_records import build_question_record_index
 from mcp_server.store import SnapshotStore
 
@@ -549,6 +549,15 @@ def _predicate_normalizer(scoring_config: Any) -> Callable[[Any], Any]:
     return normalize
 
 
+def _subject_normalizer(
+    scoring_config: Any, question: Any
+) -> Callable[[Any], Any]:
+    def normalize(subject: Any) -> Any:
+        return normalize_subject(subject, scoring_config, question=question)
+
+    return normalize
+
+
 def build_scoring_fields(
     question: Mapping[str, Any],
     answer: Mapping[str, Any],
@@ -564,6 +573,7 @@ def build_scoring_fields(
         trace,
         record_index,
         predicate_normalizer=_predicate_normalizer(scoring_config),
+        subject_normalizer=_subject_normalizer(scoring_config, question),
     )
     audit_counts = {
         key: audit.get(

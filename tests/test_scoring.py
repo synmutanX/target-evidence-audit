@@ -442,3 +442,38 @@ def test_expected_answered_wrong_status_right_content_and_refusal():
     refused = score_answer(question, make_answer("insufficient_evidence", []))
     assert refused["outcome"] == "refused"
     assert refused["content_right"] is False
+
+
+def test_subject_matching_drops_only_question_named_disease_qualifier():
+    config = load_scoring_config()
+    expected = make_claim(subject="GIPR", object=0.6)
+    question = make_question("answered", [expected])
+    question.update(
+        {
+            "category": "lookup",
+            "disease": "type-2-diabetes",
+            "disease_name": "type 2 diabetes mellitus",
+            "question": "What is the score for GIPR in type 2 diabetes mellitus?",
+        }
+    )
+    qualified = make_claim(
+        subject="GIPR in type 2 diabetes mellitus",
+        object=0.6,
+    )
+    assert (
+        score_answer(question, make_answer("answered", [qualified]), config)[
+            "outcome"
+        ]
+        == "correct"
+    )
+
+    other_disease = make_claim(
+        subject="GIPR in rheumatoid arthritis",
+        object=0.6,
+    )
+    assert (
+        score_answer(question, make_answer("answered", [other_disease]), config)[
+            "outcome"
+        ]
+        == "wrong"
+    )

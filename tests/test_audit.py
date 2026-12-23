@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 
 from evals.audit import audit_answer
-from evals.scoring import normalize_predicate, score_answer
+from evals.scoring import normalize_predicate, normalize_subject, score_answer
 
 
 def make_claim(**overrides):
@@ -366,3 +366,34 @@ def test_predicate_normalizer_handles_candidate_record_lists():
     )
     assert audit["supported_claims"] == 1
     assert audit["misattributed_claims"] == 0
+
+
+def test_subject_normalizer_matches_question_qualified_subject():
+    question = {
+        "disease": "type-2-diabetes",
+        "disease_name": "type 2 diabetes mellitus",
+        "question": "What is the score for TARGET_A in type 2 diabetes mellitus?",
+    }
+    claim = make_claim(
+        subject="TARGET_A in type 2 diabetes mellitus",
+        object=0.8,
+    )
+    answer = make_answer([claim])
+    record = make_record(subject="TARGET_A", object=0.8)
+
+    without_normalizer = audit_answer(
+        answer, make_trace(["rec-1"]), {"rec-1": record}
+    )
+    assert without_normalizer["misattributed_claims"] == 1
+
+    with_normalizer = audit_answer(
+        answer,
+        make_trace(["rec-1"]),
+        {"rec-1": record},
+        subject_normalizer=lambda subject: normalize_subject(
+            subject, question=question
+        ),
+    )
+    assert with_normalizer["supported_claims"] == 1
+    assert with_normalizer["misattributed_claims"] == 0
+    assert with_normalizer["details"][0]["status"] == "supported"

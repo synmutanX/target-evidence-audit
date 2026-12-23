@@ -611,6 +611,69 @@ declaration was committed to the working tree.
   zero model calls were spent after B. The stored baseline usage remains
   1,357 model calls / 5,650,722 tokens / 1,428.65s wall clock.
 
+#### Scorer rules declared after the B results (2026-12-24)
+
+Declared in `configs/default.yaml` after B and before changing scorer code:
+
+4. A comparison question is correct if the answer contains either the expected
+   ranking claim, or per-subject claims whose values imply the expected
+   ordering. Per-subject values are checked against the snapshot, and the
+   implied ordering must match the expected ordering exactly.
+5. Subject matching uses the same alias normalization as predicates, and drops
+   a disease qualifier that the question itself named.
+
+Declared target before running: content agreement on the 20-item hand-label
+fixture should reach 19/20, with NDUFS4 the one genuinely wrong item. If it
+does not reach 19/20, stop and report the number; no sixth rule will be added
+to close the gap. B2 will rescore the original stored answers with rules 1-5
+and no new model calls.
+
+#### B2 rescore with rules 1-5 (2026-12-24)
+
+- Implemented rules 4 and 5 in `evals/scoring.py` without adding a sixth rule:
+  `normalize_subject` reuses predicate normalization/alias lookup and strips
+  disease qualifiers named by the question; comparison questions fall back to
+  per-subject numeric claims, checking each value against the snapshot target
+  and requiring the implied ordering to equal the expected ordering exactly.
+  `evals/audit.py` accepts a subject normalizer and `scripts/run_eval.py` passes
+  the question-bound normalizer into both scoring and audit.
+- Hand-label fixture after rules 1-5: **19/20 human-correct items are
+  right-content**; NDUFS4 remains genuinely wrong, and no human-wrong item is
+  scored right-content. Inclusive agreement (right-content versus not
+  right-content) is 20/20 because both human and scorer call NDUFS4 wrong.
+  Exact agreement is 14/20; the six remaining exact disagreements are
+  right-content/wrong-status items. Declared target met; no further rule added.
+- Produced B2 with `scripts/rescore_eval.py` from the original stored answers
+  in `results/eval_dev_baseline.json`:
+  `results/eval_dev_baseline_rescored_b2.json` (630 items, `mode: "rescored"`,
+  `new_model_calls: 0`, `new_tool_calls: 0`, `new_network_calls: 0`,
+  `scoring_config_hash` `c5949755b122ddaebe89dd929affff1e06a852dd0a80fa3e63bb4e561d9af7bf`).
+  The agent prompt and config were unchanged from the rules 4-5 declaration;
+  C was not run and no new model calls were made.
+
+| agent metric | A (original) | B (rules 1-3) | B2 (rules 1-5) |
+|---|---:|---:|---:|
+| correctness | 31/210 (14.76%) | 78/210 (37.14%) | 120/210 (57.14%) |
+| correct answers | 0 | 47 | 89 |
+| correct refusals | 31 | 31 | 31 |
+| refusal rate | 41/210 (19.52%) | 41/210 (19.52%) | 41/210 (19.52%) |
+| `wrong_status_right_content` | 0 | 49 | 49 |
+| claim coverage | 890/891 (99.89%) | 890/891 (99.89%) | 890/891 (99.89%) |
+| evidence support | 83/890 (9.33%) | 369/890 (41.46%) | 379/890 (42.58%) |
+| correct + supported | 0 | 9 | 10 |
+| correct but unsupported | 31 | 69 | 110 |
+| unsupported claims | 7 | 7 | 7 |
+| misattributed claims | 800 | 514 | 504 |
+| extra supported claims | 0 | 278 | 157 |
+
+B2 per category (42 items each): comparison correctness 95.24% (40/42),
+coverage 100%, support 58.97%; lookup 85.71% (36/42), 100%, 48.70%;
+multi-hop 30.95% (13/42), 100%, 51.88%; evidence-limits 30.95% (13/42),
+99.37%, 35.44%; not-in-snapshot 42.86% (18/42), 100%, 14.67%. B2 outcome
+counts: correct 120, wrong 39, `wrong_status_right_content` 49,
+hallucination 2. The stored baseline usage remains 1,357 model calls /
+5,650,722 tokens / 1,428.65s wall clock.
+
 
 ## Decisions for Sofyan
 

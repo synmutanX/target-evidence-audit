@@ -13,9 +13,10 @@ evaluation:
   cache_dir: .cache/eval
 
 scoring:
-  # Declared after the 20-item hand-check (2026-12-24) and before the scorer
-  # code change. Numeric aliases are derived from snapshot field names
-  # (mcp_server/tools.py:_FIELD_DEFINITIONS) plus common wrapper spellings.
+  # Rules 1-3 declared after the 20-item hand-check; rules 4-5 declared after
+  # the B results (2026-12-24), before changing scorer code. Numeric aliases are
+  # derived from snapshot field names (mcp_server/tools.py:_FIELD_DEFINITIONS)
+  # plus common wrapper spellings.
   rules:
     correctness: contains_expected_claim_subject_predicate_object
     predicate_matching: declared_alias_map
@@ -27,6 +28,13 @@ scoring:
       required: true
       wrong_status_outcome: wrong_status_right_content
       right_content_not_overclaim_or_hallucination: true
+    comparison:
+      correctness: expected_ranking_or_per_subject_values_imply_expected_order
+      per_subject_values: checked_against_snapshot
+      implied_ordering: must_match_expected_exactly
+    subject_matching:
+      normalization: same_as_predicates
+      drop_disease_qualifier_named_by_question: true
     reporting:
       per_configuration: true
       fields: [correctness, correct_answers, correct_refusals, refusal_rate]

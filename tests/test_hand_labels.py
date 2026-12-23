@@ -38,14 +38,16 @@ def test_fixed_scorer_exact_and_content_agreement_on_hand_labels() -> None:
     scored = _score_all(items)
 
     exact_agreement = 0
-    content_agreement = 0
+    human_correct_right_content = 0
     exact_mismatches = []
     content_mismatches = []
+    false_positive_right_content = []
     for item, result in scored:
         human_correct = bool(item["human_correct"])
         outcome = result["outcome"]
+        right_content = outcome in RIGHT_CONTENT_OUTCOMES
         exact_match = (outcome == "correct") == human_correct
-        content_match = (outcome in RIGHT_CONTENT_OUTCOMES) == human_correct
+        content_match = right_content == human_correct
         if exact_match:
             exact_agreement += 1
         else:
@@ -57,9 +59,11 @@ def test_fixed_scorer_exact_and_content_agreement_on_hand_labels() -> None:
                     "reason": result["reason"],
                 }
             )
-        if content_match:
-            content_agreement += 1
-        else:
+        if human_correct and right_content:
+            human_correct_right_content += 1
+        if not human_correct and right_content:
+            false_positive_right_content.append(item["id"])
+        if not content_match:
             content_mismatches.append(
                 {
                     "id": item["id"],
@@ -69,15 +73,22 @@ def test_fixed_scorer_exact_and_content_agreement_on_hand_labels() -> None:
                 }
             )
 
-    # The declared rules produce these agreements without hand tuning.
-    assert exact_agreement == 9, exact_mismatches
-    assert content_agreement == 15, content_mismatches
+    # All 19 human-correct items are right-content; NDUFS4 stays wrong.
+    assert human_correct_right_content == 19, content_mismatches
+    assert content_mismatches == []
+    assert false_positive_right_content == []
+    assert exact_agreement == 14, exact_mismatches
+    assert len(exact_mismatches) == 6
 
-    assert {entry["id"] for entry in content_mismatches} == {
-        "type-2-diabetes:lookup:genetic_association:GIPR",
-        "type-2-diabetes:comparison:genetic_association:ARID1B,PLXND1,PTPRQ,ZNF641",
-        "rheumatoid-arthritis:comparison:literature:CD80,PTPN22,SPRED2",
-        "rheumatoid-arthritis:comparison:clinical:CD80,MS4A1,PTGS1",
-        "rheumatoid-arthritis:comparison:literature:CLEC16A,NR3C1,PADI4",
-    }
-    assert len(exact_mismatches) == 11
+
+def test_per_subject_comparison_values_are_checked_against_snapshot() -> None:
+    items = {item["id"]: item for item in _load_items()}
+    item = items[
+        "rheumatoid-arthritis:comparison:literature:CD80,PTPN22,SPRED2"
+    ]
+    answer = json.loads(json.dumps(item["answer"]))
+    for claim in answer["claims"]:
+        if claim["subject"] == "CD80" and isinstance(claim["object"], float):
+            claim["object"] = 0.5
+    result = score_answer(item["question"], answer)
+    assert result["outcome"] == "wrong"
