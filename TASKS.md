@@ -93,7 +93,7 @@ honest partial repository beats a rushed whole one.
   not-in-snapshot question; coverage and support are computed independently of
   correctness.
 
-- [ ] **Task 7 — Baseline evaluation on dev.**
+- [x] **Task 7 — Baseline evaluation on dev.**
   `scripts/run_eval.py` runs the agent and both controls (no tools; tools with
   a deliberately unhelpful prompt) on dev, with the configured repeats,
   workers, cache and budget. Writes `results/eval_dev_baseline.json`:

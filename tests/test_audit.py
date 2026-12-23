@@ -292,3 +292,33 @@ def test_zero_denominators():
     assert only_uncheckable["uncheckable_claims"] == 1
     assert only_uncheckable["claim_coverage"] == 0.0
     assert only_uncheckable["evidence_support"] == 0.0
+
+
+def test_one_to_many_candidate_records_match_when_any_bears_claim():
+    claim = make_claim(object=0.8)
+    candidates = [
+        make_record(object=0.35),
+        make_record(predicate="literature", object=0.8),
+        make_record(),
+    ]
+    audit = audit_answer(
+        make_answer([claim]),
+        make_trace(["rec-1"]),
+        {"rec-1": candidates},
+    )
+    assert audit["supported_claims"] == 1
+    assert audit["misattributed_claims"] == 0
+    assert audit["evidence_support"] == 1.0
+    assert audit["details"][0]["status"] == "supported"
+    assert audit["details"][0]["matched_record_id"] == "rec-1"
+
+    no_match = [make_record(object=0.35), make_record(subject="OTHER")]
+    misattributed = audit_answer(
+        make_answer([claim]),
+        make_trace(["rec-1"]),
+        {"rec-1": no_match},
+    )
+    assert misattributed["supported_claims"] == 0
+    assert misattributed["misattributed_claims"] == 1
+    assert misattributed["evidence_support"] == 0.0
+    assert misattributed["details"][0]["status"] == "misattributed"

@@ -120,7 +120,9 @@ def _normalize_value(value: Any) -> Any:
 
 
 def _record_matches(claim: Mapping[str, Any], record: Any) -> bool:
-    """Return True when a retrieved record bears out a claim's content."""
+    """Return True when a retrieved record (or any candidate) bears out a claim."""
+    if isinstance(record, (list, tuple)):
+        return any(_record_matches(claim, candidate) for candidate in record)
     if not isinstance(record, Mapping):
         return False
     claim_type = _norm_str(claim.get("type"))
@@ -202,14 +204,16 @@ def _base_detail(index: int, claim: Mapping[str, Any], evidence_ids: list[Any]) 
 def audit_answer(
     answer: Mapping[str, Any],
     trace: Any,
-    record_index: Mapping[str, Mapping[str, Any]],
+    record_index: Mapping[str, Any],
 ) -> dict[str, Any]:
     """Audit an answer's claims against records actually retrieved in the run.
 
     ``trace`` is a list of trace dicts or a path to a JSONL file; each entry
     may carry ``record_ids``. ``record_index`` maps record ids to fixture
     records with claim-like fields (``type``, ``subject``, ``predicate``,
-    ``object``, optional ``tolerance``).
+    ``object``, optional ``tolerance``); a record id may map to a single
+    record or to a list/tuple of candidate records, in which case the id
+    bears out the claim if any candidate record does.
     """
     if not isinstance(answer, Mapping):
         answer = {}

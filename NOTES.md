@@ -234,6 +234,63 @@ and sends `max_tokens`.
   full run under the current config will stop cleanly at the cap unless the
   cap is raised.
 
+### Task 7 budget sizing
+
+The planned full dev run is 70 questions x 3 repeats x 3 configurations. From
+the 5-question dry run, the linear 3-repeat extrapolation is 6,668,592 tokens
+across all configurations and about 1,470 model calls (35 measured calls x 14
+for the 70/5 question scale x 3 repeats). The token cap is set to 9,000,000
+(about 1.35x the extrapolated 6.67M), leaving 2.33M tokens of headroom for
+question/question variation and tool-loop/retry overhead. The model-call cap
+is set to 3,000 (about 2.04x the extrapolated 1,470 calls), leaving headroom
+for the same variation. The dry run's actual wall clock was 49.4s against
+34.6s predicted at 4 workers (about 1.43x overhead); that overhead is why the
+caps are deliberately above the extrapolation rather than tight. Cost remains
+unreported by the router, so the configured $5.00 cost cap stays unenforced
+and is recorded as such.
+
+### Task 7 baseline run (2026-12-23)
+
+- Command: `.venv/bin/python scripts/run_eval.py`; config repeats 3, workers
+  4, all 70 dev questions and 3 configurations: 630 planned, 630 completed,
+  0 failed, 0 skipped, 0 cache hits. Actual job wall clock: 1,428.65s
+  (23m48.65s). No budget stop.
+- All 1,357 model calls resolved to `deepseek-v4.1-flash-1214`; configured
+  alias `cheap`; `model_changed` false. Full provenance is in
+  `results/eval_dev_baseline.json`.
+- Spend: 5,650,722 tokens against the 9,000,000 cap (62.8%); 1,357 model calls
+  against the 3,000 cap (45.2%); 5,157,236 input and 493,486 output tokens.
+  Cost is `null` (router reports no cost); the $5 cost cap is unenforced.
+  Per configuration: agent 2,610,852 tokens / 562 model calls / 562 tool calls;
+  no_tools 806,392 / 262 / 0; unhelpful_prompt 2,233,478 / 533 / 601.
+- Agent headline: correctness 31/210 = 14.76%; claim coverage 890/891 =
+  99.89%; evidence support 83/890 = 9.33%. Correctness-by-support cross-tab:
+  correct+supported 0, **correct-but-unsupported 31**, incorrect+not_supported
+  175, incorrect+no-checkable-claims 4 (correct+no-checkable 0,
+  incorrect+supported 0). Claim audit over 891 claims: 83 supported, 7
+  unsupported, 800 misattributed, 1 uncheckable.
+- Controls: no_tools correctness 54/210 = 25.71%, coverage 0, support 0;
+  unhelpful_prompt correctness 8/210 = 3.81%, coverage 353/546 = 64.65%,
+  support 65/353 = 18.41%.
+- Lookup failure investigation (Task 7 done-when): agent lookup correctness
+  0/42 (0%) and no_tools lookup correctness 0/42 (0%; 41 refused, 1 wrong), so
+  the agent did not beat the control. All 42 agent lookup items were scored
+  wrong: 40 "answered with missing and extra claims" and 2 "answered with
+  extra claim(s) not in the expected answer". Example HRH2: expected one
+  `association_score` claim with subject `HRH2`, predicate `clinical`, object
+  `0.8071970034954302`; the agent returned the same value plus extra claims
+  using predicates `target_id`, `datatypeScores.clinical.score`,
+  `datasourceScores.clinical_precedence.score` and `score`, with subject
+  `HRH2 (ENSG00000113749)`. Root cause: the agent retrieves the records but
+  does not emit the canonical claim schema (exact subject/predicate and
+  expected claim set). The same noncanonical schema causes 800 of 890
+  checkable claims to be classified misattributed; only 7 claims are
+  unsupported (record ids not retrieved), so this is an output-schema/scoring
+  failure, not a retrieval failure. The 31 correct-but-unsupported items are
+  correct `evidence-limits`/`not-in-snapshot` statuses that still carry extra
+  misattributed claims (28 misattributed only, 3 both misattributed and
+  unsupported); no answered lookup/comparison/multi-hop item scored correct.
+
 ## Decisions for Sofyan
 
 - Default provider is `openai` through the custom router with config model
@@ -250,10 +307,11 @@ and sends `max_tokens`.
 - `scripts/check_secrets.py` scans the working tree and optionally git history
   for credential patterns, skips the local `.env` file, and never prints a
   matched value.
-- Budget caps per run are 500 model calls, 1,000,000 tokens and a configured
-  $5.00 cost cap. Call and token caps are enforced; the cost cap is recorded as
-  unenforced when the router supplies no cost. A run reaching a cap stops
-  cleanly and records that it stopped.
+- Budget caps per run are configurable; the Task 7 config uses 3,000 model
+  calls and 9,000,000 tokens per run and a configured $5.00 cost cap. Call
+  and token caps are enforced; the cost cap is recorded as unenforced when
+  the router supplies no cost. A run reaching a cap stops cleanly and records
+  that it stopped.
 - Within each score band, target selection takes the highest-scoring targets
   first; selection uses `Disease.associatedTargets` with `enableIndirect: false`.
 - Literature snapshot rows are capped at 3 per target-disease pair and 5 unique
@@ -301,3 +359,7 @@ and sends `max_tokens`.
   no cost).
 - Pre-Task 7 dry run (5 dev questions x 3 configurations x 1 repeat): 35 model
   calls, 158,776 tokens; no budget stop; router reported no monetary cost.
+- Task 7 full dev baseline (70 questions x 3 repeats x 3 configurations):
+  1,357 model calls, 5,650,722 tokens (5,157,236 input, 493,486 output),
+  actual wall clock 1,428.65s at 4 workers; no budget stop; router reported no
+  monetary cost, so total spend remains unknown.

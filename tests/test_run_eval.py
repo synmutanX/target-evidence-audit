@@ -16,7 +16,9 @@ from scripts.run_eval import (
     CATEGORY_ORDER,
     CONFIGURATION_LABELS,
     DISEASE_PREFERENCE,
+    build_analysis,
     build_extrapolation,
+    cache_key,
     load_questions,
     run_eval_async,
     select_dry_run_questions,
@@ -159,6 +161,65 @@ class FakeBudget:
             "stop_reason": self.stop_reason,
             "cost_cap_enforced": False,
         }
+
+
+
+
+def _analysis_item(
+    *,
+    config: str,
+    question_id: str,
+    category: str,
+    disease: str,
+    well_studied: bool,
+    repeat: int,
+    correct: bool,
+    checkable: int,
+    supported: int,
+    total_claims: int | None = None,
+    tool_calls: int = 0,
+    total_tokens: int = 10,
+    elapsed_seconds: float = 1.0,
+    cost_usd: float | None = 0.1,
+) -> dict[str, Any]:
+    if total_claims is None:
+        total_claims = checkable
+    outcome = "correct" if correct else "wrong"
+    support_status = (
+        "no_checkable_claims"
+        if checkable == 0
+        else ("supported" if supported == checkable else "not_supported")
+    )
+    return {
+        "config": config,
+        "question_id": question_id,
+        "category": category,
+        "disease": disease,
+        "well_studied": well_studied,
+        "repeat": repeat,
+        "status": "completed",
+        "outcome": outcome,
+        "correct": correct,
+        "support_status": support_status,
+        "audit": {
+            "total_claims": total_claims,
+            "checkable_claims": checkable,
+            "uncheckable_claims": total_claims - checkable,
+            "supported_claims": supported,
+            "unsupported_claims": checkable - supported,
+            "misattributed_claims": 0,
+            "claim_coverage": checkable / total_claims if total_claims else 0.0,
+            "evidence_support": supported / checkable if checkable else 0.0,
+        },
+        "tool_calls": tool_calls,
+        "llm_calls": 1,
+        "total_tokens": total_tokens,
+        "input_tokens": total_tokens // 2,
+        "output_tokens": total_tokens - total_tokens // 2,
+        "cost_usd": cost_usd,
+        "elapsed_seconds": elapsed_seconds,
+        "budget_stopped": False,
+    }
 
 
 def _fake_items(*, include_repeat_two: bool = True) -> list[dict[str, Any]]:
@@ -311,6 +372,8 @@ def _run_fake_eval(
     *,
     resolved_models: list[str],
     budget: FakeBudget | None = None,
+    repeats: int = 1,
+    cache_dir: Path | None = None,
 ) -> tuple[dict[str, Any], FakeLLM]:
     config = _config()
     llm = FakeLLM(str(config["model"]), resolved_models)
@@ -322,10 +385,10 @@ def _run_fake_eval(
             output_path=tmp_path / "eval.json",
             trace_dir=tmp_path / "traces",
             limit=1,
-            repeats=1,
+            repeats=repeats,
             workers=1,
             llm_factory=lambda: llm,
-            tool_client_factory=lambda label, trace_path: FakeToolClient([_tool()]),
+            cache_dir=cache_dir if cache_dir is not None else tmp_path / "cache",
             budget=budget or FakeBudget(),
         )
     )
@@ -427,6 +490,7 @@ def test_stopped_budget_skips_items_without_calling_llm(tmp_path: Path) -> None:
             questions_path=DEV_PATH,
             output_path=tmp_path / "eval.json",
             trace_dir=tmp_path / "traces",
+            cache_dir=tmp_path / "cache",
             limit=1,
             repeats=1,
             workers=2,
@@ -441,8 +505,17 @@ def test_stopped_budget_skips_items_without_calling_llm(tmp_path: Path) -> None:
     assert result["budget_stop_reason"] == "max_model_calls_per_run"
     assert result["budget"]["stopped"] is True
     assert result["extrapolated"]["valid"] is False
+    assert list((tmp_path / "cache").glob("*.json")) == []
     assert all(item["status"] == "skipped" for item in result["items"])
     assert all(item["budget_stopped"] is True for item in result["items"])
+    assert all(item["outcome"] == "wrong" for item in result["items"])
+    assert all(item["correct"] is False for item in result["items"])
+    assert all(
+        item["audit"]["claim_coverage"] == 0.0
+        and item["audit"]["evidence_support"] == 0.0
+        and item["support_status"] == "no_checkable_claims"
+        for item in result["items"]
+    )
     trace_files = sorted((tmp_path / "traces").glob("*.jsonl"))
     assert len(trace_files) == 3
     for trace_file in trace_files:
@@ -451,3 +524,485 @@ def test_stopped_budget_skips_items_without_calling_llm(tmp_path: Path) -> None:
         assert event["status"] == "skipped"
         assert event["budget_stopped"] is True
         assert event["budget_stop_reason"] == "max_model_calls_per_run"
+
+
+def test_failed_items_are_not_cached(tmp_path: Path) -> None:
+    config = _config()
+
+    class FailingLLM(FakeLLM):
+        def complete(
+            self,
+            messages: list[dict[str, Any]],
+            tools: list[ToolDefinition] | None = None,
+            *,
+            max_tokens: int,
+        ) -> LLMResponse:
+            raise RuntimeError("boom")
+
+    llm = FailingLLM(str(config["model"]), ["never-used"])
+    result = asyncio.run(
+        run_eval_async(
+            config,
+            config_path=CONFIG_PATH,
+            questions_path=DEV_PATH,
+            output_path=tmp_path / "eval.json",
+            trace_dir=tmp_path / "traces",
+            cache_dir=tmp_path / "cache",
+            limit=1,
+            repeats=1,
+            workers=1,
+            llm_factory=lambda: llm,
+            tool_client_factory=lambda label, trace_path: FakeToolClient([_tool()]),
+            budget=FakeBudget(),
+        )
+    )
+
+    assert result["counts"]["failed_items"] == 3
+    assert all(item["status"] == "failed" for item in result["items"])
+    assert all(item["outcome"] == "wrong" for item in result["items"])
+    assert all(item["audit"]["total_claims"] == 0 for item in result["items"])
+    assert list((tmp_path / "cache").glob("*.json")) == []
+
+
+def test_cache_key_changes_with_repeat_config_and_tool_settings() -> None:
+    question = {"id": "q1", "question": "What is X?", "category": "lookup"}
+    base = cache_key(
+        "agent", question, "system prompt", "cheap", 1, "tools-hash", 8, 1024
+    )
+    assert len(base) == 64
+    assert base == cache_key(
+        "agent", question, "system prompt", "cheap", 1, "tools-hash", 8, 1024
+    )
+    assert cache_key(
+        "agent", question, "system prompt", "cheap", 2, "tools-hash", 8, 1024
+    ) != base
+    assert cache_key(
+        "agent", question, "system prompt", "cheap", 3, "tools-hash", 8, 1024
+    ) != base
+    assert cache_key(
+        "no_tools", question, "system prompt", "cheap", 1, "tools-hash", 8, 1024
+    ) != base
+    assert cache_key(
+        "agent", question, "other prompt", "cheap", 1, "tools-hash", 8, 1024
+    ) != base
+    assert cache_key(
+        "agent", question, "system prompt", "expensive", 1, "tools-hash", 8, 1024
+    ) != base
+    assert cache_key(
+        "agent", question, "system prompt", "cheap", 1, "other-tools", 8, 1024
+    ) != base
+    assert cache_key(
+        "agent", question, "system prompt", "cheap", 1, "tools-hash", 4, 1024
+    ) != base
+
+
+class SequenceFakeLLM(FakeLLM):
+    """Fake LLM that returns a different answer text on each call."""
+
+    def __init__(self, model_alias: str, resolved_models: list[str]) -> None:
+        super().__init__(model_alias, resolved_models)
+        self.answer_texts: list[str] = []
+
+    def complete(
+        self,
+        messages: list[dict[str, Any]],
+        tools: list[ToolDefinition] | None = None,
+        *,
+        max_tokens: int,
+    ) -> LLMResponse:
+        response = super().complete(messages, tools, max_tokens=max_tokens)
+        answer = json.loads(response.content)
+        answer["verdict"] = f"answer-call-{self.calls}"
+        self.answer_texts.append(answer["verdict"])
+        return LLMResponse(
+            content=json.dumps(answer),
+            model=response.model,
+            provider=response.provider,
+            usage=response.usage,
+        )
+
+
+def test_repeats_have_distinct_cache_keys_and_do_not_reuse_repeat_one(
+    tmp_path: Path,
+) -> None:
+    config = _config()
+    llm = SequenceFakeLLM(str(config["model"]), ["resolved-x"])
+    result = asyncio.run(
+        run_eval_async(
+            config,
+            config_path=CONFIG_PATH,
+            questions_path=DEV_PATH,
+            output_path=tmp_path / "eval.json",
+            trace_dir=tmp_path / "traces",
+            cache_dir=tmp_path / "cache",
+            limit=1,
+            repeats=2,
+            workers=1,
+            llm_factory=lambda: llm,
+            tool_client_factory=lambda label, trace_path: FakeToolClient([_tool()]),
+            budget=FakeBudget(),
+        )
+    )
+
+    items = result["items"]
+    assert len(items) == 6
+    assert llm.calls == 6
+    assert all(item["cache_hit"] is False for item in items)
+    agent_repeat_one = next(
+        item
+        for item in items
+        if item["config"] == "agent" and item["repeat"] == 1
+    )
+    agent_repeat_two = next(
+        item
+        for item in items
+        if item["config"] == "agent" and item["repeat"] == 2
+    )
+    assert agent_repeat_one["cache_key"] != agent_repeat_two["cache_key"]
+    assert agent_repeat_one["answer"]["verdict"] != agent_repeat_two["answer"]["verdict"]
+    assert len(list((tmp_path / "cache").glob("*.json"))) == 6
+    no_tools_item = next(item for item in items if item["config"] == "no_tools")
+    assert no_tools_item["cache_key"] != agent_repeat_one["cache_key"]
+
+
+def test_rerun_with_repeats_two_hits_cache_with_zero_llm_calls(tmp_path: Path) -> None:
+    config = _config()
+    cache_dir = tmp_path / "cache"
+    first_llm = FakeLLM(str(config["model"]), ["resolved-x"])
+    first = asyncio.run(
+        run_eval_async(
+            config,
+            config_path=CONFIG_PATH,
+            questions_path=DEV_PATH,
+            output_path=tmp_path / "eval_first.json",
+            trace_dir=tmp_path / "traces_first",
+            cache_dir=cache_dir,
+            limit=1,
+            repeats=2,
+            workers=2,
+            llm_factory=lambda: first_llm,
+            tool_client_factory=lambda label, trace_path: FakeToolClient([_tool()]),
+            budget=FakeBudget(),
+        )
+    )
+    assert first_llm.calls == 6
+
+    second_llm = FakeLLM(str(config["model"]), ["resolved-x"])
+
+    def failing_tool_factory(label: str, trace_path: Path) -> Any:
+        raise AssertionError("tool client must not start on a cache hit")
+
+    second = asyncio.run(
+        run_eval_async(
+            config,
+            config_path=CONFIG_PATH,
+            questions_path=DEV_PATH,
+            output_path=tmp_path / "eval_second.json",
+            trace_dir=tmp_path / "traces_second",
+            cache_dir=cache_dir,
+            limit=1,
+            repeats=2,
+            workers=2,
+            llm_factory=lambda: second_llm,
+            tool_client_factory=failing_tool_factory,
+            budget=FakeBudget(),
+        )
+    )
+
+    assert second_llm.calls == 0
+    assert all(item["cache_hit"] is True for item in second["items"])
+    assert all(item["llm_calls"] == 0 for item in second["items"])
+    assert all(item["total_tokens"] == 0 for item in second["items"])
+    assert all(item["cost_usd"] is None for item in second["items"])
+    assert [item["answer"] for item in second["items"]] == [
+        item["answer"] for item in first["items"]
+    ]
+    assert [item["resolved_model"] for item in second["items"]] == [
+        "resolved-x" for _ in second["items"]
+    ]
+    assert all(
+        item["cached_usage"]["total_tokens"] == 15 for item in second["items"]
+    )
+    assert [item["outcome"] for item in second["items"]] == [
+        item["outcome"] for item in first["items"]
+    ]
+    assert [item["support_status"] for item in second["items"]] == [
+        item["support_status"] for item in first["items"]
+    ]
+    trace_files = sorted((tmp_path / "traces_second").glob("*.jsonl"))
+    assert len(trace_files) == 6
+    for trace_file in trace_files:
+        entries = [
+            json.loads(line)
+            for line in trace_file.read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        assert [entry.get("event") for entry in entries] == ["run"]
+
+
+def test_scoring_and_audit_fields_are_added_to_each_item(tmp_path: Path) -> None:
+    result, _ = _run_fake_eval(tmp_path, resolved_models=["resolved-x"])
+
+    for item in result["items"]:
+        assert item["outcome"] in {
+            "correct",
+            "wrong",
+            "overclaim",
+            "hallucination",
+            "refused",
+        }
+        assert isinstance(item["correct"], bool)
+        assert item["success"] is item["correct"]
+        assert set(item["audit"]) == {
+            "total_claims",
+            "checkable_claims",
+            "uncheckable_claims",
+            "supported_claims",
+            "unsupported_claims",
+            "misattributed_claims",
+            "claim_coverage",
+            "evidence_support",
+        }
+        assert item["support_status"] in {
+            "supported",
+            "not_supported",
+            "no_checkable_claims",
+        }
+        assert item["total_claims"] == item["audit"]["total_claims"]
+        assert item["claim_coverage"] == item["audit"]["claim_coverage"]
+        assert item["evidence_support"] == item["audit"]["evidence_support"]
+
+
+def test_analysis_cross_tab_categories_diseases_and_well_studied() -> None:
+    items = [
+        _analysis_item(
+            config="agent",
+            question_id="q-lookup",
+            category="lookup",
+            disease="rheumatoid-arthritis",
+            well_studied=True,
+            repeat=1,
+            correct=True,
+            checkable=2,
+            supported=2,
+            total_claims=3,
+            tool_calls=2,
+        ),
+        _analysis_item(
+            config="no_tools",
+            question_id="q-lookup",
+            category="lookup",
+            disease="rheumatoid-arthritis",
+            well_studied=True,
+            repeat=1,
+            correct=False,
+            checkable=2,
+            supported=1,
+            total_claims=2,
+            tool_calls=0,
+        ),
+        _analysis_item(
+            config="agent",
+            question_id="q-compare",
+            category="comparison",
+            disease="type-2-diabetes",
+            well_studied=False,
+            repeat=2,
+            correct=True,
+            checkable=1,
+            supported=0,
+            total_claims=1,
+            tool_calls=3,
+        ),
+        _analysis_item(
+            config="no_tools",
+            question_id="q-limits",
+            category="evidence-limits",
+            disease="type-2-diabetes",
+            well_studied=False,
+            repeat=2,
+            correct=False,
+            checkable=0,
+            supported=0,
+            total_claims=0,
+        ),
+    ]
+
+    analysis = build_analysis(
+        items,
+        disease_slugs=["rheumatoid-arthritis", "type-2-diabetes"],
+    )
+
+    cross_tab = analysis["overall"]["correctness_by_support"]
+    assert cross_tab["rows"]["correct"]["supported"] == 1
+    assert cross_tab["rows"]["correct"]["not_supported"] == 1
+    assert cross_tab["rows"]["incorrect"]["not_supported"] == 1
+    assert cross_tab["rows"]["incorrect"]["no_checkable_claims"] == 1
+    assert cross_tab["correct_but_unsupported"] == 1
+    assert cross_tab["correct_and_supported"] == 1
+    assert cross_tab["totals"]["total"] == 4
+
+    categories = analysis["overall"]["categories"]
+    assert categories["lookup"]["n_items"] == 2
+    assert categories["lookup"]["n_questions"] == 1
+    assert categories["lookup"]["correctness"] == pytest.approx(0.5)
+    assert categories["lookup"]["claim_coverage"] == pytest.approx(4 / 5)
+    assert categories["lookup"]["evidence_support"] == pytest.approx(3 / 4)
+    assert categories["lookup"]["correct_but_unsupported"] == 0
+    assert categories["comparison"]["correct_but_unsupported"] == 1
+    assert categories["multi-hop"]["n_items"] == 0
+    assert set(categories) >= set(CATEGORY_ORDER)
+
+    by_disease = analysis["overall"]["by_disease"]
+    assert by_disease["rheumatoid-arthritis"]["n_items"] == 2
+    assert by_disease["rheumatoid-arthritis"]["n_questions"] == 1
+    assert by_disease["type-2-diabetes"]["n_items"] == 2
+    assert by_disease["type-2-diabetes"]["correct_but_unsupported"] == 1
+
+    by_well = analysis["overall"]["by_well_studied"]
+    assert by_well["true"]["n_items"] == 2
+    assert by_well["false"]["n_items"] == 2
+    assert by_well["true"]["correctness"] == pytest.approx(0.5)
+
+    claim_audit = analysis["overall"]["claim_audit"]
+    assert claim_audit == {
+        "total_claims": 6,
+        "checkable_claims": 5,
+        "uncheckable_claims": 1,
+        "supported_claims": 3,
+        "unsupported_claims": 2,
+        "misattributed_claims": 0,
+    }
+
+
+def test_analysis_lookup_comparison_and_repeat_spread() -> None:
+    items = [
+        _analysis_item(
+            config="agent",
+            question_id="q1",
+            category="lookup",
+            disease="rheumatoid-arthritis",
+            well_studied=True,
+            repeat=1,
+            correct=True,
+            checkable=1,
+            supported=1,
+            tool_calls=2,
+            total_tokens=100,
+            elapsed_seconds=2.0,
+            cost_usd=0.5,
+        ),
+        _analysis_item(
+            config="agent",
+            question_id="q1",
+            category="lookup",
+            disease="rheumatoid-arthritis",
+            well_studied=True,
+            repeat=2,
+            correct=False,
+            checkable=1,
+            supported=0,
+            tool_calls=1,
+            total_tokens=50,
+            elapsed_seconds=1.0,
+            cost_usd=None,
+        ),
+        _analysis_item(
+            config="no_tools",
+            question_id="q1",
+            category="lookup",
+            disease="rheumatoid-arthritis",
+            well_studied=True,
+            repeat=1,
+            correct=False,
+            checkable=1,
+            supported=0,
+            tool_calls=0,
+            total_tokens=40,
+            elapsed_seconds=0.5,
+            cost_usd=0.1,
+        ),
+        _analysis_item(
+            config="unhelpful_prompt",
+            question_id="q1",
+            category="lookup",
+            disease="rheumatoid-arthritis",
+            well_studied=True,
+            repeat=1,
+            correct=False,
+            checkable=0,
+            supported=0,
+            tool_calls=0,
+            total_tokens=20,
+            elapsed_seconds=0.25,
+            cost_usd=0.05,
+        ),
+    ]
+
+    analysis = build_analysis(items)
+    comparison = analysis["lookup_comparison"]["agent_vs_no_tools_lookup"]
+    assert comparison["agent_correctness"] == pytest.approx(0.5)
+    assert comparison["no_tools_correctness"] == pytest.approx(0.0)
+    assert comparison["delta"] == pytest.approx(0.5)
+    assert comparison["agent_beats_no_tools"] is True
+    assert analysis["lookup_comparison"]["by_configuration"]["agent"]["n_items"] == 2
+
+    agent_spread = analysis["by_configuration"]["agent"]["repeat_spread"]
+    assert set(agent_spread["by_repeat"]) == {"1", "2"}
+    assert agent_spread["by_repeat"]["1"]["correctness"] == 1.0
+    assert agent_spread["by_repeat"]["2"]["correctness"] == 0.0
+    assert agent_spread["by_repeat"]["1"]["total_tokens"] == 100
+    assert agent_spread["by_repeat"]["1"]["llm_calls"] == 1
+    assert agent_spread["by_repeat"]["1"]["wall_clock_seconds"] == pytest.approx(2.0)
+    assert agent_spread["spread"]["correctness"] == {
+        "min": 0.0,
+        "max": 1.0,
+        "range": 1.0,
+        "stdev": 0.5,
+        "n_repeats": 2,
+    }
+    assert agent_spread["spread"]["claim_coverage"]["range"] == 0.0
+    assert agent_spread["spread"]["evidence_support"]["stdev"] == pytest.approx(0.5)
+
+    agent_tool_use = analysis["by_configuration"]["agent"]["tool_use"]
+    assert agent_tool_use["total_tool_calls"] == 3
+    assert agent_tool_use["items_with_tool_calls"] == 2
+    assert agent_tool_use["mean_tool_calls_per_item"] == pytest.approx(1.5)
+
+    agent_usage = analysis["by_configuration"]["agent"]["usage"]
+    assert agent_usage["total_tokens"] == 150
+    assert agent_usage["cost_usd"] is None
+    assert agent_usage["llm_calls"] == 2
+    assert agent_usage["wall_clock_seconds"] == pytest.approx(3.0)
+    assert analysis["by_configuration"]["no_tools"]["usage"]["cost_usd"] == pytest.approx(
+        0.1
+    )
+    assert analysis["overall"]["usage"]["total_tokens"] == 210
+
+
+def test_analysis_handles_missing_repeats_and_unsupported_vs_misattributed() -> None:
+    item = _analysis_item(
+        config="agent",
+        question_id="q1",
+        category="comparison",
+        disease="type-2-diabetes",
+        well_studied=False,
+        repeat=1,
+        correct=True,
+        checkable=2,
+        supported=0,
+    )
+    item["audit"]["unsupported_claims"] = 1
+    item["audit"]["misattributed_claims"] = 1
+    item["audit"]["evidence_support"] = 0.0
+    item["support_status"] = "not_supported"
+    item.pop("repeat")
+
+    analysis = build_analysis([item])
+
+    agent = analysis["by_configuration"]["agent"]
+    assert agent["repeat_spread"]["by_repeat"] == {}
+    assert agent["repeat_spread"]["spread"]["correctness"]["n_repeats"] == 0
+    assert agent["claim_audit"]["unsupported_claims"] == 1
+    assert agent["claim_audit"]["misattributed_claims"] == 1
+    assert analysis["overall"]["correctness_by_support"]["correct_but_unsupported"] == 1

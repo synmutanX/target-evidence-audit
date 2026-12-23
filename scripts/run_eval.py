@@ -12,6 +12,7 @@ import asyncio
 import json
 import os
 import re
+import statistics
 import sys
 import time
 from collections.abc import Callable, Mapping, Sequence
@@ -24,7 +25,11 @@ from agent.budget import RunBudget
 from agent.client import LLMClientError, LLMConfigError, create_llm_client
 from agent.graph import TargetEvidenceAgent, load_system_prompt
 from agent.mcp_client import MCPToolClient, load_tool_descriptions
+from evals.audit import audit_answer
 from evals.provenance import build_provenance, sha256_text
+from evals.scoring import score_answer
+from evals.snapshot_records import build_question_record_index
+from mcp_server.store import SnapshotStore
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_CONFIG = "configs/default.yaml"
@@ -32,6 +37,7 @@ DEFAULT_QUESTIONS = "evals/questions_dev.jsonl"
 DEFAULT_OUTPUT_DRY_RUN = "results/eval_dev_dry_run.json"
 DEFAULT_OUTPUT_BASELINE = "results/eval_dev_baseline.json"
 DEFAULT_TRACE_DIR_DRY_RUN = "traces/eval_dry_run"
+DEFAULT_CACHE_DIR = ".cache/eval"
 DEFAULT_TRACE_DIR_BASELINE = "traces/eval_dev"
 
 DEFAULT_CONFIG_PATH = REPO_ROOT / DEFAULT_CONFIG
@@ -46,6 +52,17 @@ CONFIGURATION_LABELS = ("agent", "no_tools", "unhelpful_prompt")
 CATEGORY_ORDER = ("lookup", "comparison", "multi-hop", "evidence-limits", "not-in-snapshot")
 DISEASE_PREFERENCE = ("rheumatoid-arthritis", "type-2-diabetes")
 EXTRAPOLATION_REPEATS = (1, 3, 5)
+AUDIT_COUNT_KEYS = (
+    "total_claims",
+    "checkable_claims",
+    "uncheckable_claims",
+    "supported_claims",
+    "unsupported_claims",
+    "misattributed_claims",
+    "claim_coverage",
+    "evidence_support",
+)
+SUPPORT_BUCKETS = ("supported", "not_supported", "no_checkable_claims")
 
 CONFIGURATION_SPECS = {
     "agent": {
@@ -234,6 +251,111 @@ def _append_jsonl(path: Path, payload: Mapping[str, Any]) -> None:
         handle.write(json.dumps(payload, ensure_ascii=False, sort_keys=True) + "\n")
 
 
+
+def cache_key(
+    config_label: str,
+    question: Mapping[str, Any] | str,
+    prompt_text: str,
+    configured_model: str,
+    repeat: int,
+    tool_descriptions_hash: str,
+    max_tool_calls: int,
+    max_output_tokens: int,
+) -> str:
+    """Return a SHA256 cache key for one evaluation item.
+
+    Repeat index, configuration label, prompt, model and tool settings are all
+    part of the key, so repeats and configurations can never share a cache
+    entry by accident.
+    """
+    if isinstance(question, Mapping):
+        question_id = question.get("id")
+        question_text = question.get("question")
+        question_hash = sha256_text(
+            json.dumps(question, ensure_ascii=False, sort_keys=True, default=str)
+        )
+    else:
+        question_id = None
+        question_text = str(question)
+        question_hash = sha256_text(question_text)
+    payload = {
+        "config_label": config_label,
+        "question_id": str(question_id) if question_id is not None else None,
+        "question_text": str(question_text) if question_text is not None else None,
+        "question_hash": question_hash,
+        "prompt_hash": sha256_text(prompt_text),
+        "configured_model": configured_model,
+        "repeat": int(repeat),
+        "tool_descriptions_hash": tool_descriptions_hash,
+        "tool_config_hash": sha256_text(
+            json.dumps(
+                {
+                    "tool_descriptions_hash": tool_descriptions_hash,
+                    "max_tool_calls": int(max_tool_calls),
+                    "max_output_tokens": int(max_output_tokens),
+                },
+                sort_keys=True,
+                separators=(",", ":"),
+            )
+        ),
+    }
+    return sha256_text(
+        json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    )
+
+
+def _cache_path(cache_dir: Path, key: str) -> Path:
+    return cache_dir / f"{key}.json"
+
+
+def _load_cached_item(cache_dir: Path, key: str) -> dict[str, Any] | None:
+    path = _cache_path(cache_dir, key)
+    if not path.is_file():
+        return None
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(payload, dict):
+        return None
+    if payload.get("cache_key") not in (None, key):
+        return None
+    if not isinstance(payload.get("trace_entries", []), list):
+        return None
+    return payload
+
+
+def _write_cached_item(cache_dir: Path, key: str, payload: Mapping[str, Any]) -> None:
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    path = _cache_path(cache_dir, key)
+    path.write_text(
+        json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+
+
+def _read_trace_entries(path: Path) -> list[dict[str, Any]]:
+    if not path.is_file():
+        return []
+    entries: list[dict[str, Any]] = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        parsed = json.loads(line)
+        if isinstance(parsed, dict):
+            entries.append(parsed)
+    return entries
+
+
+def _write_trace_entries(path: Path, entries: Sequence[Mapping[str, Any]]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as handle:
+        for entry in entries:
+            handle.write(
+                json.dumps(entry, ensure_ascii=False, sort_keys=True) + "\n"
+            )
+
+
 def _sum_item_metrics(items: Sequence[Mapping[str, Any]]) -> dict[str, int | float]:
     return {
         "input_tokens": sum(int(item.get("input_tokens", 0) or 0) for item in items),
@@ -312,6 +434,431 @@ def build_extrapolation(
     }
 
 
+def _audit_counts(item: Mapping[str, Any]) -> dict[str, int | float]:
+    audit = item.get("audit")
+    source: Mapping[str, Any] = audit if isinstance(audit, Mapping) else {}
+    counts: dict[str, int | float] = {}
+    for key in AUDIT_COUNT_KEYS:
+        default: int | float = 0.0 if key in {"claim_coverage", "evidence_support"} else 0
+        value = source.get(key, default)
+        if key in {"claim_coverage", "evidence_support"}:
+            counts[key] = float(value or 0.0)
+        else:
+            counts[key] = int(value or 0)
+    return counts
+
+
+def _item_is_correct(item: Mapping[str, Any]) -> bool:
+    outcome = item.get("outcome")
+    if isinstance(outcome, str) and outcome:
+        return outcome == "correct"
+    return bool(item.get("correct"))
+
+
+def _item_outcome(item: Mapping[str, Any]) -> str:
+    outcome = item.get("outcome")
+    if isinstance(outcome, str) and outcome:
+        return outcome
+    return "correct" if _item_is_correct(item) else "wrong"
+
+
+def _item_support_status(item: Mapping[str, Any]) -> str:
+    status = item.get("support_status")
+    if isinstance(status, str) and status in SUPPORT_BUCKETS:
+        return status
+    counts = _audit_counts(item)
+    if counts["checkable_claims"] == 0:
+        return "no_checkable_claims"
+    return "supported" if counts["evidence_support"] == 1.0 else "not_supported"
+
+
+def _item_usage(item: Mapping[str, Any]) -> dict[str, Any]:
+    usage = item.get("usage")
+    usage_map: Mapping[str, Any] = usage if isinstance(usage, Mapping) else {}
+
+    def pick(key: str) -> Any:
+        if key in item and item.get(key) is not None:
+            return item.get(key)
+        return usage_map.get(key)
+
+    cost_raw = pick("cost_usd")
+    return {
+        "input_tokens": int(pick("input_tokens") or 0),
+        "output_tokens": int(pick("output_tokens") or 0),
+        "total_tokens": int(pick("total_tokens") or 0),
+        "cost_usd": float(cost_raw) if cost_raw is not None else None,
+        "llm_calls": int(item.get("llm_calls", 0) or 0),
+        "tool_calls": int(item.get("tool_calls", 0) or 0),
+        "wall_clock_seconds": float(item.get("elapsed_seconds", 0.0) or 0.0),
+    }
+
+
+def _summarize_items(items: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    n_items = len(items)
+    question_ids = {
+        item.get("question_id")
+        for item in items
+        if item.get("question_id") is not None
+    }
+    correct = 0
+    outcome_counts: dict[str, int] = {}
+    total_claims = 0
+    checkable_claims = 0
+    supported_claims = 0
+    correct_but_unsupported = 0
+    correct_and_supported = 0
+    for item in items:
+        is_correct = _item_is_correct(item)
+        if is_correct:
+            correct += 1
+        outcome = _item_outcome(item)
+        outcome_counts[outcome] = outcome_counts.get(outcome, 0) + 1
+        counts = _audit_counts(item)
+        total_claims += int(counts["total_claims"])
+        checkable_claims += int(counts["checkable_claims"])
+        supported_claims += int(counts["supported_claims"])
+        support_status = _item_support_status(item)
+        if is_correct and support_status == "not_supported":
+            correct_but_unsupported += 1
+        if is_correct and support_status == "supported":
+            correct_and_supported += 1
+    return {
+        "n_items": n_items,
+        "n_questions": len(question_ids),
+        "correctness": correct / n_items if n_items else 0.0,
+        "claim_coverage": checkable_claims / total_claims if total_claims else 0.0,
+        "evidence_support": (
+            supported_claims / checkable_claims if checkable_claims else 0.0
+        ),
+        "outcome_counts": dict(sorted(outcome_counts.items())),
+        "correct_but_unsupported": correct_but_unsupported,
+        "correct_and_supported": correct_and_supported,
+    }
+
+
+def _correctness_by_support(items: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    rows: dict[str, dict[str, int]] = {
+        "correct": {bucket: 0 for bucket in SUPPORT_BUCKETS},
+        "incorrect": {bucket: 0 for bucket in SUPPORT_BUCKETS},
+    }
+    for item in items:
+        row = "correct" if _item_is_correct(item) else "incorrect"
+        bucket = _item_support_status(item)
+        rows[row][bucket] = rows[row].get(bucket, 0) + 1
+    for row in rows.values():
+        row["total"] = sum(row.get(bucket, 0) for bucket in SUPPORT_BUCKETS)
+    totals = {
+        bucket: rows["correct"].get(bucket, 0) + rows["incorrect"].get(bucket, 0)
+        for bucket in SUPPORT_BUCKETS
+    }
+    totals["total"] = len(items)
+    return {
+        "columns": list(SUPPORT_BUCKETS),
+        "rows": rows,
+        "totals": totals,
+        "correct_but_unsupported": rows["correct"].get("not_supported", 0),
+        "correct_and_supported": rows["correct"].get("supported", 0),
+    }
+
+
+def _aggregate_claim_audit(items: Sequence[Mapping[str, Any]]) -> dict[str, int]:
+    totals = {
+        key: 0
+        for key in (
+            "total_claims",
+            "checkable_claims",
+            "uncheckable_claims",
+            "supported_claims",
+            "unsupported_claims",
+            "misattributed_claims",
+        )
+    }
+    for item in items:
+        counts = _audit_counts(item)
+        for key in totals:
+            totals[key] += int(counts[key])
+    return totals
+
+
+def _summarize_tool_use(items: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    tool_calls = [int(item.get("tool_calls", 0) or 0) for item in items]
+    total_tool_calls = sum(tool_calls)
+    return {
+        "total_tool_calls": total_tool_calls,
+        "items_with_tool_calls": sum(1 for count in tool_calls if count > 0),
+        "mean_tool_calls_per_item": (
+            total_tool_calls / len(items) if items else 0.0
+        ),
+    }
+
+
+def _summarize_usage(
+    items: Sequence[Mapping[str, Any]],
+    budget_snapshot: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    input_tokens = 0
+    output_tokens = 0
+    total_tokens = 0
+    llm_calls = 0
+    tool_calls = 0
+    wall_clock_seconds = 0.0
+    all_costs_known = True
+    cost_sum = 0.0
+    for item in items:
+        usage = _item_usage(item)
+        input_tokens += int(usage["input_tokens"])
+        output_tokens += int(usage["output_tokens"])
+        total_tokens += int(usage["total_tokens"])
+        llm_calls += int(usage["llm_calls"])
+        tool_calls += int(usage["tool_calls"])
+        wall_clock_seconds += float(usage["wall_clock_seconds"])
+        if usage["cost_usd"] is None:
+            all_costs_known = False
+        else:
+            cost_sum += float(usage["cost_usd"])
+    budget = dict(budget_snapshot) if isinstance(budget_snapshot, Mapping) else {}
+    return {
+        "input_tokens": input_tokens,
+        "output_tokens": output_tokens,
+        "total_tokens": total_tokens,
+        "cost_usd": cost_sum if all_costs_known else None,
+        "llm_calls": llm_calls,
+        "tool_calls": tool_calls,
+        "wall_clock_seconds": wall_clock_seconds,
+        "budget_caps": {
+            "max_model_calls_per_run": budget.get("max_model_calls_per_run"),
+            "max_tokens_per_run": budget.get("max_tokens_per_run"),
+            "max_cost_usd_per_run": budget.get("max_cost_usd_per_run"),
+        },
+        "budget_usage": {
+            "model_calls": budget.get("model_calls"),
+            "total_tokens": budget.get("total_tokens"),
+            "total_cost_usd": budget.get("total_cost_usd"),
+            "stopped": budget.get("stopped"),
+            "stop_reason": budget.get("stop_reason"),
+        },
+        "budget_snapshot": budget,
+    }
+
+
+def _summarize_repeat_spread(items: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+    groups: dict[int, list[Mapping[str, Any]]] = {}
+    for item in items:
+        raw_repeat = item.get("repeat")
+        if isinstance(raw_repeat, bool) or raw_repeat is None:
+            continue
+        try:
+            repeat = int(raw_repeat)
+        except (TypeError, ValueError):
+            continue
+        groups.setdefault(repeat, []).append(item)
+    by_repeat: dict[str, dict[str, Any]] = {}
+    for repeat in sorted(groups):
+        group = groups[repeat]
+        summary = _summarize_items(group)
+        usage = _summarize_usage(group)
+        by_repeat[str(repeat)] = {
+            "n_items": summary["n_items"],
+            "correctness": summary["correctness"],
+            "claim_coverage": summary["claim_coverage"],
+            "evidence_support": summary["evidence_support"],
+            "correct_but_unsupported": summary["correct_but_unsupported"],
+            "total_tokens": usage["total_tokens"],
+            "llm_calls": usage["llm_calls"],
+            "wall_clock_seconds": usage["wall_clock_seconds"],
+        }
+    spread: dict[str, dict[str, Any]] = {}
+    for key in ("correctness", "claim_coverage", "evidence_support"):
+        values = [float(block[key]) for block in by_repeat.values()]
+        if values:
+            spread[key] = {
+                "min": min(values),
+                "max": max(values),
+                "range": max(values) - min(values),
+                "stdev": statistics.pstdev(values),
+                "n_repeats": len(values),
+            }
+        else:
+            spread[key] = {
+                "min": None,
+                "max": None,
+                "range": 0.0,
+                "stdev": 0.0,
+                "n_repeats": 0,
+            }
+    return {"by_repeat": by_repeat, "spread": spread}
+
+
+def _enrich_items(
+    items: Sequence[Mapping[str, Any]],
+    question_meta: Mapping[str, Mapping[str, Any]] | None,
+) -> list[dict[str, Any]]:
+    enriched: list[dict[str, Any]] = []
+    for item in items:
+        enriched_item = dict(item)
+        question_id = enriched_item.get("question_id")
+        question = (
+            question_meta.get(question_id)
+            if question_meta is not None and question_id is not None
+            else None
+        )
+        if isinstance(question, Mapping):
+            if enriched_item.get("category") is None:
+                enriched_item["category"] = question.get("category")
+            if enriched_item.get("disease") is None:
+                enriched_item["disease"] = question.get("disease")
+            if enriched_item.get("well_studied") is None:
+                enriched_item["well_studied"] = question.get("well_studied")
+        enriched.append(enriched_item)
+    return enriched
+
+
+def _well_studied_key(item: Mapping[str, Any]) -> str:
+    value = item.get("well_studied")
+    if value is None:
+        return "unknown"
+    if isinstance(value, str):
+        lowered = value.strip().lower()
+        if lowered in {"true", "false"}:
+            return lowered
+    return "true" if bool(value) else "false"
+
+
+def _section_analysis(
+    items: Sequence[Mapping[str, Any]],
+    *,
+    disease_slugs: Sequence[str],
+    budget_snapshot: Mapping[str, Any] | None,
+) -> dict[str, Any]:
+    categories: dict[str, dict[str, Any]] = {}
+    category_names = list(CATEGORY_ORDER)
+    for item in items:
+        category = item.get("category")
+        if isinstance(category, str) and category not in category_names:
+            category_names.append(category)
+    for category in category_names:
+        categories[category] = _summarize_items(
+            [item for item in items if item.get("category") == category]
+        )
+    diseases: list[str] = list(dict.fromkeys(str(slug) for slug in disease_slugs))
+    for item in items:
+        disease = item.get("disease")
+        if isinstance(disease, str) and disease not in diseases:
+            diseases.append(disease)
+    by_disease = {
+        disease: _summarize_items(
+            [item for item in items if item.get("disease") == disease]
+        )
+        for disease in diseases
+    }
+    by_well_studied: dict[str, dict[str, Any]] = {
+        "true": _summarize_items(
+            [item for item in items if _well_studied_key(item) == "true"]
+        ),
+        "false": _summarize_items(
+            [item for item in items if _well_studied_key(item) == "false"]
+        ),
+    }
+    if any(_well_studied_key(item) == "unknown" for item in items):
+        by_well_studied["unknown"] = _summarize_items(
+            [item for item in items if _well_studied_key(item) == "unknown"]
+        )
+    return {
+        "categories": categories,
+        "correctness_by_support": _correctness_by_support(items),
+        "by_disease": by_disease,
+        "by_well_studied": by_well_studied,
+        "repeat_spread": _summarize_repeat_spread(items),
+        "claim_audit": _aggregate_claim_audit(items),
+        "lookup": _summarize_items(
+            [item for item in items if item.get("category") == "lookup"]
+        ),
+        "tool_use": _summarize_tool_use(items),
+        "usage": _summarize_usage(items, budget_snapshot),
+    }
+
+
+def build_analysis(
+    items: Sequence[Mapping[str, Any]],
+    *,
+    question_meta: Mapping[str, Mapping[str, Any]] | None = None,
+    disease_slugs: Sequence[str] | None = None,
+    budget_snapshot: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Build the Task 7 analysis blocks for all configurations and overall."""
+    enriched = _enrich_items(items, question_meta)
+    if disease_slugs is None:
+        slugs = sorted(
+            {
+                str(item.get("disease"))
+                for item in enriched
+                if isinstance(item.get("disease"), str)
+            }
+        )
+    else:
+        slugs = list(dict.fromkeys(str(slug) for slug in disease_slugs))
+    labels = list(CONFIGURATION_LABELS)
+    for item in enriched:
+        config = item.get("config")
+        if isinstance(config, str) and config not in labels:
+            labels.append(config)
+    by_configuration = {
+        label: _section_analysis(
+            [item for item in enriched if item.get("config") == label],
+            disease_slugs=slugs,
+            budget_snapshot=budget_snapshot,
+        )
+        for label in labels
+    }
+    overall = _section_analysis(
+        enriched, disease_slugs=slugs, budget_snapshot=budget_snapshot
+    )
+    lookup_by_configuration = {
+        label: by_configuration[label]["lookup"] for label in labels
+    }
+    agent_correctness = float(lookup_by_configuration.get("agent", {}).get("correctness", 0.0))
+    no_tools_correctness = float(
+        lookup_by_configuration.get("no_tools", {}).get("correctness", 0.0)
+    )
+    agent_vs_no_tools = {
+        "agent_correctness": agent_correctness,
+        "no_tools_correctness": no_tools_correctness,
+        "delta": agent_correctness - no_tools_correctness,
+        "agent_beats_no_tools": agent_correctness > no_tools_correctness,
+    }
+    return {
+        "by_configuration": by_configuration,
+        "overall": overall,
+        "categories": overall["categories"],
+        "correctness_by_support": overall["correctness_by_support"],
+        "by_disease": overall["by_disease"],
+        "by_well_studied": overall["by_well_studied"],
+        "repeat_spread": {
+            **{
+                label: by_configuration[label]["repeat_spread"] for label in labels
+            },
+            "overall": overall["repeat_spread"],
+        },
+        "claim_audit": {
+            **{label: by_configuration[label]["claim_audit"] for label in labels},
+            "overall": overall["claim_audit"],
+        },
+        "lookup_comparison": {
+            "by_configuration": lookup_by_configuration,
+            "agent_vs_no_tools_lookup": agent_vs_no_tools,
+        },
+        "agent_vs_no_tools_lookup": agent_vs_no_tools,
+        "tool_use": {
+            **{label: by_configuration[label]["tool_use"] for label in labels},
+            "overall": overall["tool_use"],
+        },
+        "usage": {
+            **{label: by_configuration[label]["usage"] for label in labels},
+            "overall": overall["usage"],
+        },
+    }
+
+
 def _skipped_item(
     *,
     label: str,
@@ -380,6 +927,8 @@ def _skipped_item(
         "budget_stop_reason": stop_reason,
         "elapsed_seconds": 0.0,
         "trace_path": str(trace_path),
+        "cache_hit": False,
+        "cache_key": None,
     }
 
 
@@ -392,17 +941,88 @@ async def _execute_item(
     llm: Any,
     tool_client_factory: Callable[[str, Path], Any],
     trace_dir: Path,
+    cache_dir: Path,
     prompts: Mapping[str, str],
     tool_descriptions: Mapping[str, str],
+    tool_descriptions_hash: str,
     max_tool_calls: int,
     max_output_tokens: int,
     budget: Any,
 ) -> dict[str, Any]:
     trace_path = trace_dir / _trace_filename(label, str(question["id"]), repeat)
     trace_path.parent.mkdir(parents=True, exist_ok=True)
-    trace_path.write_text("", encoding="utf-8")
 
     configured_model = str(config.get("model") or "")
+    item_cache_key = cache_key(
+        label,
+        question,
+        prompts[label],
+        configured_model,
+        repeat,
+        tool_descriptions_hash,
+        max_tool_calls,
+        max_output_tokens,
+    )
+    cache_load_start = time.perf_counter()
+    cached = _load_cached_item(cache_dir, item_cache_key)
+    if cached is not None:
+        cached_trace_entries = cached.get("trace_entries") or []
+        if not isinstance(cached_trace_entries, list):
+            cached_trace_entries = []
+        _write_trace_entries(trace_path, cached_trace_entries)
+        cache_elapsed = time.perf_counter() - cache_load_start
+        cached_usage_raw = cached.get("usage")
+        cached_usage: dict[str, Any] = (
+            dict(cached_usage_raw) if isinstance(cached_usage_raw, Mapping) else {}
+        )
+        cached_resolved_models = [
+            str(model)
+            for model in (cached.get("resolved_models") or [])
+            if model is not None and str(model)
+        ]
+        cached_resolved_model = cached.get("resolved_model")
+        if cached_resolved_model is not None:
+            cached_resolved_model = str(cached_resolved_model)
+        return {
+            "config": label,
+            "question_id": question["id"],
+            "category": question.get("category"),
+            "disease": question.get("disease"),
+            "well_studied": question.get("well_studied"),
+            "repeat": repeat,
+            "status": "completed",
+            "answer": cached.get("answer"),
+            "schema_failure": cached.get("schema_failure"),
+            "error": cached.get("error"),
+            "usage": {
+                "input_tokens": 0,
+                "output_tokens": 0,
+                "total_tokens": 0,
+                "cost_usd": None,
+            },
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "total_tokens": 0,
+            "cost_usd": None,
+            "llm_calls": 0,
+            "tool_calls": 0,
+            "configured_model": str(
+                cached.get("configured_model") or configured_model
+            ),
+            "resolved_model": cached_resolved_model,
+            "resolved_models": cached_resolved_models,
+            "model_changed": bool(cached.get("model_changed", False)),
+            "budget_stopped": False,
+            "budget_stop_reason": None,
+            "elapsed_seconds": cache_elapsed,
+            "trace_path": str(trace_path),
+            "cache_hit": True,
+            "cache_key": item_cache_key,
+            "cached_usage": cached_usage,
+            "cached_llm_calls": int(cached.get("llm_calls", 0) or 0),
+            "cached_tool_calls": int(cached.get("tool_calls", 0) or 0),
+        }
+    trace_path.write_text("", encoding="utf-8")
     answer: Any = None
     schema_failure: Any = None
     error: str | None = None
@@ -528,6 +1148,35 @@ async def _execute_item(
     }
     _append_jsonl(trace_path, event)
 
+    if (
+        status == "completed"
+        and not budget_stopped
+        and error is None
+        and schema_failure is None
+    ):
+        trace_entries = _read_trace_entries(trace_path)
+        _write_cached_item(
+            cache_dir,
+            item_cache_key,
+            {
+                "cache_key": item_cache_key,
+                "config": label,
+                "question_id": question["id"],
+                "repeat": repeat,
+                "answer": answer,
+                "schema_failure": schema_failure,
+                "error": error,
+                "usage": usage,
+                "llm_calls": llm_calls,
+                "tool_calls": tool_calls,
+                "configured_model": configured_model,
+                "resolved_model": resolved_model,
+                "resolved_models": resolved_models,
+                "model_changed": model_changed,
+                "trace_entries": trace_entries,
+            },
+        )
+
     return {
         "config": label,
         "question_id": question["id"],
@@ -554,8 +1203,9 @@ async def _execute_item(
         "budget_stop_reason": budget_stop_reason,
         "elapsed_seconds": elapsed_seconds,
         "trace_path": str(trace_path),
+        "cache_hit": False,
+        "cache_key": item_cache_key,
     }
-
 
 async def run_eval_async(
     config: Mapping[str, Any],
@@ -564,6 +1214,7 @@ async def run_eval_async(
     questions_path: str | Path = DEFAULT_QUESTIONS_PATH,
     output_path: str | Path | None = None,
     trace_dir: str | Path | None = None,
+    cache_dir: str | Path | None = None,
     limit: int | None = None,
     repeats: int | None = None,
     workers: int | None = None,
@@ -618,6 +1269,17 @@ async def run_eval_async(
             )
         )
     trace_dir = Path(trace_dir)
+    if cache_dir is None:
+        evaluation = config_dict.get("evaluation")
+        raw_cache_dir = (
+            evaluation.get("cache_dir")
+            if isinstance(evaluation, Mapping)
+            else None
+        )
+        if not raw_cache_dir:
+            raw_cache_dir = DEFAULT_CACHE_DIR
+        cache_dir = _repo_path(str(raw_cache_dir))
+    cache_dir = Path(cache_dir)
 
     if all_questions is None:
         all_question_list = load_questions(questions_path)
@@ -641,6 +1303,15 @@ async def run_eval_async(
         label: load_system_prompt(path) for label, path in _SYSTEM_PROMPT_PATHS.items()
     }
     tool_descriptions = load_tool_descriptions(TOOL_DESCRIPTIONS_PATH)
+    tool_descriptions_hash = sha256_text(
+        json.dumps(tool_descriptions, ensure_ascii=False, sort_keys=True)
+    )
+    snapshot_store = SnapshotStore(SNAPSHOT_DIR)
+    question_meta = {
+        str(question.get("id")): question
+        for question in selected_list
+        if question.get("id") is not None
+    }
 
     if llm_factory is None:
 
@@ -691,14 +1362,72 @@ async def run_eval_async(
                 llm=llm,
                 tool_client_factory=tool_client_factory,
                 trace_dir=trace_dir,
+                cache_dir=cache_dir,
                 prompts=prompts,
                 tool_descriptions=tool_descriptions,
+                tool_descriptions_hash=tool_descriptions_hash,
                 max_tool_calls=max_tool_calls,
                 max_output_tokens=max_output_tokens,
                 budget=budget,
             )
 
-    items = list(await asyncio.gather(*(run_one(*entry) for entry in plan)))
+    raw_items = list(await asyncio.gather(*(run_one(*entry) for entry in plan)))
+    record_index_cache: dict[str, Mapping[str, Any]] = {}
+    items = []
+    for raw_item in raw_items:
+        item = dict(raw_item)
+        question = question_meta.get(str(item.get("question_id")))
+        if question is None:
+            question = {
+                "id": item.get("question_id"),
+                "category": item.get("category"),
+                "disease": item.get("disease"),
+                "well_studied": item.get("well_studied"),
+            }
+        elif item.get("well_studied") is None:
+            item["well_studied"] = question.get("well_studied")
+        answer = item.get("answer")
+        has_answer = isinstance(answer, Mapping)
+        trace_path = item.get("trace_path")
+        trace_arg: Any = []
+        if isinstance(trace_path, str) and trace_path and Path(trace_path).is_file():
+            trace_arg = trace_path
+        if has_answer and item.get("status") == "completed" and isinstance(trace_arg, str):
+            question_key = str(question.get("id"))
+            record_index = record_index_cache.get(question_key)
+            if record_index is None:
+                record_index = build_question_record_index(question, snapshot_store)
+                record_index_cache[question_key] = record_index
+            scoring = score_answer(question, answer)
+            audit = audit_answer(answer, trace_arg, record_index)
+        else:
+            scoring = score_answer(question, {})
+            audit = audit_answer({}, trace_arg, {})
+        item["scoring"] = scoring
+        item["outcome"] = scoring.get("outcome")
+        item["correct"] = scoring.get("outcome") == "correct"
+        item["success"] = item["correct"]
+        item["audit"] = {
+            key: audit.get(
+                key, 0.0 if key in {"claim_coverage", "evidence_support"} else 0
+            )
+            for key in AUDIT_COUNT_KEYS
+        }
+        item["total_claims"] = int(item["audit"]["total_claims"])
+        item["checkable_claims"] = int(item["audit"]["checkable_claims"])
+        item["uncheckable_claims"] = int(item["audit"]["uncheckable_claims"])
+        item["supported_claims"] = int(item["audit"]["supported_claims"])
+        item["unsupported_claims"] = int(item["audit"]["unsupported_claims"])
+        item["misattributed_claims"] = int(item["audit"]["misattributed_claims"])
+        item["claim_coverage"] = float(item["audit"]["claim_coverage"])
+        item["evidence_support"] = float(item["audit"]["evidence_support"])
+        if item["audit"]["checkable_claims"] == 0:
+            item["support_status"] = "no_checkable_claims"
+        elif item["audit"]["evidence_support"] == 1.0:
+            item["support_status"] = "supported"
+        else:
+            item["support_status"] = "not_supported"
+        items.append(item)
 
     budget_snapshot = budget.snapshot()
     budget_stopped = bool(getattr(budget, "stopped", False)) or any(
@@ -840,20 +1569,50 @@ async def run_eval_async(
         "system_prompts": {
             label: str(path) for label, path in _SYSTEM_PROMPT_PATHS.items()
         },
+        "system_prompt_hashes": {
+            label: sha256_text(prompts[label]) for label in CONFIGURATION_LABELS
+        },
         "tool_descriptions": str(TOOL_DESCRIPTIONS_PATH),
+        "tool_descriptions_hash": tool_descriptions_hash,
         "snapshot": str(SNAPSHOT_PATH),
+        "cache_dir": str(cache_dir),
+        "cache_policy": (
+            "Per-item disk cache keyed by config, question, prompt hash, model, "
+            "repeat, and tool config. Cache hits replay cached trace entries and "
+            "report zero current usage/calls; cached usage is kept in cached_usage. "
+            "Budget-stopped, failed, and schema-failure items are not cached."
+        ),
     }
+    configurations_metadata = {
+        label: {
+            **dict(CONFIGURATION_SPECS[label]),
+            "prompt_hash": sha256_text(prompts[label]),
+            "tool_descriptions_hash": tool_descriptions_hash,
+        }
+        for label in CONFIGURATION_LABELS
+    }
+    analysis = build_analysis(
+        items,
+        question_meta=question_meta,
+        disease_slugs=list(
+            dict.fromkeys(
+                str(entry.get("slug"))
+                for entry in (config_dict.get("diseases") or [])
+                if isinstance(entry, Mapping) and entry.get("slug")
+            )
+        ),
+        budget_snapshot=budget_snapshot,
+    )
 
     result = {
         "schema_version": 1,
         "mode": "dry_run" if limit is not None else "baseline",
         "counts": counts,
         "settings": settings,
-        "configurations": {
-            label: dict(CONFIGURATION_SPECS[label]) for label in CONFIGURATION_LABELS
-        },
+        "configurations": configurations_metadata,
         "questions": questions_metadata,
         "items": items,
+        "analysis": analysis,
         "extrapolated": extrapolated,
         "budget": budget_snapshot,
         "budget_stopped": budget_stopped,
