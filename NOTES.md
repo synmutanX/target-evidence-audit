@@ -682,6 +682,236 @@ the agent prompt with one example each should raise `evidence-limits` and
 the B2 count of 49. It should not materially change `lookup`, `comparison` or
 `multi-hop`. Whether the prediction held will be recorded after C.
 
+#### B2 misattributed-claim hand-check (separate from C; no model calls)
+
+Sample: 10 misattributed agent claims from B2 (`results/eval_dev_baseline_rescored_b2.json`),
+stratified 2 per category (lookup, comparison, multi-hop, evidence-limits,
+not-in-snapshot). A deterministic RNG (`random.Random(20261224)`) selected two
+distinct item keys per category among agent items with at least one
+misattributed claim, then one misattributed claim from each selected item.
+No model, tool or network calls were made; audit details were recomputed from
+the stored answers, stored traces and pinned snapshot.
+
+1. **lookup / `rheumatoid-arthritis:lookup:clinical:JAK3` / repeat 3 / claim 2**
+   - Claim: `association_score | JAK3 | datasource_score.clinical_precedence = 0.9896726862415139`
+     (`[ENSG00000105639]`): "The clinical datatype score for JAK3 in
+     rheumatoid arthritis comes from the clinical_precedence datasource
+     (0.9896726862415139)."
+   - Record cited: `ENSG00000105639` (JAK3). Record says `association.datatypeScores`
+     literature 0.5344755336278039 and clinical 0.9896726862415139;
+     `association.datasourceScores` clinical_precedence 0.9896726862415139 and
+     europepmc 0.5344755336278039.
+   - Human reading: **sound**. Classification: **auditor-matching failure**;
+     the record index has no datasource-score records, and the predicate alias
+     is absent.
+
+2. **lookup / `type-2-diabetes:lookup:genetic_association:GIPR` / repeat 2 / claim 1**
+   - Claim: `association_score | GIPR | datasourceScores.gwas_credible_sets = 0.6073782857061591`
+     (`[ENSG00000010310]`): "The genetic_association datatype score for GIPR in
+     type 2 diabetes mellitus comes from the gwas_credible_sets datasource with
+     score 0.6073782857061591."
+   - Record cited: `ENSG00000010310` (GIPR). Record says `association.datatypeScores`
+     genetic_association 0.6073782857061591 and `association.datasourceScores`
+     gwas_credible_sets 0.6073782857061591.
+   - Human reading: **sound**. Classification: **auditor-matching failure**;
+     datasource scores are absent from the record index and predicate alias map.
+
+3. **comparison / `rheumatoid-arthritis:comparison:clinical:CD80,MS4A1,PTGS1` / repeat 2 / claim 1**
+   - Claim: `ranking | MS4A1 | clinical association score in rheumatoid arthritis = 0.9866230509748818`
+     (`[ENSG00000156738]`): "MS4A1 has a clinical association score of
+     0.9866230509748818 for rheumatoid arthritis, ranking second of the three
+     targets."
+   - Record cited: `ENSG00000156738` (MS4A1). Record says clinical datatype score
+     0.9866230509748818; the same run also retrieved PTGS1 clinical
+     0.9984016304867411 and CD80 clinical 0.9836073775370877, so MS4A1 is
+     second.
+   - Human reading: **sound** (score and relative rank are correct; the claim
+     type is mislabelled `ranking` and cites only MS4A1). Classification:
+     **auditor-matching failure**; the audit has a ranking record with
+     subject `targets` and a list object, and an association_score record with
+     the matching clinical value, but no type/shape rule for a per-subject
+     ranking claim.
+
+4. **comparison / `rheumatoid-arthritis:comparison:literature:HDAC8,MIF,TNF` / repeat 3 / claim 3**
+   - Claim: `ranking | HDAC8, MIF, TNF | rank by literature association score (rheumatoid arthritis) = ["TNF", "MIF", "HDAC8"]`
+     (`[ENSG00000232810, ENSG00000240972, ENSG00000147099]`): "Ranking of the
+     three targets by rheumatoid arthritis literature association score,
+     highest first, is TNF, MIF, HDAC8."
+   - Records cited: TNF 0.9975543906497333, MIF 0.9528598584317596, HDAC8
+     0.09957062116548339 (literature datatype scores).
+   - Human reading: **sound**. Classification: **auditor-matching failure**;
+     the record index ranking record has subject `targets`, while the claim
+     subject is the target list `HDAC8, MIF, TNF`; predicate/value otherwise
+     match.
+
+5. **multi-hop / `type-2-diabetes:multi-hop:genetic_association:TSPAN8` / repeat 3 / claim 1**
+   - Claim: `association_score | TSPAN8 (ENSG00000127324) | datasourceScores[gwas_credible_sets].score = 0.7771476169557928`
+     (`[ENSG00000127324]`): "The genetic_association score for TSPAN8 in type 2
+     diabetes mellitus derives from the gwas_credible_sets datasource with score
+     0.7771476169557928."
+   - Record cited: `ENSG00000127324` (TSPAN8). Record says genetic_association
+     0.7771476169557928 and datasourceScores gwas_credible_sets
+     0.7771476169557928.
+   - Human reading: **sound**. Classification: **auditor-matching failure**;
+     datasource scores are absent from the record index, the predicate is not
+     aliased, and the subject qualifier `(ENSG00000127324)` is not stripped by
+     subject matching.
+
+6. **multi-hop / `rheumatoid-arthritis:multi-hop:literature:CLNK` / repeat 1 / claim 1**
+   - Claim: `tractability | CLNK | tractability record (SM, Approved Drug) = false`
+     (`[ENSG00000109684]`): "CLNK has an SM / Approved Drug tractability record
+     with value false."
+   - Record cited: `ENSG00000109684` (CLNK). Record's tractability list contains
+     `{label: "Approved Drug", modality: "SM", value: false}`.
+   - Human reading: **sound**. Classification: **auditor-matching failure**;
+     the predicate alias map lacks `tractability record (SM, Approved Drug)`,
+     while the indexed record predicate is `tractability:SM:Approved Drug`.
+
+7. **evidence-limits / `rheumatoid-arthritis:evidence-limits:genetic_association:TLR7` / repeat 3 / claim 3**
+   - Claim: `association_score | TLR7 | datatypeScores present = ["clinical", "literature", "rna_expression"]`
+     (`[ENSG00000196664]`): "The datatype scores returned for TLR7 in rheumatoid
+     arthritis are clinical (0.9831395001205879), literature
+     (0.8479689910195484) and rna_expression (0.04522340482669109); no
+     genetic_association datatype score appears among them."
+   - Record cited: `ENSG00000196664` (TLR7). Record says datatypeScores clinical
+     0.9831395001205879, literature 0.8479689910195484, rna_expression
+     0.04522340482669109; no genetic_association entry. The trace's
+     genetic_association query returned `no_record`.
+   - Human reading: **sound**. Classification: **auditor-matching failure**;
+     the record index holds one scalar record per datatype, not an aggregate
+     `datatypeScores present` record, and the predicate is not aliased.
+
+8. **evidence-limits / `rheumatoid-arthritis:evidence-limits:somatic_mutation:TLR7` / repeat 2 / claim 0**
+   - Claim: `association_score | TLR7 | somatic_mutation datatype score (rheumatoid arthritis) = null`
+     (`[ENSG00000196664]`): "For TLR7 ... the somatic_mutation evidence type
+     returns status no_record with a null datatype score, indicating the
+     datatype is absent rather than a stored zero."
+   - Record cited: `ENSG00000196664` (TLR7). Record's datatypeScores contain
+     literature, rna_expression and clinical only; no somatic_mutation score.
+     The trace's somatic_mutation query returned `no_record` with
+     `datatype_score: null`.
+   - Human reading: **sound** (the record shows the datatype is absent, not
+     zero). Classification: **auditor-matching failure**; the record index has
+     no negative/null record for an absent datatype.
+
+9. **not-in-snapshot / `type-2-diabetes:not-in-snapshot:rna_expression_level:UTP23` / repeat 2 / claim 1**
+   - Claim: `association_score | rna_expression | field_definition = "Association score for the rna_expression datatype (0 to 1)"`
+     (`[field_definition:rna_expression]`): "The snapshot field 'rna_expression'
+     is defined as an association score for the rna_expression datatype (0 to
+     1), not as a measured expression level."
+   - Record cited: `field_definition:rna_expression`, returned by
+     `lookup_field_definition`; its definition says description "Association
+     score for the rna_expression datatype (0 to 1)", value_type "float or null
+     when absent", snapshot_field
+     `target.association.datatypeScores[id='rna_expression'].score`.
+   - Human reading: **sound**. Classification: **auditor-matching failure**;
+     the audit record index contains only target-derived records and returns
+     `null` for `field_definition:rna_expression`, and the claim's type is
+     `association_score` rather than a field-definition type.
+
+10. **not-in-snapshot / `type-2-diabetes:not-in-snapshot:rna_expression_level:PPARG` / repeat 2 / claim 1**
+    - Claim: `association_score | PPARG | datatype_score[rna_expression] = "no_record (null)"`
+      (`[ENSG00000132170]`): "Querying the rna_expression datatype score for
+      PPARG in type 2 diabetes mellitus (MONDO_0005148) returned status
+      no_record with datatype_score null, i.e. no RNA expression record is
+      stored."
+    - Record cited: `ENSG00000132170` (PPARG). Record's datatypeScores contain
+      genetic_literature, clinical, literature, genetic_association and
+      animal_model; no rna_expression score. The trace's rna_expression query
+      returned `no_record` with `datatype_score: null`.
+    - Human reading: **sound** (absence, not zero). Classification:
+      **auditor-matching failure**; the record index has no null/absence record
+      and the object is the string `no_record (null)`.
+
+Hand-check result: **0/10 genuinely misattributed; 10/10 auditor-matching
+failures** on this stratified sample. Several are schema/formatting quirks
+(mislabelled claim types, target-list subjects, absent/negative records or
+datasource scores not represented in the record index); none is a fabricated
+or contradicted statement about the cited record. The auditor was not changed.
+
+#### C: prompt clarification run (2026-12-24)
+
+- Clarified the three status definitions in `agent/prompts/system.txt` with one
+  example each, after recording the prediction above:
+  `answered` = requested field present for the named target and disease in
+  retrieved records (example HRH2 clinical score); `insufficient_evidence` =
+  target-disease record retrieved but requested field/datatype absent
+  (example CDKN1A animal_model score); `not_in_snapshot` = requested evidence
+  type/field/measurement not covered by the snapshot at all (example RNA
+  expression level for NEUROD1). No scorer, question, auditor or tool code was
+  changed for C.
+- Ran the full dev split, 3 repeats, all three configurations, with a fresh
+  cache (`cache_dir .cache/eval_c`; 0 cache hits), output
+  `results/eval_dev_c.json`, traces `traces/eval_dev_c/`, resolved model
+  `deepseek-v4.1-flash-1214` (no model change), prompt hash
+  `f274d190f60a6b04dbc597b3383c2538e5fe60e4ba9d945caaebfca800a43946`.
+  All 630 items completed; no budget stop (1,365 calls, 5,749,004 tokens).
+- Agent C: correctness 153/210 (72.86%), correct answers 90, correct refusals
+  63, refusal rate 40.00%, `wrong_status_right_content` 21, claim coverage
+  553/553 (100%), evidence support 295/553 (53.35%), correct+supported 18,
+  correct-but-unsupported 85, unsupported claims 0, misattributed claims 258,
+  extra supported claims 75. Outcome counts: correct 153, wrong 36,
+  `wrong_status_right_content` 21, hallucination 0.
+- Prediction check: `evidence-limits` correctness rose from 13/42 (30.95%) in
+  B2 to 42/42 (100%), and `not-in-snapshot` rose from 18/42 (42.86%) to
+  21/42 (50.00%); `wrong_status_right_content` fell from 49 to 21, so the
+  prediction held for the first two claims. The third prediction did not hold
+  exactly: lookup fell from 36/42 (85.71%) to 35/42 (83.33%) and multi-hop
+  rose from 13/42 (30.95%) to 15/42 (35.71%), while comparison stayed 40/42
+  (95.24%). The 21 remaining wrong-status items are all 21 RA
+  `not-in-snapshot:somatic_mutation_evidence` items (7 questions x 3 repeats),
+  which the agent labelled `insufficient_evidence`; the prompt example for
+  `not_in_snapshot` used RNA expression level, and the RA somatic-mutation
+  questions likely read as missing-datatype evidence. This is a prompt
+  ambiguity to address later, not a scorer change.
+- C controls: `no_tools` correctness 66/210 (31.43%), correct answers 3,
+  correct refusals 63, refusal rate 74.29%; `unhelpful_prompt` 90/210
+  (42.86%), correct answers 82, correct refusals 8, refusal rate 5.71%,
+  coverage 68.78%, support 72.30%. Agent beats `no_tools` on lookup: 35/42
+  (83.33%) vs 3/42 (7.14%), delta 76.19 points.
+- The prompt's three worked examples were themselves in the dev split (HRH2
+  clinical, CDKN1A animal_model, NEUROD1 rna_expression_level); they scored
+  9/9 correct in C vs 4/9 in B2. Excluding those three question ids, agent
+  correctness was 144/201 (71.64%) vs B2 116/201 (57.71%); by category:
+  lookup 32/39 (82.05%) vs 34/39 (87.18%), comparison 40/42 (95.24%) both,
+  multi-hop 15/42 (35.71%) vs 13/42 (30.95%), evidence-limits 39/39 (100%)
+  vs 13/39 (33.33%), not-in-snapshot 18/39 (46.15%) vs 16/39 (41.03%).
+  Report this caveat with C; the prompt examples were not held out.
+- C per category (42 items each): lookup 35/42 (83.33%) correctness, coverage
+  100%, support 68/138 (49.28%); comparison 40/42 (95.24%), 100%, 132/205
+  (64.39%); multi-hop 15/42 (35.71%), 100%, 74/156 (47.44%);
+  evidence-limits 42/42 (100%), 100%, 18/36 (50.00%); not-in-snapshot 21/42
+  (50.00%), 100%, 3/18 (16.67%). By disease: rheumatoid arthritis 62/105
+  (59.05%), coverage 100%, support 45.28%, n=105; type 2 diabetes 91/105
+  (86.67%), coverage 100%, support 60.76%, n=105. By well-studied: false
+  55/69 (79.71%), coverage 100%, support 57.06%, n=69; true 98/141 (69.50%),
+  coverage 100%, support 51.70%, n=141. Repeat spread (correctness): 74.29%,
+  71.43%, 72.86% (range 2.86 points, stdev 1.17 points); support 51.53%,
+  55.23%, 53.51% (range 3.70 points, stdev 1.51 points).
+
+| agent metric | A (original) | B (rules 1-3) | B2 (rules 1-5) | C (prompt + rules 1-5) |
+|---|---:|---:|---:|---:|
+| correctness | 31/210 (14.76%) | 78/210 (37.14%) | 120/210 (57.14%) | 153/210 (72.86%) |
+| correct answers | 0 | 47 | 89 | 90 |
+| correct refusals | 31 | 31 | 31 | 63 |
+| refusal rate | 41/210 (19.52%) | 41/210 (19.52%) | 41/210 (19.52%) | 84/210 (40.00%) |
+| `wrong_status_right_content` | 0 | 49 | 49 | 21 |
+| claim coverage | 890/891 (99.89%) | 890/891 (99.89%) | 890/891 (99.89%) | 553/553 (100%) |
+| evidence support | 83/890 (9.33%) | 369/890 (41.46%) | 379/890 (42.58%) | 295/553 (53.35%) |
+| correct + supported | 0 | 9 | 10 | 18 |
+| correct but unsupported | 31 | 69 | 110 | 85 |
+| unsupported claims | 7 | 7 | 7 | 0 |
+| misattributed claims | 800 | 514 | 504 | 258 |
+| extra supported claims | 0 | 278 | 157 | 75 |
+
+Usage C (all three configurations): 1,365 model calls, 5,749,004 tokens
+(5,215,143 input, 533,861 output), summed wall-clock 6,676.17s at 4 workers
+(1,669s elapsed wall clock); caps 3,000 calls / 9,000,000 tokens, no stop.
+Agent-only C: 500 LLM calls, 520 tool calls, 2,316,126 tokens, 2,136.39s
+summed wall-clock. The router reported no monetary cost.
+
+
+
 
 
 ## Decisions for Sofyan
@@ -756,3 +986,7 @@ the B2 count of 49. It should not materially change `lookup`, `comparison` or
   1,357 model calls, 5,650,722 tokens (5,157,236 input, 493,486 output),
   actual wall clock 1,428.65s at 4 workers; no budget stop; router reported no
   monetary cost, so total spend remains unknown.
+- C full dev run (70 questions x 3 repeats x 3 configurations, fresh cache):
+  1,365 model calls, 5,749,004 tokens (5,215,143 input, 533,861 output),
+  summed wall-clock 6,676.17s at 4 workers (1,669s elapsed), no budget stop;
+  router reported no monetary cost, so total spend remains unknown.

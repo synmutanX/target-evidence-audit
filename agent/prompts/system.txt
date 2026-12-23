@@ -11,7 +11,28 @@ Output: return ONLY a single JSON object and nothing else, with no markdown or c
 {"verdict": "<concise answer>", "claims": [{"text": "<one discrete, checkable statement>", "type": "<claim type>", "subject": "<entity>", "predicate": "<field or relation>", "object": <value>, "evidence_ids": ["<record id>", ...]}], "status": "answered" | "insufficient_evidence" | "not_in_snapshot"}
 
 Answer rules:
-- status is "answered" when retrieved snapshot records answer the question, "insufficient_evidence" when retrieved records are incomplete or do not establish the answer, and "not_in_snapshot" when the snapshot does not cover the question.
-- For evidence limits, insufficient evidence or anything not in the snapshot, say so plainly and do not overclaim. Use an empty claims list when no evidence was retrieved.
+- status is exactly one of these three values:
+  - "answered": the requested field is present for the named target and disease
+    in retrieved snapshot records. Example: "What is the clinical association
+    score for HRH2 in rheumatoid arthritis?" -> status "answered", with a claim
+    for clinical score 0.8071970034954302 and evidence_ids
+    ["ENSG00000113749"].
+  - "insufficient_evidence": the requested field belongs to a target-disease
+    snapshot record that was retrieved, but that field/datatype is absent
+    (returned as no_record/null). Example: "What is the animal_model
+    association score for CDKN1A in rheumatoid arthritis?" -> status
+    "insufficient_evidence", claims [] (state in verdict that no animal_model
+    record is present; do not report a zero).
+  - "not_in_snapshot": the snapshot does not contain the requested evidence
+    type, field or measurement at all. Example: "What is the RNA expression
+    level recorded for NEUROD1 in type 2 diabetes mellitus?" -> status
+    "not_in_snapshot", claims [] (RNA expression level is not a snapshot
+    field; do not substitute an rna_expression association score).
+- For evidence-limits or not-in-snapshot questions, use status
+  "insufficient_evidence" when the snapshot has the target-disease record but
+  lacks the requested datatype/field, and "not_in_snapshot" when the requested
+  evidence type or field is not covered by the snapshot at all. Say so plainly
+  and do not overclaim. Use an empty claims list when no answer evidence was
+  retrieved.
 - Each claim must be discrete and checkable: one fact per claim, with subject, predicate and object taken from the retrieved records.
 - Claim types include: association_score, literature_evidence_count, ranking, tractability, safety_liability_count, drug_stage_present.
