@@ -70,12 +70,153 @@ baseline is therefore kept; a genetic-evidence basis would have put all
   evidence support, unsupported and misattributed counts) against fixture
   claims, traces and records. The audit uses the union of record ids returned
   in the trace and is independent of correctness scoring.
+- Task 4: built the LangGraph agent, provider-agnostic client layer, MCP
+  stdio client, prompts in `agent/prompts/`, and `scripts/ask.py`. Fake-LLM
+  tests cover tool calls, multi-step sequences, valid answers, schema
+  failure, and secret-free traces. Real endpoint run recorded below.
+
+### Task 3 MCP protocol verification
+
+Verified before Task 4 with the official MCP Python SDK stdio client
+(`mcp.client.stdio` and `mcp.client.session.ClientSession`). The SDK's
+`mcp` CLI was unavailable because `typer` is not installed, so the client
+was run directly. No import path or server class change was needed:
+`mcp_server.server.create_server` returned the installed SDK 2.4
+`MCPServer`, and `python -m mcp_server --snapshot-dir data/snapshot` served
+MCP over stdio.
+
+```text
+INITIALIZE: {
+  "meta": null,
+  "protocol_version": "2025-11-25",
+  "capabilities": {
+    "experimental": null,
+    "logging": null,
+    "prompts": {
+      "list_changed": false
+    },
+    "resources": {
+      "subscribe": false,
+      "list_changed": false
+    },
+    "tools": {
+      "list_changed": false
+    },
+    "completions": null,
+    "extensions": null,
+    "tasks": null
+  },
+  "server_info": {
+    "name": "target-evidence-audit",
+    "title": null,
+    "version": "",
+    "description": null,
+    "website_url": null,
+    "icons": null
+  },
+  "instructions": "Target-evidence tools over a pinned offline Open Targets snapshot. Every response includes a status and the snapshot record ids it returned. Use no_record or not_found honestly; never fill gaps from memory."
+}
+TOOLS: ['search_targets', 'get_association_evidence', 'get_tractability', 'get_safety_liabilities', 'get_drugs_and_clinical_stage', 'compare_targets', 'resolve_identifier', 'lookup_field_definition', 'retrieve_passages']
+CALL lookup_field_definition:
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"status\":\"ok\",\"field_name\":\"genetic_association\",\"record_id\":\"field_definition:genetic_association\",\"definition\":{\"name\":\"genetic_association\",\"description\":\"Association score for the genetic_association datatype (0 to 1); not a probability and not evidence of causality.\",\"snapshot_field\":\"target.association.datatypeScores[id='genetic_association'].score\",\"value_type\":\"float or null when the target has no such datatype record\"},\"record_ids\":[\"field_definition:genetic_association\"],\"result_count\":1}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structured_content": {
+    "status": "ok",
+    "field_name": "genetic_association",
+    "record_id": "field_definition:genetic_association",
+    "definition": {
+      "name": "genetic_association",
+      "description": "Association score for the genetic_association datatype (0 to 1); not a probability and not evidence of causality.",
+      "snapshot_field": "target.association.datatypeScores[id='genetic_association'].score",
+      "value_type": "float or null when the target has no such datatype record"
+    },
+    "record_ids": [
+      "field_definition:genetic_association"
+    ],
+    "result_count": 1
+  },
+  "is_error": false,
+  "result_type": "complete"
+}
+CALL resolve_identifier:
+{
+  "meta": null,
+  "content": [
+    {
+      "type": "text",
+      "text": "{\"status\":\"ok\",\"identifier\":\"MODY2\",\"record_id\":\"ENSG00000106633\",\"target_id\":\"ENSG00000106633\",\"approvedSymbol\":\"GCK\",\"approvedName\":\"glucokinase\",\"matched_field\":\"obsoleteSymbols\",\"matched_alias\":\"MODY2\",\"matched_source\":\"HGNC\",\"diseases\":[\"type-2-diabetes\"],\"disease\":{\"id\":\"MONDO_0005148\",\"slug\":\"type-2-diabetes\",\"name\":\"type 2 diabetes mellitus\",\"config_name\":\"type 2 diabetes\"},\"record_ids\":[\"ENSG00000106633\"],\"result_count\":1}",
+      "annotations": null,
+      "meta": null
+    }
+  ],
+  "structured_content": {
+    "status": "ok",
+    "identifier": "MODY2",
+    "record_id": "ENSG00000106633",
+    "target_id": "ENSG00000106633",
+    "approvedSymbol": "GCK",
+    "approvedName": "glucokinase",
+    "matched_field": "obsoleteSymbols",
+    "matched_alias": "MODY2",
+    "matched_source": "HGNC",
+    "diseases": [
+      "type-2-diabetes"
+    ],
+    "disease": {
+      "id": "MONDO_0005148",
+      "slug": "type-2-diabetes",
+      "name": "type 2 diabetes mellitus",
+      "config_name": "type 2 diabetes"
+    },
+    "record_ids": [
+      "ENSG00000106633"
+    ],
+    "result_count": 1
+  },
+  "is_error": false,
+  "result_type": "complete"
+}
+```
+
+### Task 4 real question
+
+Question: "What is the clinical association score for HRH2 in rheumatoid
+arthritis?"
+
+Answer (`status: answered`): verdict "The clinical association score for
+HRH2 in rheumatoid arthritis is 0.8071970034954302." One `association_score`
+claim for HRH2 in rheumatoid arthritis with `evidence_ids: ["ENSG00000113749"]`.
+
+Model: config alias `cheap`; router response model
+`deepseek-v4.1-flash-1214`.
+
+Cost: the router returned no cost field or cost header (`cost_usd: null`).
+Usage: 7,807 input tokens, 483 output tokens, 8,290 total tokens across 2 LLM
+calls. Trace: `traces/task4_real_question.jsonl` (3 tool calls:
+`get_association_evidence`, `resolve_identifier`, `search_targets`; one run
+event).
+
+Client adaptation: the router rejected the stdlib `urllib` User-Agent with
+Cloudflare HTTP 403 (`browser_signature_banned`). The OpenAI provider now uses
+the official `openai` SDK (`OpenAI/Python` headers); agent logic was not
+changed. The client sends no `tool_choice`, uses role `system`, includes
+assistant `content` and carries `reasoning_content` back on tool-call turns,
+and sends `max_tokens`.
 
 ## Decisions for Sofyan
 
-- Default provider is `google` with model `gemini-2.5-flash`, as the cheapest
-  capable starting point; the key name is `GEMINI_API_KEY` and the value lives
-  only in the gitignored `.env`.
+- Default provider is `openai` through the custom router with config model
+  `cheap`; base_url and api_key come from env vars named by config
+  (`OPENAI_BASE_URL`, `OPENAI_API_KEY`), whose values live only in the
+  gitignored `.env`.
 - `rheumatoid arthritis` (`rheumatoid-arthritis`) is the second disease,
   alongside `type 2 diabetes` (`type-2-diabetes`).
 - Targets are selected per disease by `stratified_association_bands`: 50 per
@@ -114,8 +255,19 @@ baseline is therefore kept; a genetic-evidence basis would have put all
   record was not returned in the trace; misattributed when all cited records
   were retrieved but at least one does not bear out the claim; otherwise
   supported. Coverage and support are computed independently of correctness.
+- The OpenAI-compatible client uses the official OpenAI SDK so the router's
+  Cloudflare signature check accepts it. It never sends `tool_choice`, uses
+  role `system`, sends `max_tokens`, includes assistant `content` on
+  tool-call messages, and carries `reasoning_content` back in history.
+- The custom router reports token usage but no monetary cost; `ask.py` records
+  `cost_usd: null` rather than inventing a price. Cost-cap enforcement needs a
+  configured price per model.
 
 ## Spend log
 
 - Tasks 1–3 and 5–6: no model calls. Task 2 used the public Open Targets API
-  only. Total spend: $0.00.
+  only. Task 4 real-endpoint verification made 6 model calls (two question
+  runs plus two one-token header/connectivity probes; one rejected 403
+  attempt made no model call). The documented question run used 8,290 tokens.
+  The router reported no monetary cost. Total spend: unknown (router reports
+  no cost).

@@ -1,6 +1,12 @@
-provider: google
-model: gemini-2.5-flash
-api_key_env: GEMINI_API_KEY
+provider: openai
+model: cheap
+api_key_env: OPENAI_API_KEY
+base_url_env: OPENAI_BASE_URL
+
+agent:
+  max_tool_calls: 8
+  max_output_tokens: 1024
+  request_timeout_seconds: 120
 
 workers: 4
 

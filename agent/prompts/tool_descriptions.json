@@ -1,0 +1,11 @@
+{
+  "search_targets": "Search snapshot targets by Ensembl id, approved symbol, approved name or synonyms. Optional disease filter (slug, name or id).",
+  "get_association_evidence": "Get a target's overall association score and per-datatype/datasource scores for a disease. With evidence_type, return that datatype score and distinguish a missing datatype (no_record) from a stored 0.0 value.",
+  "get_tractability": "Get tractability records (label, modality, boolean value) for a target from the snapshot.",
+  "get_safety_liabilities": "Get structured safety liabilities for a target plus the record ids of the related safety-liability passages.",
+  "get_drugs_and_clinical_stage": "Get drug and clinical-stage rows for a target, a disease, or both (intersected by drug id). Rows include maxClinicalStage and drug fields.",
+  "compare_targets": "Compare several targets on one named field for a disease. Missing fields are reported as no_record/None, never as zero; unknown fields return invalid with the available fields.",
+  "resolve_identifier": "Resolve an Ensembl id, approved symbol, name synonym or obsolete symbol/name to a snapshot target, reporting the matched field and alias.",
+  "lookup_field_definition": "Look up a static definition for a snapshot field used by the tools and evidence questions.",
+  "retrieve_passages": "Retrieve snapshot free-text passages (target function, safety liability, literature evidence) matching a query with BM25-style keyword scoring. Optionally filter by disease or target."
+}

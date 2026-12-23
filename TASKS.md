@@ -58,7 +58,7 @@ honest partial repository beats a rushed whole one.
   for a query and nothing for a query the corpus cannot answer; the trace
   records every call with its returned record ids.
 
-- [ ] **Task 4 — The agent and its structured answer.**
+- [x] **Task 4 — The agent and its structured answer.**
   A LangGraph agent over the MCP tools through the provider-agnostic client.
   System prompt and tool descriptions live in `agent/prompts/` as plain text
   so the loop can edit them later. Output conforms to the schema in AGENTS.md

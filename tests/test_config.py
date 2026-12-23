@@ -17,9 +17,10 @@ def _load_default_config() -> dict:
 def test_provider_and_model_defaults() -> None:
     config = _load_default_config()
 
-    assert config["provider"] == "google"
-    assert config["model"] == "gemini-2.5-flash"
-    assert config["api_key_env"] == "GEMINI_API_KEY"
+    assert config["provider"] == "openai"
+    assert config["model"] == "cheap"
+    assert config["api_key_env"] == "OPENAI_API_KEY"
+    assert config["base_url_env"] == "OPENAI_BASE_URL"
 
 
 def test_budget_caps_are_positive() -> None:
@@ -41,6 +42,14 @@ def test_seeds_and_workers() -> None:
     assert isinstance(config["workers"], int)
     assert not isinstance(config["workers"], bool)
     assert config["workers"] > 0
+
+
+def test_agent_settings() -> None:
+    agent = _load_default_config()["agent"]
+
+    assert agent["max_tool_calls"] > 0
+    assert agent["max_output_tokens"] > 0
+    assert agent["request_timeout_seconds"] > 0
 
 
 def test_exactly_two_diseases_with_names_and_slugs() -> None:
@@ -93,5 +102,10 @@ def test_env_example_lists_expected_keys_with_empty_values() -> None:
         assert separator == "=", f"malformed .env.example line: {line!r}"
         entries[key.strip()] = value.strip()
 
-    assert set(entries) == {"ANTHROPIC_API_KEY", "GEMINI_API_KEY", "OPENAI_API_KEY"}
+    assert set(entries) == {
+        "ANTHROPIC_API_KEY",
+        "GEMINI_API_KEY",
+        "OPENAI_API_KEY",
+        "OPENAI_BASE_URL",
+    }
     assert all(value == "" for value in entries.values())
