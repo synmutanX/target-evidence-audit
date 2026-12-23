@@ -20,7 +20,7 @@ from __future__ import annotations
 import json
 import math
 import os
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any
 
@@ -119,10 +119,17 @@ def _normalize_value(value: Any) -> Any:
     return value
 
 
-def _record_matches(claim: Mapping[str, Any], record: Any) -> bool:
+def _record_matches(
+    claim: Mapping[str, Any],
+    record: Any,
+    predicate_normalizer: Callable[[Any], Any] | None = None,
+) -> bool:
     """Return True when a retrieved record (or any candidate) bears out a claim."""
     if isinstance(record, (list, tuple)):
-        return any(_record_matches(claim, candidate) for candidate in record)
+        return any(
+            _record_matches(claim, candidate, predicate_normalizer)
+            for candidate in record
+        )
     if not isinstance(record, Mapping):
         return False
     claim_type = _norm_str(claim.get("type"))
@@ -131,7 +138,18 @@ def _record_matches(claim: Mapping[str, Any], record: Any) -> bool:
         return False
     if not _str_equal(claim.get("subject"), record.get("subject")):
         return False
-    if not _str_equal(claim.get("predicate"), record.get("predicate")):
+    claim_predicate = claim.get("predicate")
+    record_predicate = record.get("predicate")
+    if predicate_normalizer is not None:
+        claim_predicate = predicate_normalizer(claim_predicate)
+        record_predicate = predicate_normalizer(record_predicate)
+        if not isinstance(claim_predicate, str) or not isinstance(
+            record_predicate, str
+        ):
+            return False
+        if claim_predicate != record_predicate:
+            return False
+    elif not _str_equal(claim_predicate, record_predicate):
         return False
     if "object" not in claim or "object" not in record:
         return False
@@ -205,6 +223,8 @@ def audit_answer(
     answer: Mapping[str, Any],
     trace: Any,
     record_index: Mapping[str, Any],
+    *,
+    predicate_normalizer: Callable[[Any], Any] | None = None,
 ) -> dict[str, Any]:
     """Audit an answer's claims against records actually retrieved in the run.
 
@@ -278,7 +298,9 @@ def audit_answer(
                 matched_ids = [
                     eid
                     for eid in evidence_ids
-                    if _record_matches(raw_claim, record_index.get(eid))
+                    if _record_matches(
+                        raw_claim, record_index.get(eid), predicate_normalizer
+                    )
                 ]
                 if len(matched_ids) != len(evidence_ids):
                     status = "misattributed"

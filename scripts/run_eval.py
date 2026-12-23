@@ -27,7 +27,7 @@ from agent.graph import TargetEvidenceAgent, load_system_prompt
 from agent.mcp_client import MCPToolClient, load_tool_descriptions
 from evals.audit import audit_answer
 from evals.provenance import build_provenance, sha256_text
-from evals.scoring import score_answer
+from evals.scoring import normalize_predicate, score_answer
 from evals.snapshot_records import build_question_record_index
 from mcp_server.store import SnapshotStore
 
@@ -52,6 +52,7 @@ CONFIGURATION_LABELS = ("agent", "no_tools", "unhelpful_prompt")
 CATEGORY_ORDER = ("lookup", "comparison", "multi-hop", "evidence-limits", "not-in-snapshot")
 DISEASE_PREFERENCE = ("rheumatoid-arthritis", "type-2-diabetes")
 EXTRAPOLATION_REPEATS = (1, 3, 5)
+DEFAULT_REFUSAL_STATUSES = ("insufficient_evidence", "not_in_snapshot")
 AUDIT_COUNT_KEYS = (
     "total_claims",
     "checkable_claims",
@@ -493,15 +494,155 @@ def _item_usage(item: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
-def _summarize_items(items: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+
+
+def _normalize_status(value: Any) -> str | None:
+    if not isinstance(value, str):
+        return None
+    normalized = value.strip().casefold()
+    return normalized or None
+
+
+def _resolve_refusal_statuses(
+    scoring_config: Any = None,
+    refusal_statuses: Sequence[str] | str | None = None,
+) -> frozenset[str]:
+    raw: Any = refusal_statuses
+    if raw is None and isinstance(scoring_config, Mapping):
+        config: Mapping[str, Any] = scoring_config
+        nested = config.get("scoring")
+        if isinstance(nested, Mapping):
+            config = nested
+        raw = config.get("refusal_statuses")
+    if isinstance(raw, str):
+        raw = [raw]
+    if not isinstance(raw, (list, tuple, set, frozenset)):
+        raw = DEFAULT_REFUSAL_STATUSES
+    statuses = {
+        normalized
+        for item in raw
+        if (normalized := _normalize_status(item)) is not None
+    }
+    return frozenset(statuses) if statuses else frozenset(DEFAULT_REFUSAL_STATUSES)
+
+
+def _item_answer_status(item: Mapping[str, Any]) -> str | None:
+    answer = item.get("answer")
+    if isinstance(answer, Mapping):
+        status = _normalize_status(answer.get("status"))
+        if status is not None:
+            return status
+        if "status" in answer:
+            return None
+    scoring = item.get("scoring")
+    if isinstance(scoring, Mapping):
+        status = _normalize_status(scoring.get("actual_status"))
+        if status is not None:
+            return status
+    return _normalize_status(item.get("actual_status"))
+
+
+def _predicate_normalizer(scoring_config: Any) -> Callable[[Any], Any]:
+    def normalize(predicate: Any) -> Any:
+        return normalize_predicate(predicate, scoring_config)
+
+    return normalize
+
+
+def build_scoring_fields(
+    question: Mapping[str, Any],
+    answer: Mapping[str, Any],
+    *,
+    trace: Any,
+    record_index: Mapping[str, Any],
+    scoring_config: Any = None,
+) -> dict[str, Any]:
+    """Score and audit one answer, returning the fields stored on an item."""
+    scoring = score_answer(question, answer, scoring_config=scoring_config)
+    audit = audit_answer(
+        answer,
+        trace,
+        record_index,
+        predicate_normalizer=_predicate_normalizer(scoring_config),
+    )
+    audit_counts = {
+        key: audit.get(
+            key, 0.0 if key in {"claim_coverage", "evidence_support"} else 0
+        )
+        for key in AUDIT_COUNT_KEYS
+    }
+    status_by_index: dict[int, Any] = {}
+    details = audit.get("details")
+    if isinstance(details, list):
+        for detail in details:
+            if not isinstance(detail, Mapping):
+                continue
+            index = detail.get("index")
+            if isinstance(index, int) and not isinstance(index, bool):
+                status_by_index[index] = detail.get("status")
+    raw_unexpected = scoring.get("unexpected_claim_indices")
+    unexpected_indices = [
+        index
+        for index in (raw_unexpected if isinstance(raw_unexpected, list) else [])
+        if isinstance(index, int) and not isinstance(index, bool)
+    ]
+    extra_supported = [
+        index
+        for index in unexpected_indices
+        if status_by_index.get(index) == "supported"
+    ]
+    extra_supported_set = set(extra_supported)
+    extra_unsupported = [
+        index for index in unexpected_indices if index not in extra_supported_set
+    ]
+    outcome = scoring.get("outcome")
+    correct = outcome == "correct"
+    if int(audit_counts["checkable_claims"]) == 0:
+        support_status = "no_checkable_claims"
+    elif float(audit_counts["evidence_support"]) == 1.0:
+        support_status = "supported"
+    else:
+        support_status = "not_supported"
+    return {
+        "scoring": scoring,
+        "outcome": outcome,
+        "correct": correct,
+        "success": correct,
+        "audit": audit_counts,
+        "total_claims": int(audit_counts["total_claims"]),
+        "checkable_claims": int(audit_counts["checkable_claims"]),
+        "uncheckable_claims": int(audit_counts["uncheckable_claims"]),
+        "supported_claims": int(audit_counts["supported_claims"]),
+        "unsupported_claims": int(audit_counts["unsupported_claims"]),
+        "misattributed_claims": int(audit_counts["misattributed_claims"]),
+        "claim_coverage": float(audit_counts["claim_coverage"]),
+        "evidence_support": float(audit_counts["evidence_support"]),
+        "support_status": support_status,
+        "extra_supported_claims": len(extra_supported),
+        "extra_unsupported_claims": len(extra_unsupported),
+        "extra_claim_indices": unexpected_indices,
+    }
+
+
+def _summarize_items(
+    items: Sequence[Mapping[str, Any]],
+    *,
+    scoring_config: Any = None,
+    refusal_statuses: Sequence[str] | str | None = None,
+) -> dict[str, Any]:
     n_items = len(items)
+    refusal_set = _resolve_refusal_statuses(scoring_config, refusal_statuses)
     question_ids = {
         item.get("question_id")
         for item in items
         if item.get("question_id") is not None
     }
     correct = 0
-    outcome_counts: dict[str, int] = {}
+    correct_answers = 0
+    correct_refusals = 0
+    refusals = 0
+    wrong_status_right_content = 0
+    outcome_counts: dict[str, int] = {"wrong_status_right_content": 0}
     total_claims = 0
     checkable_claims = 0
     supported_claims = 0
@@ -513,6 +654,16 @@ def _summarize_items(items: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
             correct += 1
         outcome = _item_outcome(item)
         outcome_counts[outcome] = outcome_counts.get(outcome, 0) + 1
+        if outcome == "wrong_status_right_content":
+            wrong_status_right_content += 1
+        actual_status = _item_answer_status(item)
+        is_refusal = actual_status in refusal_set
+        if is_refusal:
+            refusals += 1
+        if is_correct and actual_status == "answered":
+            correct_answers += 1
+        elif is_correct and is_refusal:
+            correct_refusals += 1
         counts = _audit_counts(item)
         total_claims += int(counts["total_claims"])
         checkable_claims += int(counts["checkable_claims"])
@@ -526,6 +677,11 @@ def _summarize_items(items: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
         "n_items": n_items,
         "n_questions": len(question_ids),
         "correctness": correct / n_items if n_items else 0.0,
+        "correct_answers": correct_answers,
+        "correct_refusals": correct_refusals,
+        "refusals": refusals,
+        "refusal_rate": refusals / n_items if n_items else 0.0,
+        "wrong_status_right_content": wrong_status_right_content,
         "claim_coverage": checkable_claims / total_claims if total_claims else 0.0,
         "evidence_support": (
             supported_claims / checkable_claims if checkable_claims else 0.0
@@ -562,21 +718,23 @@ def _correctness_by_support(items: Sequence[Mapping[str, Any]]) -> dict[str, Any
 
 
 def _aggregate_claim_audit(items: Sequence[Mapping[str, Any]]) -> dict[str, int]:
-    totals = {
-        key: 0
-        for key in (
-            "total_claims",
-            "checkable_claims",
-            "uncheckable_claims",
-            "supported_claims",
-            "unsupported_claims",
-            "misattributed_claims",
-        )
-    }
+    keys = (
+        "total_claims",
+        "checkable_claims",
+        "uncheckable_claims",
+        "supported_claims",
+        "unsupported_claims",
+        "misattributed_claims",
+    )
+    totals = {key: 0 for key in keys}
+    totals["extra_supported_claims"] = 0
     for item in items:
         counts = _audit_counts(item)
-        for key in totals:
+        for key in keys:
             totals[key] += int(counts[key])
+        totals["extra_supported_claims"] += int(
+            item.get("extra_supported_claims", 0) or 0
+        )
     return totals
 
 
@@ -641,7 +799,12 @@ def _summarize_usage(
     }
 
 
-def _summarize_repeat_spread(items: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
+def _summarize_repeat_spread(
+    items: Sequence[Mapping[str, Any]],
+    *,
+    scoring_config: Any = None,
+    refusal_statuses: Sequence[str] | str | None = None,
+) -> dict[str, Any]:
     groups: dict[int, list[Mapping[str, Any]]] = {}
     for item in items:
         raw_repeat = item.get("repeat")
@@ -655,11 +818,20 @@ def _summarize_repeat_spread(items: Sequence[Mapping[str, Any]]) -> dict[str, An
     by_repeat: dict[str, dict[str, Any]] = {}
     for repeat in sorted(groups):
         group = groups[repeat]
-        summary = _summarize_items(group)
+        summary = _summarize_items(
+            group,
+            scoring_config=scoring_config,
+            refusal_statuses=refusal_statuses,
+        )
         usage = _summarize_usage(group)
         by_repeat[str(repeat)] = {
             "n_items": summary["n_items"],
             "correctness": summary["correctness"],
+            "correct_answers": summary["correct_answers"],
+            "correct_refusals": summary["correct_refusals"],
+            "refusals": summary["refusals"],
+            "refusal_rate": summary["refusal_rate"],
+            "wrong_status_right_content": summary["wrong_status_right_content"],
             "claim_coverage": summary["claim_coverage"],
             "evidence_support": summary["evidence_support"],
             "correct_but_unsupported": summary["correct_but_unsupported"],
@@ -729,6 +901,8 @@ def _section_analysis(
     *,
     disease_slugs: Sequence[str],
     budget_snapshot: Mapping[str, Any] | None,
+    scoring_config: Any = None,
+    refusal_statuses: Sequence[str] | str | None = None,
 ) -> dict[str, Any]:
     categories: dict[str, dict[str, Any]] = {}
     category_names = list(CATEGORY_ORDER)
@@ -738,7 +912,9 @@ def _section_analysis(
             category_names.append(category)
     for category in category_names:
         categories[category] = _summarize_items(
-            [item for item in items if item.get("category") == category]
+            [item for item in items if item.get("category") == category],
+            scoring_config=scoring_config,
+            refusal_statuses=refusal_statuses,
         )
     diseases: list[str] = list(dict.fromkeys(str(slug) for slug in disease_slugs))
     for item in items:
@@ -747,31 +923,51 @@ def _section_analysis(
             diseases.append(disease)
     by_disease = {
         disease: _summarize_items(
-            [item for item in items if item.get("disease") == disease]
+            [item for item in items if item.get("disease") == disease],
+            scoring_config=scoring_config,
+            refusal_statuses=refusal_statuses,
         )
         for disease in diseases
     }
     by_well_studied: dict[str, dict[str, Any]] = {
         "true": _summarize_items(
-            [item for item in items if _well_studied_key(item) == "true"]
+            [item for item in items if _well_studied_key(item) == "true"],
+            scoring_config=scoring_config,
+            refusal_statuses=refusal_statuses,
         ),
         "false": _summarize_items(
-            [item for item in items if _well_studied_key(item) == "false"]
+            [item for item in items if _well_studied_key(item) == "false"],
+            scoring_config=scoring_config,
+            refusal_statuses=refusal_statuses,
         ),
     }
     if any(_well_studied_key(item) == "unknown" for item in items):
         by_well_studied["unknown"] = _summarize_items(
-            [item for item in items if _well_studied_key(item) == "unknown"]
+            [item for item in items if _well_studied_key(item) == "unknown"],
+            scoring_config=scoring_config,
+            refusal_statuses=refusal_statuses,
         )
+    summary = _summarize_items(
+        items,
+        scoring_config=scoring_config,
+        refusal_statuses=refusal_statuses,
+    )
     return {
+        **summary,
         "categories": categories,
         "correctness_by_support": _correctness_by_support(items),
         "by_disease": by_disease,
         "by_well_studied": by_well_studied,
-        "repeat_spread": _summarize_repeat_spread(items),
+        "repeat_spread": _summarize_repeat_spread(
+            items,
+            scoring_config=scoring_config,
+            refusal_statuses=refusal_statuses,
+        ),
         "claim_audit": _aggregate_claim_audit(items),
         "lookup": _summarize_items(
-            [item for item in items if item.get("category") == "lookup"]
+            [item for item in items if item.get("category") == "lookup"],
+            scoring_config=scoring_config,
+            refusal_statuses=refusal_statuses,
         ),
         "tool_use": _summarize_tool_use(items),
         "usage": _summarize_usage(items, budget_snapshot),
@@ -784,9 +980,14 @@ def build_analysis(
     question_meta: Mapping[str, Mapping[str, Any]] | None = None,
     disease_slugs: Sequence[str] | None = None,
     budget_snapshot: Mapping[str, Any] | None = None,
+    scoring_config: Any = None,
+    refusal_statuses: Sequence[str] | str | None = None,
 ) -> dict[str, Any]:
     """Build the Task 7 analysis blocks for all configurations and overall."""
     enriched = _enrich_items(items, question_meta)
+    resolved_refusal_statuses = _resolve_refusal_statuses(
+        scoring_config, refusal_statuses
+    )
     if disease_slugs is None:
         slugs = sorted(
             {
@@ -807,11 +1008,17 @@ def build_analysis(
             [item for item in enriched if item.get("config") == label],
             disease_slugs=slugs,
             budget_snapshot=budget_snapshot,
+            scoring_config=scoring_config,
+            refusal_statuses=resolved_refusal_statuses,
         )
         for label in labels
     }
     overall = _section_analysis(
-        enriched, disease_slugs=slugs, budget_snapshot=budget_snapshot
+        enriched,
+        disease_slugs=slugs,
+        budget_snapshot=budget_snapshot,
+        scoring_config=scoring_config,
+        refusal_statuses=resolved_refusal_statuses,
     )
     lookup_by_configuration = {
         label: by_configuration[label]["lookup"] for label in labels
@@ -829,6 +1036,13 @@ def build_analysis(
     return {
         "by_configuration": by_configuration,
         "overall": overall,
+        "correctness": overall["correctness"],
+        "correct_answers": overall["correct_answers"],
+        "correct_refusals": overall["correct_refusals"],
+        "refusals": overall["refusals"],
+        "refusal_rate": overall["refusal_rate"],
+        "wrong_status_right_content": overall["wrong_status_right_content"],
+        "outcome_counts": overall["outcome_counts"],
         "categories": overall["categories"],
         "correctness_by_support": overall["correctness_by_support"],
         "by_disease": overall["by_disease"],
@@ -1233,7 +1447,7 @@ async def run_eval_async(
     config_dict = dict(config)
     config_path = Path(config_path)
     questions_path = Path(questions_path)
-
+    scoring_config = config_dict.get("scoring")
     if repeats is None:
         evaluation = config_dict.get("evaluation")
         default_repeats = (
@@ -1387,46 +1601,36 @@ async def run_eval_async(
         elif item.get("well_studied") is None:
             item["well_studied"] = question.get("well_studied")
         answer = item.get("answer")
-        has_answer = isinstance(answer, Mapping)
+        has_answer = isinstance(answer, Mapping) and item.get("status") == "completed"
         trace_path = item.get("trace_path")
         trace_arg: Any = []
         if isinstance(trace_path, str) and trace_path and Path(trace_path).is_file():
             trace_arg = trace_path
-        if has_answer and item.get("status") == "completed" and isinstance(trace_arg, str):
+        if has_answer:
             question_key = str(question.get("id"))
             record_index = record_index_cache.get(question_key)
             if record_index is None:
                 record_index = build_question_record_index(question, snapshot_store)
                 record_index_cache[question_key] = record_index
-            scoring = score_answer(question, answer)
-            audit = audit_answer(answer, trace_arg, record_index)
-        else:
-            scoring = score_answer(question, {})
-            audit = audit_answer({}, trace_arg, {})
-        item["scoring"] = scoring
-        item["outcome"] = scoring.get("outcome")
-        item["correct"] = scoring.get("outcome") == "correct"
-        item["success"] = item["correct"]
-        item["audit"] = {
-            key: audit.get(
-                key, 0.0 if key in {"claim_coverage", "evidence_support"} else 0
+            item.update(
+                build_scoring_fields(
+                    question,
+                    answer,
+                    trace=trace_arg,
+                    record_index=record_index,
+                    scoring_config=scoring_config,
+                )
             )
-            for key in AUDIT_COUNT_KEYS
-        }
-        item["total_claims"] = int(item["audit"]["total_claims"])
-        item["checkable_claims"] = int(item["audit"]["checkable_claims"])
-        item["uncheckable_claims"] = int(item["audit"]["uncheckable_claims"])
-        item["supported_claims"] = int(item["audit"]["supported_claims"])
-        item["unsupported_claims"] = int(item["audit"]["unsupported_claims"])
-        item["misattributed_claims"] = int(item["audit"]["misattributed_claims"])
-        item["claim_coverage"] = float(item["audit"]["claim_coverage"])
-        item["evidence_support"] = float(item["audit"]["evidence_support"])
-        if item["audit"]["checkable_claims"] == 0:
-            item["support_status"] = "no_checkable_claims"
-        elif item["audit"]["evidence_support"] == 1.0:
-            item["support_status"] = "supported"
         else:
-            item["support_status"] = "not_supported"
+            item.update(
+                build_scoring_fields(
+                    question,
+                    {},
+                    trace=trace_arg,
+                    record_index={},
+                    scoring_config=scoring_config,
+                )
+            )
         items.append(item)
 
     budget_snapshot = budget.snapshot()
@@ -1602,6 +1806,7 @@ async def run_eval_async(
             )
         ),
         budget_snapshot=budget_snapshot,
+        scoring_config=scoring_config,
     )
 
     result = {

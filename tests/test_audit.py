@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 
 from evals.audit import audit_answer
-from evals.scoring import score_answer
+from evals.scoring import normalize_predicate, score_answer
 
 
 def make_claim(**overrides):
@@ -322,3 +322,47 @@ def test_one_to_many_candidate_records_match_when_any_bears_claim():
     assert misattributed["misattributed_claims"] == 1
     assert misattributed["evidence_support"] == 0.0
     assert misattributed["details"][0]["status"] == "misattributed"
+
+
+def test_predicate_normalizer_matches_aliased_predicates():
+    claim = make_claim(predicate="datatype_score.clinical", object=0.8)
+    answer = make_answer([claim])
+    record = make_record(predicate="clinical", object=0.8)
+
+    without_normalizer = audit_answer(
+        answer, make_trace(["rec-1"]), {"rec-1": record}
+    )
+    assert without_normalizer["misattributed_claims"] == 1
+    assert without_normalizer["supported_claims"] == 0
+
+    with_normalizer = audit_answer(
+        answer,
+        make_trace(["rec-1"]),
+        {"rec-1": record},
+        predicate_normalizer=lambda predicate: normalize_predicate(predicate),
+    )
+    assert with_normalizer["supported_claims"] == 1
+    assert with_normalizer["misattributed_claims"] == 0
+    assert with_normalizer["evidence_support"] == 1.0
+    assert with_normalizer["details"][0]["status"] == "supported"
+
+
+def test_predicate_normalizer_handles_candidate_record_lists():
+    claim = make_claim(
+        predicate="literature association score in rheumatoid arthritis",
+        object=0.8,
+    )
+    answer = make_answer([claim])
+    records = [
+        make_record(predicate="clinical", object=0.8),
+        make_record(predicate="literature", object=0.8),
+    ]
+
+    audit = audit_answer(
+        answer,
+        make_trace(["rec-1"]),
+        {"rec-1": records},
+        predicate_normalizer=lambda predicate: normalize_predicate(predicate),
+    )
+    assert audit["supported_claims"] == 1
+    assert audit["misattributed_claims"] == 0

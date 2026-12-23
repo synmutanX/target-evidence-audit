@@ -99,6 +99,39 @@ def test_well_studied_threshold() -> None:
     assert well_studied["min_records"] == 5
 
 
+def test_scorer_rules_and_alias_map_are_declared() -> None:
+    scoring = _load_default_config()["scoring"]
+
+    assert scoring["numeric_tolerance"] == 0.001
+    assert scoring["require_declared_status"] is True
+    assert scoring["wrong_status_right_content_outcome"] == "wrong_status_right_content"
+    assert scoring["rules"]["extra_claims"]["supported"] == (
+        "extra_supported_claims_do_not_make_incorrect"
+    )
+    assert scoring["rules"]["extra_claims"]["not_supported"] == (
+        "stay_misattributed_and_count_against_support"
+    )
+    assert scoring["rules"]["status"]["right_content_not_overclaim_or_hallucination"] is True
+    assert {"correctness", "correct_answers", "correct_refusals", "refusal_rate"} <= set(
+        scoring["rules"]["reporting"]["fields"]
+    )
+    aliases = scoring["predicate_aliases"]
+    for canonical in (
+        "association_score",
+        "genetic_association",
+        "literature",
+        "clinical",
+        "somatic_mutation",
+        "animal_model",
+        "rna_expression",
+        "tractability:SM:Approved Drug",
+        "has_clinical_stage:APPROVAL",
+        "safety_liability_count",
+    ):
+        assert canonical in aliases
+        assert canonical in aliases[canonical]
+
+
 def test_env_example_lists_expected_keys_with_empty_values() -> None:
     lines = (REPO_ROOT / ".env.example").read_text(encoding="utf-8").splitlines()
     entries = {}

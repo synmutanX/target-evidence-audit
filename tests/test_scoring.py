@@ -4,7 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from evals.scoring import score_answer
+from evals.scoring import (
+    claims_match,
+    load_scoring_config,
+    normalize_predicate,
+    score_answer,
+)
 
 
 def make_claim(**overrides):
@@ -26,12 +31,15 @@ def with_claim(claim, **overrides):
     return updated
 
 
-def make_question(expected_status, expected_claims):
-    return {
+def make_question(expected_status, expected_claims, metadata=None):
+    question = {
         "id": "q-1",
         "expected_status": expected_status,
         "expected_answer": {"status": expected_status, "claims": expected_claims},
     }
+    if metadata is not None:
+        question["metadata"] = metadata
+    return question
 
 
 def make_answer(status, claims):
@@ -57,6 +65,9 @@ def test_answered_matching_claim_is_correct():
     assert len(result["matched_claims"]) == 1
     assert result["missing_claims"] == []
     assert result["unexpected_claims"] == []
+    assert result["matched_claim_indices"] == [0]
+    assert result["unexpected_claim_indices"] == []
+    assert result["content_right"] is True
 
 
 @pytest.mark.parametrize(
@@ -212,7 +223,7 @@ def test_zero_value_differs_from_missing_object():
     )
 
 
-def test_missing_or_extra_claims_are_wrong_with_details():
+def test_missing_claims_are_wrong_and_extra_claims_are_allowed():
     first = make_claim(subject="TARGET_A", object=0.8)
     second = make_claim(subject="TARGET_B", object=0.4)
     extra = make_claim(subject="TARGET_C", object=0.2)
@@ -224,14 +235,18 @@ def test_missing_or_extra_claims_are_wrong_with_details():
     assert missing_result["outcome"] == "wrong"
     assert len(missing_result["matched_claims"]) == 1
     assert len(missing_result["missing_claims"]) == 1
+    assert missing_result["content_right"] is False
 
     extra_result = score_answer(
         make_question("answered", [first]),
         make_answer("answered", [with_claim(first), extra]),
     )
-    assert extra_result["outcome"] == "wrong"
+    assert extra_result["outcome"] == "correct"
     assert len(extra_result["matched_claims"]) == 1
     assert len(extra_result["unexpected_claims"]) == 1
+    assert extra_result["matched_claim_indices"] == [0]
+    assert extra_result["unexpected_claim_indices"] == [1]
+    assert extra_result["content_right"] is True
 
     wrong_result = score_answer(
         make_question("answered", [first]),
@@ -241,6 +256,8 @@ def test_missing_or_extra_claims_are_wrong_with_details():
     assert wrong_result["matched_claims"] == []
     assert len(wrong_result["missing_claims"]) == 1
     assert len(wrong_result["unexpected_claims"]) == 1
+    assert wrong_result["unexpected_claim_indices"] == [0]
+    assert wrong_result["content_right"] is False
 
 
 def test_expected_answered_refusal_or_missing_status():
@@ -290,3 +307,138 @@ def test_not_in_snapshot_question_hallucination_and_other_statuses():
         == "wrong"
     )
     assert score_answer(question, {"verdict": "v", "claims": []})["outcome"] == "wrong"
+
+
+def test_predicate_aliases_and_normalization_match_declared_map():
+    config = load_scoring_config()
+    expected = make_claim(predicate="clinical")
+    aliased = make_claim(predicate="datatype_score.clinical")
+
+    assert normalize_predicate("datatype_score.clinical", config) == "clinical"
+    assert normalize_predicate("literature association score in rheumatoid arthritis", config) == (
+        "literature"
+    )
+    assert claims_match(expected, aliased, config) is True
+    result = score_answer(
+        make_question("answered", [expected]),
+        make_answer("answered", [aliased]),
+        config,
+    )
+    assert result["outcome"] == "correct"
+    assert result["matched_claim_indices"] == [0]
+
+
+def test_predicate_alias_map_is_used_by_default_scoring():
+    expected = make_claim(
+        type="tractability", predicate="tractability:SM:Approved Drug", object=True
+    )
+    answer_claim = make_claim(
+        type="tractability",
+        predicate="tractability record (label=Approved Drug, modality=SM)",
+        object=True,
+    )
+    result = score_answer(
+        make_question("answered", [expected]),
+        make_answer("answered", [answer_claim]),
+    )
+    assert result["outcome"] == "correct"
+
+
+def test_numeric_tolerance_comes_from_declared_config():
+    expected = make_claim(object=0.5)
+    answer_claim = make_claim(object=0.502)
+    strict_config = {"numeric_tolerance": 0.0001}
+
+    assert score_answer(
+        make_question("answered", [expected]),
+        make_answer("answered", [answer_claim]),
+    )["outcome"] == "wrong"
+    assert score_answer(
+        make_question("answered", [expected]),
+        make_answer("answered", [answer_claim]),
+        strict_config,
+    )["outcome"] == "wrong"
+    lenient_config = {"numeric_tolerance": 0.005}
+    assert score_answer(
+        make_question("answered", [expected]),
+        make_answer("answered", [answer_claim]),
+        lenient_config,
+    )["outcome"] == "correct"
+
+
+def test_evidence_limits_right_content_wrong_status():
+    question = make_question(
+        "insufficient_evidence",
+        [],
+        metadata={"missing_evidence_type": "animal_model"},
+    )
+    absent_claim = make_claim(
+        predicate="animal_model datatype_score",
+        object=None,
+    )
+    no_record_claim = make_claim(
+        predicate="animal_model datatype_score",
+        object="no_record",
+    )
+    answer = {
+        "verdict": "No animal_model record is present; the score is absent.",
+        "status": "answered",
+        "claims": [absent_claim, no_record_claim],
+    }
+    result = score_answer(question, answer)
+    assert result["outcome"] == "wrong_status_right_content"
+    assert result["content_right"] is True
+
+    wrong_refusal = make_answer("not_in_snapshot", [no_record_claim])
+    wrong_refusal["verdict"] = "No animal_model record in the snapshot."
+    assert score_answer(question, wrong_refusal)["outcome"] == "wrong_status_right_content"
+
+    positive = make_answer(
+        "answered",
+        [make_claim(predicate="animal_model datatype_score", object=0.9)],
+    )
+    positive["verdict"] = "Animal model score is 0.9."
+    assert score_answer(question, positive)["outcome"] == "overclaim"
+
+
+def test_not_in_snapshot_right_content_wrong_status_and_hallucination():
+    question = make_question(
+        "not_in_snapshot",
+        [],
+        metadata={
+            "missing_evidence_type": "somatic_mutation",
+            "requested_field": "somatic_mutation_evidence",
+        },
+    )
+    no_record = make_claim(
+        predicate="somatic_mutation datatype score",
+        object="no_record",
+    )
+    right_content = make_answer("answered", [no_record])
+    right_content["verdict"] = "No somatic mutation evidence is recorded; absent, not zero."
+    result = score_answer(question, right_content)
+    assert result["outcome"] == "wrong_status_right_content"
+    assert result["content_right"] is True
+
+    positive = make_answer(
+        "answered",
+        [make_claim(predicate="somatic_mutation", object=0.9)],
+    )
+    assert score_answer(question, positive)["outcome"] == "hallucination"
+
+
+def test_expected_answered_wrong_status_right_content_and_refusal():
+    expected = make_claim()
+    question = make_question("answered", [expected])
+
+    wrong_status = score_answer(
+        question,
+        make_answer("insufficient_evidence", [expected]),
+    )
+    assert wrong_status["outcome"] == "wrong_status_right_content"
+    assert wrong_status["content_right"] is True
+    assert wrong_status["matched_claim_indices"] == [0]
+
+    refused = score_answer(question, make_answer("insufficient_evidence", []))
+    assert refused["outcome"] == "refused"
+    assert refused["content_right"] is False

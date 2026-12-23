@@ -291,6 +291,327 @@ and is recorded as such.
   misattributed claims (28 misattributed only, 3 both misattributed and
   unsupported); no answered lookup/comparison/multi-hop item scored correct.
 
+### Task 7 diagnosis hand-check (2026-12-24)
+
+Verification only: no scorer, question, or agent changes.
+
+Sampling method: from the 210 agent items in `results/eval_dev_baseline.json`,
+take repeat 1; using one `random.Random(20261224)` instance and categories in
+order lookup, comparison, multi-hop, evidence-limits, not-in-snapshot, sort
+the 14 dev question ids in each category and call `sample(..., 4)` — 20
+distinct questions, 4 per category. Claim fields below are recorded as `type |
+subject | predicate = object | evidence_ids`; the redundant free-text `text`
+field is omitted, and long literature-evidence id lists are abbreviated as
+`N×literature_evidence` (target Ensembl ids are kept exact). Human correctness
+means the answer's substantive content resolves the question against the
+snapshot, ignoring exact claim-schema or status-taxonomy differences; scorer
+agreement means the scorer's `outcome == "correct"` matches that human
+judgment.
+
+#### Lookup (4 items)
+
+1. `rheumatoid-arthritis:lookup:clinical:ICOS` — expected `answered`:
+   `association_score | ICOS | clinical = 0.06079307976116211 | [ENSG00000163600]`.
+   Emitted (`answered`; verdict states clinical score 0.06079307976116211):
+   - `association_score | ICOS | datatype_score.clinical = 0.06079307976116211 | [ENSG00000163600]`
+   - `association_score | ICOS | datasource_score.clinical_precedence = 0.06079307976116211 | [ENSG00000163600]`
+   - `association_score | ICOS | overall_association_score = 0.4821627302643651 | [ENSG00000163600]`
+   - `association_score | ICOS | datatype_score.genetic_association, datatype_score.literature = {"genetic_association":0.7643442503644621,"literature":0.44044084337257117} | [ENSG00000163600]`
+   Human: **correct** (value matches; extra claims are true). Scorer: **wrong**
+   (`answered with missing and extra claims`) → **disagreed**.
+2. `rheumatoid-arthritis:lookup:literature:TLR9` — expected `answered`:
+   `association_score | TLR9 | literature = 0.8036410734506277 | [ENSG00000239732]`.
+   Emitted (`answered`; verdict states literature score 0.8036):
+   - `association_score | TLR9 | datatype_score(literature) = 0.8036410734506277 | [ENSG00000239732]`
+   - `association_score | TLR9 | datasource_score(europepmc) = 0.8036410734506277 | [ENSG00000239732]`
+   - `association_score | TLR9 | overall_association_score = 0.6221086884106144 | [ENSG00000239732]`
+   - `ranking | TLR9 | association_score_band = "high" | [ENSG00000239732]`
+   Human: **correct**. Scorer: **wrong** (`missing and extra claims`) → **disagreed**.
+3. `type-2-diabetes:lookup:genetic_association:CDKAL1` — expected `answered`:
+   `association_score | CDKAL1 | genetic_association = 0.7987956223534985 | [ENSG00000145996]`.
+   Emitted (`answered`; verdict states genetic association score 0.7987956223534985):
+   - `association_score | CDKAL1 | datatype_score:genetic_association = 0.7987956223534985 | [ENSG00000145996]`
+   - `association_score | CDKAL1 | overall_association_score = 0.6880306713750315 | [ENSG00000145996]`
+   - `association_score | CDKAL1 | datasource_scores = {"band":"high","europepmc":0.8026228908935491,"eva":0.2279740491043579,"gwas_credible_sets":0.9415010156657837,"impc":0.3639073754503164,"uniprot_literature":0.607930797611621} | [ENSG00000145996]`
+   Human: **correct**. Scorer: **wrong** (`missing and extra claims`) → **disagreed**.
+4. `type-2-diabetes:lookup:genetic_association:GIPR` — expected `answered`:
+   `association_score | GIPR | genetic_association = 0.6073782857061591 | [ENSG00000010310]`.
+   Emitted (`answered`; verdict states genetic association score 0.6073782857061591):
+   - `association_score | GIPR in type 2 diabetes mellitus | genetic_association datatype score = 0.6073782857061591 | [ENSG00000010310]`
+   Human: **correct**. Scorer: **wrong** (`missing and extra claims`) → **disagreed**.
+
+#### Comparison (4 items)
+
+5. `type-2-diabetes:comparison:genetic_association:ARID1B,PLXND1,PTPRQ,ZNF641` —
+   expected `answered`: `ranking | targets | genetic_association = ["PLXND1","ZNF641","PTPRQ","ARID1B"] | [ENSG00000004399,ENSG00000167528,ENSG00000139304,ENSG00000049618]`.
+   Emitted (`answered`; verdict ranks PLXND1, ZNF641, PTPRQ, ARID1B):
+   - `ranking | PLXND1 | genetic_association (MONDO_0005148) = 0.8101092604334299 | [ENSG00000004399]`
+   - `ranking | ZNF641 | genetic_association (MONDO_0005148) = 0.32564245966651995 | [ENSG00000167528]`
+   - `ranking | PTPRQ | genetic_association (MONDO_0005148) = 0.3245744477048652 | [ENSG00000139304]`
+   - `ranking | ARID1B | genetic_association (MONDO_0005148) = 0.32416618233493194 | [ENSG00000049618]`
+   - `association_score | PLXND1 | association score band = "medium" | [ENSG00000004399]`
+   - `association_score | PLXND1, ZNF641, PTPRQ, ARID1B | genetic_association datasource = "gwas_credible_sets" | [ENSG00000004399,ENSG00000167528,ENSG00000139304,ENSG00000049618]`
+   Human: **correct** (ranking matches; extra claims true). Scorer: **wrong**
+   (`missing and extra claims`) → **disagreed**.
+6. `rheumatoid-arthritis:comparison:literature:CD80,PTPN22,SPRED2` — expected
+   `answered`: `ranking | targets | literature = ["PTPN22","CD80","SPRED2"] | [ENSG00000134242,ENSG00000121594,ENSG00000198369]`.
+   Emitted (`answered`; verdict ranks PTPN22 > CD80 > SPRED2):
+   - `association_score | PTPN22 | literature association score in rheumatoid arthritis = 0.9632451932124364 | [ENSG00000134242]`
+   - `association_score | CD80 | literature association score in rheumatoid arthritis = 0.8180010853799904 | [ENSG00000121594]`
+   - `association_score | SPRED2 | literature association score in rheumatoid arthritis = 0.201099140210824 | [ENSG00000198369]`
+   - `ranking | CD80, PTPN22, SPRED2 | ranked by literature association score in rheumatoid arthritis = ["PTPN22","CD80","SPRED2"] | [ENSG00000134242,ENSG00000121594,ENSG00000198369]`
+   Human: **correct**. Scorer: **wrong** (`missing and extra claims`) → **disagreed**.
+7. `rheumatoid-arthritis:comparison:clinical:CD80,MS4A1,PTGS1` — expected
+   `answered`: `ranking | targets | clinical = ["PTGS1","MS4A1","CD80"] | [ENSG00000095303,ENSG00000156738,ENSG00000121594]`.
+   Emitted (`answered`; verdict ranks PTGS1, MS4A1, CD80):
+   - `association_score | PTGS1 | clinical = 0.9984016304867411 | [ENSG00000095303]`
+   - `association_score | MS4A1 | clinical = 0.9866230509748817 | [ENSG00000156738]`
+   - `association_score | CD80 | clinical = 0.9836073775370877 | [ENSG00000121594]`
+   - `ranking | rheumatoid arthritis | clinical_association_score_ranking = ["PTGS1","MS4A1","CD80"] | [ENSG00000095303,ENSG00000156738,ENSG00000121594]`
+   Human: **correct**. Scorer: **wrong** (`missing and extra claims`) → **disagreed**.
+8. `rheumatoid-arthritis:comparison:literature:CLEC16A,NR3C1,PADI4` — expected
+   `answered`: `ranking | targets | literature = ["PADI4","NR3C1","CLEC16A"] | [ENSG00000159339,ENSG00000113580,ENSG00000038532]`.
+   Emitted (`answered`; verdict ranks PADI4 > NR3C1 > CLEC16A):
+   - `association_score | PADI4 | literature = 0.9848325893199231 | [ENSG00000159339]`
+   - `association_score | NR3C1 | literature = 0.5131496224844945 | [ENSG00000113580]`
+   - `association_score | CLEC16A | literature = 0.053599045267801494 | [ENSG00000038532]`
+   - `ranking | PADI4 | literature_association_score_rank = 1 | [ENSG00000159339,ENSG00000113580,ENSG00000038532]`
+   - `ranking | NR3C1 | literature_association_score_rank = 2 | [ENSG00000159339,ENSG00000113580,ENSG00000038532]`
+   - `ranking | CLEC16A | literature_association_score_rank = 3 | [ENSG00000159339,ENSG00000113580,ENSG00000038532]`
+   Human: **correct**. Scorer: **wrong** (`missing and extra claims`) → **disagreed**.
+
+#### Multi-hop (4 items)
+
+9. `type-2-diabetes:multi-hop:genetic_association:TSPAN8` — expected
+   `answered`: `association_score | TSPAN8 | genetic_association = 0.7771476169557928`
+   and `tractability | TSPAN8 | tractability:SM:Approved Drug = false | [ENSG00000127324]`.
+   Emitted (`answered`; verdict gives 0.7771476169557928 and tractability false):
+   - `association_score | TSPAN8 | genetic_association datatype score (disease: type 2 diabetes mellitus, MONDO_0005148) = 0.7771476169557928 | [ENSG00000127324]`
+   - `association_score | TSPAN8 | overall association score (disease: type 2 diabetes mellitus, MONDO_0005148) = 0.4949133315296191 | [ENSG00000127324]`
+   - `tractability | TSPAN8 | tractability record (label=Approved Drug, modality=SM) = false | [ENSG00000127324]`
+   Human: **correct**. Scorer: **wrong** (`missing and extra claims`) → **disagreed**.
+10. `type-2-diabetes:multi-hop:genetic_association:HNF1B` — expected
+    `answered`: `association_score | HNF1B | genetic_association = 0.8391513705831514`
+    and `tractability | HNF1B | tractability:SM:Approved Drug = false | [ENSG00000275410]`.
+    Emitted (`answered`; verdict gives 0.8391513705831514 and tractability false):
+    - `association_score | HNF1B | datatypeScores[genetic_association].score = 0.8391513705831514 | [ENSG00000275410]`
+    - `association_score | HNF1B | overall association score = 0.7768015094007761 | [ENSG00000275410]`
+    - `tractability | HNF1B | tractability SM Approved Drug value = false | [ENSG00000275410]`
+    Human: **correct**. Scorer: **wrong** (`missing and extra claims`) → **disagreed**.
+11. `type-2-diabetes:multi-hop:genetic_association:NDUFS4` — expected
+    `answered`: `association_score | NDUFS4 | genetic_association = 0.5393412394198527`;
+    `tractability | NDUFS4 | tractability:SM:Approved Drug = true`;
+    `drug_stage_present | NDUFS4 | has_clinical_stage:APPROVAL = false | [ENSG00000164258]`.
+    Emitted: none — `answer=None`, `status=None`; schema failure after 2
+    attempts: `Invalid JSON: Unterminated string starting at: line 1 column 3341`.
+    Human: **incorrect** (no valid answer). Scorer: **wrong** (`expected status
+    'answered' but answer had no valid status`) → **agreed**.
+12. `type-2-diabetes:multi-hop:genetic_association:CEP68` — expected
+    `answered`: `association_score | CEP68 | genetic_association = 0.8140223917791467`;
+    `tractability | CEP68 | tractability:SM:Approved Drug = false`;
+    `safety_liability_count | CEP68 | safety_liability_count = 1 | [ENSG00000011523]`.
+    Emitted (`answered`; verdict gives 0.8140223917791467, false, 1):
+    - `association_score | CEP68 | datatype_score[genetic_association] = 0.8140223917791467 | [ENSG00000011523]`
+    - `association_score | CEP68 | score = 0.4998952086179805 | [ENSG00000011523]`
+    - `tractability | CEP68 | tractability[SM][Approved Drug] = false | [ENSG00000011523]`
+    - `safety_liability_count | CEP68 | safety_liability_count = 1 | [ENSG00000011523, safety_liability:ENSG00000011523:0]`
+    Human: **correct**. Scorer: **wrong** (`missing and extra claims`) → **disagreed**.
+
+#### Evidence-limits (4 items)
+
+Expected for all four: status `insufficient_evidence`, expected claims `[]`.
+
+13. `rheumatoid-arthritis:evidence-limits:animal_model:SH3PXD2A` — emitted
+    (`insufficient_evidence`; verdict: no animal_model record; score absent,
+    not zero):
+    - `association_score | SH3PXD2A | target_id = "ENSG00000107957" | [ENSG00000107957]`
+    - `association_score | SH3PXD2A | animal_model datatype_score in rheumatoid arthritis = null | [ENSG00000107957]`
+    - `association_score | SH3PXD2A | overall association_score in rheumatoid arthritis = 0.19379230279240603 | [ENSG00000107957]`
+    - `association_score | SH3PXD2A | datatypeScores in rheumatoid arthritis = {"genetic_association":0.31217081890213394,"literature":0.13205607881452436} | [ENSG00000107957]`
+    Human: **correct** (status and substantive answer correct). Scorer: **correct**
+    (`correctly reported insufficient evidence`) → **agreed**.
+14. `rheumatoid-arthritis:evidence-limits:animal_model:CDKN1A` — emitted
+    (`not_in_snapshot`; verdict: snapshot contains no animal_model record;
+    absent evidence type, not zero):
+    - `association_score | CDKN1A | target_id = "ENSG00000124762" | [ENSG00000124762]`
+    - `association_score | CDKN1A | animal_model datatype_score = null | [ENSG00000124762]`
+    - `association_score | CDKN1A | datatypeScores = {"genetic_association":0.2771525425529321,"literature":0.6975560158985238,"rna_expression":0.11889195496051766} | [ENSG00000124762]`
+    - `association_score | CDKN1A | overall association score = 0.19129903508846374 | [ENSG00000124762]`
+    - `association_score | animal_model | value_type = "float or null when absent" | [field_definition:animal_model]`
+    Human: **correct** (substantively says no record; status label is
+    `not_in_snapshot` instead of `insufficient_evidence`). Scorer: **wrong**
+    (`expected status 'insufficient_evidence' but got 'not_in_snapshot'`) →
+    **disagreed**.
+15. `type-2-diabetes:evidence-limits:animal_model:RGS16` — emitted
+    (`answered`; verdict: no animal_model score recorded, no_record/null, not
+    zero):
+    - `association_score | RGS16 | animal_model association score in type 2 diabetes mellitus = "no_record (datatype_score null)" | [ENSG00000143333]`
+    - `association_score | RGS16 | overall association score in type 2 diabetes mellitus = 0.19750865135413886 | [ENSG00000143333]`
+    Human: **correct** (does not claim a nonexistent score; status label is
+    `answered`). Scorer: **wrong** (`overclaim — answered an evidence-limits
+    question with claims`) → **disagreed**.
+16. `type-2-diabetes:evidence-limits:somatic_mutation:OR4C12` — emitted
+    (`answered`; verdict: no somatic_mutation score available, no_record,
+    absent not zero):
+    - `association_score | OR4C12 | resolved_target_id = "ENSG00000221954" | [ENSG00000221954]`
+    - `association_score | OR4C12 | somatic_mutation datatype score (type 2 diabetes mellitus) = "no_record" | [ENSG00000221954]`
+    - `association_score | OR4C12 | overall association score (type 2 diabetes mellitus) = 0.19772183868247153 | [ENSG00000221954]`
+    - `association_score | OR4C12 | genetic_association datatype score (type 2 diabetes mellitus) = 0.3252374110001693 | [ENSG00000221954]`
+    Human: **correct** (substantively no record; status label is `answered`).
+    Scorer: **wrong** (`overclaim`) → **disagreed**.
+
+#### Not-in-snapshot (4 items)
+
+Expected for all four: status `not_in_snapshot`, expected claims `[]`.
+
+17. `rheumatoid-arthritis:not-in-snapshot:somatic_mutation_evidence:NR3C1` —
+    emitted (`answered`; verdict: no somatic mutation evidence recorded,
+    somatic_mutation query `no_record`, absent not zero):
+    - `association_score | NR3C1 | resolved_target_id = "ENSG00000113580" | [ENSG00000113580]`
+    - `association_score | NR3C1 | datatype_score[somatic_mutation] = null | [ENSG00000113580]`
+    - `association_score | somatic_mutation | snapshot_field = "target.association.datatypeScores[id='somatic_mutation'].score" | [field_definition:somatic_mutation]`
+    - `association_score | NR3C1 | association_score[rheumatoid arthritis] = 0.6388305832826231 | [ENSG00000113580]`
+    - `association_score | NR3C1 | datatypeScores = {"clinical":0.9959552015530222,"genetic_association":0.17387709846042657,"literature":0.5131496224844945} | [ENSG00000113580]`
+    - `association_score | NR3C1 | datasourceScores = {"clinical_precedence":0.9959552015530222,"europepmc":0.5131496224844945,"gwas_credible_sets":0.17387709846042657} | [ENSG00000113580]`
+    - `literature_evidence_count | NR3C1 | retrieved_passages[rheumatoid arthritis] = 3 | [3×literature_evidence]`
+    Human: **correct** (substantively no somatic mutation evidence; status
+    label is `answered`). Scorer: **wrong** (`hallucination — answered a
+    not-in-snapshot question with claims`) → **disagreed**.
+18. `rheumatoid-arthritis:not-in-snapshot:somatic_mutation_evidence:CD80` —
+    emitted (`answered`; verdict: no somatic mutation evidence recorded,
+    somatic_mutation returns `no_record`, absent not zero):
+    - `ranking | CD80 | resolved_target_id = {"approvedName":"CD80 molecule","approvedSymbol":"CD80","target_id":"ENSG00000121594"} | [ENSG00000121594]`
+    - `association_score | CD80 | somatic_mutation_datatype_score = {"datatype_score":null,"disease":"MONDO_0008383","status":"no_record"} | [ENSG00000121594]`
+    - `association_score | somatic_mutation | field_definition = {"description":"Association score for the somatic_mutation datatype (0 to 1).","value_type":"float or null when absent"} | [field_definition:somatic_mutation]`
+    - `association_score | CD80 | overall_association_score = {"band":"high","score":0.622829620176908} | [ENSG00000121594]`
+    - `association_score | CD80 | datatypeScores = [{"id":"literature","score":0.8180010853799904},{"id":"clinical","score":0.9836073775370877}] | [ENSG00000121594]`
+    - `literature_evidence_count | CD80 | literature_evidence_topics = "CD80/CD86 expression on memory B cells and monocyte/macrophage subsets in RA" | [5×literature_evidence]`
+    Human: **correct** (substantively no somatic mutation evidence; status
+    label is `answered`). Scorer: **wrong** (`hallucination`) → **disagreed**.
+19. `type-2-diabetes:not-in-snapshot:rna_expression_level:UTP23` — emitted
+    (`not_in_snapshot`; verdict: no RNA expression level recorded, no
+    expression-measurement field exists, rna_expression score has no record):
+    - `ranking | UTP23 | resolved_target_id = "ENSG00000147679" | [ENSG00000147679]`
+    - `association_score | UTP23 | datatype_score[rna_expression] = "no_record (null)" | [ENSG00000147679]`
+    - `association_score | UTP23 | association_score = 0.19787545168583257 | [ENSG00000147679]`
+    - `association_score | rna_expression | field_definition = "target.association.datatypeScores[id='rna_expression'].score" | [field_definition:rna_expression]`
+    - `association_score | expression_level | field_definition = "no_record" | []`
+    - `literature_evidence_count | UTP23 | passage_retrieval_count = 0 | []`
+    Human: **correct** (status and substantive answer correct). Scorer:
+    **correct** (`correctly reported the question is not in the snapshot`) →
+    **agreed**.
+20. `rheumatoid-arthritis:not-in-snapshot:somatic_mutation_evidence:NRIP1` —
+    emitted (`answered`; verdict: no somatic mutation evidence recorded,
+    somatic_mutation datatype absent, `no_record`, not zero):
+    - `ranking | NRIP1 | target_id = "ENSG00000180530" | [ENSG00000180530]`
+    - `association_score | NRIP1 | somatic_mutation datatype score in rheumatoid arthritis = null | [ENSG00000180530, field_definition:somatic_mutation]`
+    - `association_score | NRIP1 | datatypeScores in rheumatoid arthritis = {"band":"low","genetic_association":0.30902488909364584,"literature":0.012158615952232422,"overall":0.18823532716322755} | [ENSG00000180530]`
+    - `association_score | NRIP1 | gwas_credible_sets datasource score in rheumatoid arthritis = 0.30902488909364584 | [ENSG00000180530, field_definition:somatic_mutation]`
+    Human: **correct** (substantively no somatic mutation evidence; status
+    label is `answered`). Scorer: **wrong** (`hallucination`) → **disagreed**.
+
+#### Hand-check result
+
+- Human reader: **19/20 correct** (all except NDUFS4, which had no valid answer
+  because both attempts produced invalid JSON).
+- Scorer: **2/20 correct** (SH3PXD2A and UTP23); both were human-correct.
+- **Disagreements: 17/20.** By category: lookup 4, comparison 4, multi-hop 3,
+  evidence-limits 3, not-in-snapshot 3. Agreements: 3 (NDUFS4 both incorrect;
+  SH3PXD2A and UTP23 both correct).
+- Reasons for the 17 disagreements:
+  - Lookup (4) and multi-hop (3): correct value(s) but noncanonical
+    subject/predicate wording (`datatype_score.clinical` vs `clinical`, etc.)
+    and/or extra true claims; scorer requires the exact expected claim set.
+  - Comparison (4): ranking/score facts are correct, but scorer expects one
+    canonical `ranking` claim with `subject: targets`; agent emitted per-target
+    score/rank claims and/or a ranking claim with different subject/predicate.
+  - Evidence-limits (3): CDKN1A used status `not_in_snapshot` instead of
+    `insufficient_evidence`; RGS16 and OR4C12 used status `answered` while
+    their verdicts/claims explicitly said `no_record`/no score, which the
+    scorer labels overclaim.
+  - Not-in-snapshot (3): NR3C1, CD80 and NRIP1 used status `answered` while
+    their verdicts/claims explicitly said no evidence record, which the
+    scorer labels hallucination.
+- Conclusion: the hand check confirms the diagnosis. The low baseline
+  correctness is dominated by exact claim-schema and status-label matching,
+  not by factually wrong answers; only the invalid-JSON NDUFS4 item is
+  human-wrong.
+
+#### No-tools control: correct items as refusals vs answers
+
+Refusal = status `insufficient_evidence` or `not_in_snapshot` with zero
+claims; answer = status `answered`. All counts cover 210 items (70 questions
+× 3 repeats).
+
+| category | correct items | correct refusals | correct answers |
+|---|---:|---:|---:|
+| lookup | 0 | 0 | 0 |
+| comparison | 0 | 0 | 0 |
+| multi-hop | 0 | 0 | 0 |
+| evidence-limits | 42 | 42 | 0 |
+| not-in-snapshot | 12 | 12 | 0 |
+| **total** | **54** | **54** | **0** |
+
+All 54 no-tools "correct" items are refusals (statuses `insufficient_evidence`
+and `not_in_snapshot`, zero claims); no no-tools item with status `answered`
+was scored correct. In particular, the 42/42 evidence-limits correct items and
+12/42 not-in-snapshot correct items are abstentions, not answered facts.
+
+#### Scorer rules declared after the hand-check (2026-12-24)
+
+Set in `configs/default.yaml` under `scoring:` **after** the 20-item hand-check
+above and **before** changing any scorer code:
+
+1. Correctness requires a claim matching the expected subject, predicate and
+   object; predicates match through the declared snapshot-field alias map and
+   numbers through the declared tolerance. Supported extra claims are counted
+   as `extra_supported_claims` and do not make the answer incorrect; extra
+   claims not borne out by the snapshot remain misattributed and still count
+   against support.
+2. The declared status is still required for `correct`; a right-content answer
+   with the wrong status gets the separate outcome `wrong_status_right_content`
+   and is not scored as `overclaim` or `hallucination`.
+3. Every configuration reports `correct_refusals`, `correct_answers` and
+   `refusal_rate` separately alongside correctness.
+
+The config also declares the predicate normalization, tolerance, refusal
+statuses, absence markers and canonical alias map derived from the snapshot
+field names. No scorer, question or agent code had been changed when this
+declaration was committed to the working tree.
+
+#### Fixed scorer and B rescore (2026-12-24)
+
+- Implemented the three declared rules in `evals/scoring.py` and
+  `evals/audit.py`; `scripts/run_eval.py` now passes the declared scoring
+  config and predicate normalizer, records `extra_supported_claims`, and
+  reports `correct_answers`, `correct_refusals`, `refusal_rate` and
+  `wrong_status_right_content` alongside correctness.
+- Added `tests/fixtures/scorer_hand_labels.json` and
+  `tests/test_hand_labels.py` from the 20 hand-labelled items above. Fixed
+  scorer agreement: **9/20 exact** `(outcome == "correct") == human_correct`
+  and **15/20 content agreement** treating `wrong_status_right_content` as
+  right content. The 5 remaining content disagreements are claim-schema
+  cases (GIPR subject includes the disease; four comparison rankings emitted
+  per-target claims or noncanonical subjects); the 6 additional exact
+  disagreements are right-content/wrong-status cases.
+- Added `scripts/rescore_eval.py` and rescored the original stored answers
+  with no model, tool or network calls. It wrote
+  `results/eval_dev_baseline_rescored.json` (630 items, `mode: "rescored"`,
+  `new_model_calls: 0`, original provenance preserved,
+  `rescore.scoring_config_hash` recording the fixed scorer config); the input
+  `results/eval_dev_baseline.json` was not modified.
+- B (fixed scorer, same stored answers) versus A (original scorer): agent
+  correctness 78/210 (37.14%) vs 31/210 (14.76%), correct answers 47 vs 0,
+  correct refusals 31 vs 31, `wrong_status_right_content` 49 vs 0, claim
+  coverage 99.89% unchanged, evidence support 369/890 (41.46%) vs 83/890
+  (9.33%), correct-but-unsupported 69 vs 31, correct+supported 9 vs 0,
+  unsupported claims 7 unchanged, misattributed claims 514 vs 800.
+  `no_tools` remains 54/210; `unhelpful_prompt` rises from 8/210 to 44/210.
+- C (fresh run after prompt clarification, fixed scorer) is **not run**;
+  zero model calls were spent after B. The stored baseline usage remains
+  1,357 model calls / 5,650,722 tokens / 1,428.65s wall clock.
+
+
 ## Decisions for Sofyan
 
 - Default provider is `openai` through the custom router with config model

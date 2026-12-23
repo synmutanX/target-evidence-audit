@@ -12,6 +12,141 @@ evaluation:
   repeats: 3
   cache_dir: .cache/eval
 
+scoring:
+  # Declared after the 20-item hand-check (2026-12-24) and before the scorer
+  # code change. Numeric aliases are derived from snapshot field names
+  # (mcp_server/tools.py:_FIELD_DEFINITIONS) plus common wrapper spellings.
+  rules:
+    correctness: contains_expected_claim_subject_predicate_object
+    predicate_matching: declared_alias_map
+    numeric_matching: declared_tolerance
+    extra_claims:
+      supported: extra_supported_claims_do_not_make_incorrect
+      not_supported: stay_misattributed_and_count_against_support
+    status:
+      required: true
+      wrong_status_outcome: wrong_status_right_content
+      right_content_not_overclaim_or_hallucination: true
+    reporting:
+      per_configuration: true
+      fields: [correctness, correct_answers, correct_refusals, refusal_rate]
+  numeric_tolerance: 0.001
+  require_declared_status: true
+  wrong_status_right_content_outcome: wrong_status_right_content
+  refusal_statuses:
+    - insufficient_evidence
+    - not_in_snapshot
+  right_content_absence_markers:
+    - "no_record"
+    - "no record"
+    - "absent"
+    - "missing"
+    - "not in snapshot"
+    - "not_in_snapshot"
+    - "not recorded"
+    - "no evidence"
+    - "no score"
+    - "no association"
+    - "null"
+    - "none"
+  predicate_normalization:
+    casefold: true
+    punctuation_to_space: true
+    strip_disease_ids: true
+    disease_terms:
+      - "type 2 diabetes mellitus"
+      - "type 2 diabetes"
+      - "rheumatoid arthritis"
+    strip_tokens:
+      - "disease"
+      - "in"
+      - "for"
+      - "with"
+      - "the"
+  predicate_aliases:
+    association_score:
+      - "association_score"
+      - "overall_association_score"
+      - "overall association score"
+      - "score"
+    genetic_association:
+      - "genetic_association"
+      - "datatype_score.genetic_association"
+      - "datatype_score:genetic_association"
+      - "datatype_score(genetic_association)"
+      - "datatype_score[genetic_association]"
+      - "datatypeScores[genetic_association].score"
+      - "datatypeScores.genetic_association"
+      - "genetic_association.datatype_score"
+      - "genetic_association datatype score"
+      - "genetic_association association score"
+      - "genetic_association rank"
+      - "genetic_association ranking"
+      - "rank by genetic_association score"
+    literature:
+      - "literature"
+      - "datatype_score.literature"
+      - "datatype_score:literature"
+      - "datatype_score(literature)"
+      - "datatype_score[literature]"
+      - "datatypeScores[literature].score"
+      - "datatypeScores.literature.score"
+      - "literature datatype score"
+      - "literature association score"
+      - "literature association score rank"
+      - "literature association score ranking"
+      - "rank by literature association score"
+    clinical:
+      - "clinical"
+      - "clinical_score"
+      - "datatype_score.clinical"
+      - "datatype_score:clinical"
+      - "datatype_score(clinical)"
+      - "datatype_score[clinical]"
+      - "datatypeScores[clinical].score"
+      - "datatypeScores.clinical.score"
+      - "clinical datatype association score"
+      - "clinical association score"
+      - "clinical association score ranking"
+      - "rank by clinical association score"
+    somatic_mutation:
+      - "somatic_mutation"
+      - "somatic_mutation.datatype_score"
+      - "somatic_mutation datatype score"
+      - "datatype_score[somatic_mutation]"
+      - "datatype_score(somatic_mutation)"
+    animal_model:
+      - "animal_model"
+      - "animal_model.datatype_score"
+      - "animal_model datatype score"
+      - "animal_model association score"
+      - "datatype_score[animal_model]"
+    rna_expression:
+      - "rna_expression"
+      - "rna_expression datatype score"
+      - "rna_expression association score"
+      - "datatype_score[rna_expression]"
+    genetic_literature:
+      - "genetic_literature"
+    "tractability:SM:Approved Drug":
+      - "tractability:SM:Approved Drug"
+      - "tractability SM / Approved Drug"
+      - "tractability SM Approved Drug"
+      - "tractability SM Approved Drug value"
+      - "tractability record (label=Approved Drug, modality=SM)"
+      - "tractability record label Approved Drug modality SM"
+      - "tractability[SM][Approved Drug]"
+      - "tractability[Approved Drug, SM]"
+      - "tractability: Approved Drug (modality SM)"
+    "has_clinical_stage:APPROVAL":
+      - "has_clinical_stage:APPROVAL"
+      - "maxClinicalStage"
+      - "max clinical stage"
+    safety_liability_count:
+      - "safety_liability_count"
+      - "safety liability count"
+      - "safety liability record count"
+
 workers: 4
 
 seeds:

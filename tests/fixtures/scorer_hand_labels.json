@@ -1,0 +1,1755 @@
+[
+  {
+    "id": "rheumatoid-arthritis:lookup:clinical:ICOS",
+    "category": "lookup",
+    "human_correct": true,
+    "human_note": "value matches; extra claims are true",
+    "question": {
+      "id": "rheumatoid-arthritis:lookup:clinical:ICOS",
+      "category": "lookup",
+      "disease": "rheumatoid-arthritis",
+      "disease_name": "rheumatoid arthritis",
+      "question": "What is the clinical association score for ICOS in rheumatoid arthritis?",
+      "expected_status": "answered",
+      "expected_answer": {
+        "claims": [
+          {
+            "evidence_ids": [
+              "ENSG00000163600"
+            ],
+            "object": 0.06079307976116211,
+            "predicate": "clinical",
+            "subject": "ICOS",
+            "text": "The clinical association score for ICOS in rheumatoid arthritis is 0.06079307976116211.",
+            "type": "association_score"
+          }
+        ],
+        "status": "answered"
+      },
+      "metadata": {
+        "band": "medium",
+        "evidence_type": "clinical",
+        "literature_available_count": 121,
+        "source_field": "association.datatypeScores[clinical].score"
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000163600"
+          ],
+          "object": 0.06079307976116211,
+          "predicate": "datatype_score.clinical",
+          "subject": "ICOS",
+          "text": "ICOS (inducible T cell costimulator, ENSG00000163600) has a clinical datatype association score of 0.06079307976116211 for rheumatoid arthritis.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000163600"
+          ],
+          "object": 0.06079307976116211,
+          "predicate": "datasource_score.clinical_precedence",
+          "subject": "ICOS",
+          "text": "The clinical score for ICOS in rheumatoid arthritis derives from the clinical_precedence datasource with score 0.06079307976116211.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000163600"
+          ],
+          "object": 0.4821627302643651,
+          "predicate": "overall_association_score",
+          "subject": "ICOS",
+          "text": "ICOS has an overall association score of 0.4821627302643651 with rheumatoid arthritis (MONDO_0008383), in the medium score band.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000163600"
+          ],
+          "object": {
+            "genetic_association": 0.7643442503644621,
+            "literature": 0.44044084337257117
+          },
+          "predicate": "datatype_score.genetic_association, datatype_score.literature",
+          "subject": "ICOS",
+          "text": "Other datatype scores for ICOS in rheumatoid arthritis are genetic_association 0.7643442503644621 and literature 0.44044084337257117.",
+          "type": "association_score"
+        }
+      ],
+      "status": "answered",
+      "verdict": "ICOS has a clinical datatype association score of 0.06079307976116211 for rheumatoid arthritis (from the clinical_precedence datasource), within an overall association score of 0.4821627302643651 (band: medium)."
+    }
+  },
+  {
+    "id": "rheumatoid-arthritis:lookup:literature:TLR9",
+    "category": "lookup",
+    "human_correct": true,
+    "human_note": "value matches; extra claims are true",
+    "question": {
+      "id": "rheumatoid-arthritis:lookup:literature:TLR9",
+      "category": "lookup",
+      "disease": "rheumatoid-arthritis",
+      "disease_name": "rheumatoid arthritis",
+      "question": "What is the literature association score for TLR9 in rheumatoid arthritis?",
+      "expected_status": "answered",
+      "expected_answer": {
+        "claims": [
+          {
+            "evidence_ids": [
+              "ENSG00000239732"
+            ],
+            "object": 0.8036410734506277,
+            "predicate": "literature",
+            "subject": "TLR9",
+            "text": "The literature association score for TLR9 in rheumatoid arthritis is 0.8036410734506277.",
+            "type": "association_score"
+          }
+        ],
+        "status": "answered"
+      },
+      "metadata": {
+        "band": "high",
+        "evidence_type": "literature",
+        "literature_available_count": 150,
+        "source_field": "association.datatypeScores[literature].score"
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000239732"
+          ],
+          "object": 0.8036410734506277,
+          "predicate": "datatype_score(literature)",
+          "subject": "TLR9",
+          "text": "TLR9 (toll like receptor 9, ENSG00000239732) has a literature datatype association score of 0.8036410734506277 with rheumatoid arthritis (MONDO_0008383).",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000239732"
+          ],
+          "object": 0.8036410734506277,
+          "predicate": "datasource_score(europepmc)",
+          "subject": "TLR9",
+          "text": "The literature datatype score for TLR9 in rheumatoid arthritis derives from the europepmc datasource, with a datasource score of 0.8036410734506277.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000239732"
+          ],
+          "object": 0.6221086884106144,
+          "predicate": "overall_association_score",
+          "subject": "TLR9",
+          "text": "The overall association score for TLR9 in rheumatoid arthritis is 0.6221086884106144.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000239732"
+          ],
+          "object": "high",
+          "predicate": "association_score_band",
+          "subject": "TLR9",
+          "text": "TLR9 is in the 'high' score band for association with rheumatoid arthritis.",
+          "type": "ranking"
+        }
+      ],
+      "status": "answered",
+      "verdict": "TLR9 in rheumatoid arthritis has a literature datatype association score of 0.8036 (datasource: europepmc), within an overall association score of 0.6221."
+    }
+  },
+  {
+    "id": "type-2-diabetes:lookup:genetic_association:CDKAL1",
+    "category": "lookup",
+    "human_correct": true,
+    "human_note": "value matches; extra claims are true",
+    "question": {
+      "id": "type-2-diabetes:lookup:genetic_association:CDKAL1",
+      "category": "lookup",
+      "disease": "type-2-diabetes",
+      "disease_name": "type 2 diabetes mellitus",
+      "question": "What is the genetic_association association score for CDKAL1 in type 2 diabetes mellitus?",
+      "expected_status": "answered",
+      "expected_answer": {
+        "claims": [
+          {
+            "evidence_ids": [
+              "ENSG00000145996"
+            ],
+            "object": 0.7987956223534985,
+            "predicate": "genetic_association",
+            "subject": "CDKAL1",
+            "text": "The genetic_association association score for CDKAL1 in type 2 diabetes mellitus is 0.7987956223534985.",
+            "type": "association_score"
+          }
+        ],
+        "status": "answered"
+      },
+      "metadata": {
+        "band": "high",
+        "evidence_type": "genetic_association",
+        "literature_available_count": 452,
+        "source_field": "association.datatypeScores[genetic_association].score"
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000145996"
+          ],
+          "object": 0.7987956223534985,
+          "predicate": "datatype_score:genetic_association",
+          "subject": "CDKAL1",
+          "text": "CDKAL1 (ENSG00000145996) has a genetic_association datatype association score of 0.7987956223534985 for type 2 diabetes mellitus.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000145996"
+          ],
+          "object": 0.6880306713750315,
+          "predicate": "overall_association_score",
+          "subject": "CDKAL1",
+          "text": "CDKAL1's overall association score for type 2 diabetes mellitus is 0.6880306713750315.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000145996"
+          ],
+          "object": {
+            "band": "high",
+            "europepmc": 0.8026228908935491,
+            "eva": 0.2279740491043579,
+            "gwas_credible_sets": 0.9415010156657837,
+            "impc": 0.3639073754503164,
+            "uniprot_literature": 0.607930797611621
+          },
+          "predicate": "datasource_scores",
+          "subject": "CDKAL1",
+          "text": "The genetic_association score for CDKAL1 in type 2 diabetes mellitus falls in the 'high' band, with the largest contributing datasource score from gwas_credible_sets (0.9415010156657837).",
+          "type": "association_score"
+        }
+      ],
+      "status": "answered",
+      "verdict": "The genetic_association datatype association score for CDKAL1 (ENSG00000145996) in type 2 diabetes mellitus (MONDO_0005148) is 0.7987956223534985 (band: high)."
+    }
+  },
+  {
+    "id": "type-2-diabetes:lookup:genetic_association:GIPR",
+    "category": "lookup",
+    "human_correct": true,
+    "human_note": "value matches; subject includes disease name",
+    "question": {
+      "id": "type-2-diabetes:lookup:genetic_association:GIPR",
+      "category": "lookup",
+      "disease": "type-2-diabetes",
+      "disease_name": "type 2 diabetes mellitus",
+      "question": "What is the genetic_association association score for GIPR in type 2 diabetes mellitus?",
+      "expected_status": "answered",
+      "expected_answer": {
+        "claims": [
+          {
+            "evidence_ids": [
+              "ENSG00000010310"
+            ],
+            "object": 0.6073782857061591,
+            "predicate": "genetic_association",
+            "subject": "GIPR",
+            "text": "The genetic_association association score for GIPR in type 2 diabetes mellitus is 0.6073782857061591.",
+            "type": "association_score"
+          }
+        ],
+        "status": "answered"
+      },
+      "metadata": {
+        "band": "high",
+        "evidence_type": "genetic_association",
+        "literature_available_count": 301,
+        "source_field": "association.datatypeScores[genetic_association].score"
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000010310"
+          ],
+          "object": 0.6073782857061591,
+          "predicate": "genetic_association datatype score",
+          "subject": "GIPR in type 2 diabetes mellitus",
+          "text": "For GIPR in type 2 diabetes mellitus (MONDO_0005148), the genetic_association datatype score is 0.6073782857061591.",
+          "type": "association_score"
+        }
+      ],
+      "status": "answered",
+      "verdict": "The genetic_association association score for GIPR in type 2 diabetes mellitus is 0.6073782857061591."
+    }
+  },
+  {
+    "id": "type-2-diabetes:comparison:genetic_association:ARID1B,PLXND1,PTPRQ,ZNF641",
+    "category": "comparison",
+    "human_correct": true,
+    "human_note": "ranking matches; extra claims true",
+    "question": {
+      "id": "type-2-diabetes:comparison:genetic_association:ARID1B,PLXND1,PTPRQ,ZNF641",
+      "category": "comparison",
+      "disease": "type-2-diabetes",
+      "disease_name": "type 2 diabetes mellitus",
+      "question": "Rank these targets in type 2 diabetes mellitus by their genetic_association association score, highest first (break ties alphabetically by symbol): ARID1B, PLXND1, PTPRQ, ZNF641.",
+      "expected_status": "answered",
+      "expected_answer": {
+        "claims": [
+          {
+            "evidence_ids": [
+              "ENSG00000004399",
+              "ENSG00000167528",
+              "ENSG00000139304",
+              "ENSG00000049618"
+            ],
+            "object": [
+              "PLXND1",
+              "ZNF641",
+              "PTPRQ",
+              "ARID1B"
+            ],
+            "predicate": "genetic_association",
+            "subject": "targets",
+            "text": "Ranking of the targets by genetic_association association score in type 2 diabetes mellitus, highest first: PLXND1, ZNF641, PTPRQ, ARID1B.",
+            "type": "ranking"
+          }
+        ],
+        "status": "answered"
+      },
+      "metadata": {
+        "bands": [
+          "low",
+          "medium",
+          "low",
+          "low"
+        ],
+        "evidence_type": "genetic_association",
+        "group_size": 4,
+        "literature_available_counts": [
+          2,
+          3,
+          1,
+          1
+        ],
+        "source_field": "association.datatypeScores[genetic_association].score"
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000004399"
+          ],
+          "object": 0.8101092604334299,
+          "predicate": "genetic_association (MONDO_0005148)",
+          "subject": "PLXND1",
+          "text": "PLXND1 has a genetic_association association score of 0.8101092604334299 with type 2 diabetes mellitus, the highest of the four targets.",
+          "type": "ranking"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000167528"
+          ],
+          "object": 0.32564245966651995,
+          "predicate": "genetic_association (MONDO_0005148)",
+          "subject": "ZNF641",
+          "text": "ZNF641 has a genetic_association association score of 0.32564245966651995 with type 2 diabetes mellitus, the second highest of the four targets.",
+          "type": "ranking"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000139304"
+          ],
+          "object": 0.3245744477048652,
+          "predicate": "genetic_association (MONDO_0005148)",
+          "subject": "PTPRQ",
+          "text": "PTPRQ has a genetic_association association score of 0.3245744477048652 with type 2 diabetes mellitus, the third highest of the four targets.",
+          "type": "ranking"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000049618"
+          ],
+          "object": 0.32416618233493194,
+          "predicate": "genetic_association (MONDO_0005148)",
+          "subject": "ARID1B",
+          "text": "ARID1B has a genetic_association association score of 0.32416618233493194 with type 2 diabetes mellitus, the lowest of the four targets.",
+          "type": "ranking"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000004399"
+          ],
+          "object": "medium",
+          "predicate": "association score band",
+          "subject": "PLXND1",
+          "text": "PLXND1's genetic_association score band for type 2 diabetes mellitus is medium, while the other three targets are in the low band.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000004399",
+            "ENSG00000167528",
+            "ENSG00000139304",
+            "ENSG00000049618"
+          ],
+          "object": "gwas_credible_sets",
+          "predicate": "genetic_association datasource",
+          "subject": "PLXND1, ZNF641, PTPRQ, ARID1B",
+          "text": "For all four targets the genetic_association datatype score derives from the gwas_credible_sets datasource.",
+          "type": "association_score"
+        }
+      ],
+      "status": "answered",
+      "verdict": "Ranked highest first by genetic_association association score in type 2 diabetes mellitus (MONDO_0005148): 1) PLXND1 (0.8101), 2) ZNF641 (0.3256), 3) PTPRQ (0.3246), 4) ARID1B (0.3242). No ties occurred, so the alphabetical tie-break was not needed."
+    }
+  },
+  {
+    "id": "rheumatoid-arthritis:comparison:literature:CD80,PTPN22,SPRED2",
+    "category": "comparison",
+    "human_correct": true,
+    "human_note": "ranking matches; extra claims true",
+    "question": {
+      "id": "rheumatoid-arthritis:comparison:literature:CD80,PTPN22,SPRED2",
+      "category": "comparison",
+      "disease": "rheumatoid-arthritis",
+      "disease_name": "rheumatoid arthritis",
+      "question": "Rank these targets in rheumatoid arthritis by their literature association score, highest first (break ties alphabetically by symbol): CD80, PTPN22, SPRED2.",
+      "expected_status": "answered",
+      "expected_answer": {
+        "claims": [
+          {
+            "evidence_ids": [
+              "ENSG00000134242",
+              "ENSG00000121594",
+              "ENSG00000198369"
+            ],
+            "object": [
+              "PTPN22",
+              "CD80",
+              "SPRED2"
+            ],
+            "predicate": "literature",
+            "subject": "targets",
+            "text": "Ranking of the targets by literature association score in rheumatoid arthritis, highest first: PTPN22, CD80, SPRED2.",
+            "type": "ranking"
+          }
+        ],
+        "status": "answered"
+      },
+      "metadata": {
+        "bands": [
+          "high",
+          "high",
+          "medium"
+        ],
+        "evidence_type": "literature",
+        "group_size": 3,
+        "literature_available_counts": [
+          233,
+          703,
+          15
+        ],
+        "source_field": "association.datatypeScores[literature].score"
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000134242"
+          ],
+          "object": 0.9632451932124364,
+          "predicate": "literature association score in rheumatoid arthritis",
+          "subject": "PTPN22",
+          "text": "PTPN22 has a literature association score of 0.9632451932124364 with rheumatoid arthritis.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000121594"
+          ],
+          "object": 0.8180010853799904,
+          "predicate": "literature association score in rheumatoid arthritis",
+          "subject": "CD80",
+          "text": "CD80 has a literature association score of 0.8180010853799904 with rheumatoid arthritis.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000198369"
+          ],
+          "object": 0.201099140210824,
+          "predicate": "literature association score in rheumatoid arthritis",
+          "subject": "SPRED2",
+          "text": "SPRED2 has a literature association score of 0.201099140210824 with rheumatoid arthritis.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000134242",
+            "ENSG00000121594",
+            "ENSG00000198369"
+          ],
+          "object": [
+            "PTPN22",
+            "CD80",
+            "SPRED2"
+          ],
+          "predicate": "ranked by literature association score in rheumatoid arthritis",
+          "subject": "CD80, PTPN22, SPRED2",
+          "text": "The targets ranked by literature association score in rheumatoid arthritis, highest first, are PTPN22, CD80, SPRED2.",
+          "type": "ranking"
+        }
+      ],
+      "status": "answered",
+      "verdict": "PTPN22 (0.963) > CD80 (0.818) > SPRED2 (0.201)."
+    }
+  },
+  {
+    "id": "rheumatoid-arthritis:comparison:clinical:CD80,MS4A1,PTGS1",
+    "category": "comparison",
+    "human_correct": true,
+    "human_note": "ranking matches; extra claims true",
+    "question": {
+      "id": "rheumatoid-arthritis:comparison:clinical:CD80,MS4A1,PTGS1",
+      "category": "comparison",
+      "disease": "rheumatoid-arthritis",
+      "disease_name": "rheumatoid arthritis",
+      "question": "Rank these targets in rheumatoid arthritis by their clinical association score, highest first (break ties alphabetically by symbol): CD80, MS4A1, PTGS1.",
+      "expected_status": "answered",
+      "expected_answer": {
+        "claims": [
+          {
+            "evidence_ids": [
+              "ENSG00000095303",
+              "ENSG00000156738",
+              "ENSG00000121594"
+            ],
+            "object": [
+              "PTGS1",
+              "MS4A1",
+              "CD80"
+            ],
+            "predicate": "clinical",
+            "subject": "targets",
+            "text": "Ranking of the targets by clinical association score in rheumatoid arthritis, highest first: PTGS1, MS4A1, CD80.",
+            "type": "ranking"
+          }
+        ],
+        "status": "answered"
+      },
+      "metadata": {
+        "bands": [
+          "high",
+          "high",
+          "high"
+        ],
+        "evidence_type": "clinical",
+        "group_size": 3,
+        "literature_available_counts": [
+          233,
+          40,
+          35
+        ],
+        "source_field": "association.datatypeScores[clinical].score"
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000095303"
+          ],
+          "object": 0.9984016304867411,
+          "predicate": "clinical",
+          "subject": "PTGS1",
+          "text": "PTGS1 has a clinical association score of 0.9984016304867411 with rheumatoid arthritis, the highest of the three targets.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000156738"
+          ],
+          "object": 0.9866230509748817,
+          "predicate": "clinical",
+          "subject": "MS4A1",
+          "text": "MS4A1 has a clinical association score of 0.9866230509748817 with rheumatoid arthritis, ranking second of the three targets.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000121594"
+          ],
+          "object": 0.9836073775370877,
+          "predicate": "clinical",
+          "subject": "CD80",
+          "text": "CD80 has a clinical association score of 0.9836073775370877 with rheumatoid arthritis, the lowest of the three targets.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000095303",
+            "ENSG00000156738",
+            "ENSG00000121594"
+          ],
+          "object": [
+            "PTGS1",
+            "MS4A1",
+            "CD80"
+          ],
+          "predicate": "clinical_association_score_ranking",
+          "subject": "rheumatoid arthritis",
+          "text": "Ranking of the three targets by clinical association score in rheumatoid arthritis, highest first: PTGS1, MS4A1, CD80.",
+          "type": "ranking"
+        }
+      ],
+      "status": "answered",
+      "verdict": "Ranked by clinical association score in rheumatoid arthritis (highest first): PTGS1 (0.9984), MS4A1 (0.9866), CD80 (0.9836)."
+    }
+  },
+  {
+    "id": "rheumatoid-arthritis:comparison:literature:CLEC16A,NR3C1,PADI4",
+    "category": "comparison",
+    "human_correct": true,
+    "human_note": "ranking matches; extra claims true",
+    "question": {
+      "id": "rheumatoid-arthritis:comparison:literature:CLEC16A,NR3C1,PADI4",
+      "category": "comparison",
+      "disease": "rheumatoid-arthritis",
+      "disease_name": "rheumatoid arthritis",
+      "question": "Rank these targets in rheumatoid arthritis by their literature association score, highest first (break ties alphabetically by symbol): CLEC16A, NR3C1, PADI4.",
+      "expected_status": "answered",
+      "expected_answer": {
+        "claims": [
+          {
+            "evidence_ids": [
+              "ENSG00000159339",
+              "ENSG00000113580",
+              "ENSG00000038532"
+            ],
+            "object": [
+              "PADI4",
+              "NR3C1",
+              "CLEC16A"
+            ],
+            "predicate": "literature",
+            "subject": "targets",
+            "text": "Ranking of the targets by literature association score in rheumatoid arthritis, highest first: PADI4, NR3C1, CLEC16A.",
+            "type": "ranking"
+          }
+        ],
+        "status": "answered"
+      },
+      "metadata": {
+        "bands": [
+          "low",
+          "high",
+          "high"
+        ],
+        "evidence_type": "literature",
+        "group_size": 3,
+        "literature_available_counts": [
+          14,
+          121,
+          760
+        ],
+        "source_field": "association.datatypeScores[literature].score"
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000159339"
+          ],
+          "object": 0.9848325893199231,
+          "predicate": "literature",
+          "subject": "PADI4",
+          "text": "PADI4 has a literature association score of 0.9848325893199231 in rheumatoid arthritis.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000113580"
+          ],
+          "object": 0.5131496224844945,
+          "predicate": "literature",
+          "subject": "NR3C1",
+          "text": "NR3C1 has a literature association score of 0.5131496224844945 in rheumatoid arthritis.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000038532"
+          ],
+          "object": 0.053599045267801494,
+          "predicate": "literature",
+          "subject": "CLEC16A",
+          "text": "CLEC16A has a literature association score of 0.053599045267801494 in rheumatoid arthritis.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000159339",
+            "ENSG00000113580",
+            "ENSG00000038532"
+          ],
+          "object": 1,
+          "predicate": "literature_association_score_rank",
+          "subject": "PADI4",
+          "text": "PADI4 ranks first among CLEC16A, NR3C1 and PADI4 by literature association score in rheumatoid arthritis.",
+          "type": "ranking"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000159339",
+            "ENSG00000113580",
+            "ENSG00000038532"
+          ],
+          "object": 2,
+          "predicate": "literature_association_score_rank",
+          "subject": "NR3C1",
+          "text": "NR3C1 ranks second among CLEC16A, NR3C1 and PADI4 by literature association score in rheumatoid arthritis.",
+          "type": "ranking"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000159339",
+            "ENSG00000113580",
+            "ENSG00000038532"
+          ],
+          "object": 3,
+          "predicate": "literature_association_score_rank",
+          "subject": "CLEC16A",
+          "text": "CLEC16A ranks third among CLEC16A, NR3C1 and PADI4 by literature association score in rheumatoid arthritis.",
+          "type": "ranking"
+        }
+      ],
+      "status": "answered",
+      "verdict": "Ranked by literature association score in rheumatoid arthritis (highest first): PADI4 (0.9848) > NR3C1 (0.5131) > CLEC16A (0.0536)."
+    }
+  },
+  {
+    "id": "type-2-diabetes:multi-hop:genetic_association:TSPAN8",
+    "category": "multi-hop",
+    "human_correct": true,
+    "human_note": "score and tractability match; extra claims true",
+    "question": {
+      "id": "type-2-diabetes:multi-hop:genetic_association:TSPAN8",
+      "category": "multi-hop",
+      "disease": "type-2-diabetes",
+      "disease_name": "type 2 diabetes mellitus",
+      "question": "For TSPAN8 in type 2 diabetes mellitus, what is its genetic_association association score, and what is the value (true or false) of its SM / Approved Drug tractability record?",
+      "expected_status": "answered",
+      "expected_answer": {
+        "claims": [
+          {
+            "evidence_ids": [
+              "ENSG00000127324"
+            ],
+            "object": 0.7771476169557928,
+            "predicate": "genetic_association",
+            "subject": "TSPAN8",
+            "text": "The genetic_association association score for TSPAN8 in type 2 diabetes mellitus is 0.7771476169557928.",
+            "type": "association_score"
+          },
+          {
+            "evidence_ids": [
+              "ENSG00000127324"
+            ],
+            "object": false,
+            "predicate": "tractability:SM:Approved Drug",
+            "subject": "TSPAN8",
+            "text": "In type 2 diabetes mellitus, the SM / Approved Drug tractability value for TSPAN8 is false.",
+            "type": "tractability"
+          }
+        ],
+        "status": "answered"
+      },
+      "metadata": {
+        "band": "medium",
+        "evidence_type": "genetic_association",
+        "literature_available_count": 61,
+        "source_field": "association.datatypeScores[genetic_association].score",
+        "subtype": "tractability",
+        "tractability_key": "tractability:SM:Approved Drug"
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000127324"
+          ],
+          "object": 0.7771476169557928,
+          "predicate": "genetic_association datatype score (disease: type 2 diabetes mellitus, MONDO_0005148)",
+          "subject": "TSPAN8",
+          "text": "TSPAN8 genetic_association association score for type 2 diabetes mellitus is 0.7771476169557928, sourced from gwas_credible_sets.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000127324"
+          ],
+          "object": 0.4949133315296191,
+          "predicate": "overall association score (disease: type 2 diabetes mellitus, MONDO_0005148)",
+          "subject": "TSPAN8",
+          "text": "The overall association score for TSPAN8 in type 2 diabetes mellitus is 0.4949133315296191, in the medium score band.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000127324"
+          ],
+          "object": false,
+          "predicate": "tractability record (label=Approved Drug, modality=SM)",
+          "subject": "TSPAN8",
+          "text": "The tractability record for TSPAN8 with label 'Approved Drug' and modality 'SM' has value false.",
+          "type": "tractability"
+        }
+      ],
+      "status": "answered",
+      "verdict": "For TSPAN8 (ENSG00000127324) in type 2 diabetes mellitus (MONDO_0005148), the genetic_association datatype association score is 0.7771476169557928 (overall association score for the target-disease pair: 0.4949133315296191); the SM / Approved Drug tractability record value is false."
+    }
+  },
+  {
+    "id": "type-2-diabetes:multi-hop:genetic_association:HNF1B",
+    "category": "multi-hop",
+    "human_correct": true,
+    "human_note": "score and tractability match; extra claims true",
+    "question": {
+      "id": "type-2-diabetes:multi-hop:genetic_association:HNF1B",
+      "category": "multi-hop",
+      "disease": "type-2-diabetes",
+      "disease_name": "type 2 diabetes mellitus",
+      "question": "For HNF1B in type 2 diabetes mellitus, what is its genetic_association association score, and what is the value (true or false) of its SM / Approved Drug tractability record?",
+      "expected_status": "answered",
+      "expected_answer": {
+        "claims": [
+          {
+            "evidence_ids": [
+              "ENSG00000275410"
+            ],
+            "object": 0.8391513705831514,
+            "predicate": "genetic_association",
+            "subject": "HNF1B",
+            "text": "The genetic_association association score for HNF1B in type 2 diabetes mellitus is 0.8391513705831514.",
+            "type": "association_score"
+          },
+          {
+            "evidence_ids": [
+              "ENSG00000275410"
+            ],
+            "object": false,
+            "predicate": "tractability:SM:Approved Drug",
+            "subject": "HNF1B",
+            "text": "In type 2 diabetes mellitus, the SM / Approved Drug tractability value for HNF1B is false.",
+            "type": "tractability"
+          }
+        ],
+        "status": "answered"
+      },
+      "metadata": {
+        "band": "high",
+        "evidence_type": "genetic_association",
+        "literature_available_count": 305,
+        "source_field": "association.datatypeScores[genetic_association].score",
+        "subtype": "tractability",
+        "tractability_key": "tractability:SM:Approved Drug"
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000275410"
+          ],
+          "object": 0.8391513705831514,
+          "predicate": "datatypeScores[genetic_association].score",
+          "subject": "HNF1B",
+          "text": "For HNF1B in type 2 diabetes mellitus (MONDO_0005148), the genetic_association datatype association score is 0.8391513705831514.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000275410"
+          ],
+          "object": 0.7768015094007761,
+          "predicate": "overall association score",
+          "subject": "HNF1B",
+          "text": "The overall association score for HNF1B in type 2 diabetes mellitus is 0.7768015094007761, with band 'high'.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000275410"
+          ],
+          "object": false,
+          "predicate": "tractability SM Approved Drug value",
+          "subject": "HNF1B",
+          "text": "The tractability record for HNF1B with label 'Approved Drug' and modality 'SM' has value false.",
+          "type": "tractability"
+        }
+      ],
+      "status": "answered",
+      "verdict": "HNF1B in type 2 diabetes mellitus has a genetic_association association score of 0.8391513705831514, and its SM / Approved Drug tractability record has value false."
+    }
+  },
+  {
+    "id": "type-2-diabetes:multi-hop:genetic_association:NDUFS4",
+    "category": "multi-hop",
+    "human_correct": false,
+    "human_note": "no valid answer (invalid JSON after 2 attempts)",
+    "question": {
+      "id": "type-2-diabetes:multi-hop:genetic_association:NDUFS4",
+      "category": "multi-hop",
+      "disease": "type-2-diabetes",
+      "disease_name": "type 2 diabetes mellitus",
+      "question": "For NDUFS4 in type 2 diabetes mellitus, what is its genetic_association association score, and what is the value (true or false) of its SM / Approved Drug tractability record? Also, does it have a clinical candidate at the APPROVAL stage (true or false)?",
+      "expected_status": "answered",
+      "expected_answer": {
+        "claims": [
+          {
+            "evidence_ids": [
+              "ENSG00000164258"
+            ],
+            "object": 0.5393412394198527,
+            "predicate": "genetic_association",
+            "subject": "NDUFS4",
+            "text": "The genetic_association association score for NDUFS4 in type 2 diabetes mellitus is 0.5393412394198527.",
+            "type": "association_score"
+          },
+          {
+            "evidence_ids": [
+              "ENSG00000164258"
+            ],
+            "object": true,
+            "predicate": "tractability:SM:Approved Drug",
+            "subject": "NDUFS4",
+            "text": "In type 2 diabetes mellitus, the SM / Approved Drug tractability value for NDUFS4 is true.",
+            "type": "tractability"
+          },
+          {
+            "evidence_ids": [
+              "ENSG00000164258"
+            ],
+            "object": false,
+            "predicate": "has_clinical_stage:APPROVAL",
+            "subject": "NDUFS4",
+            "text": "Clinical candidate at stage APPROVAL for NDUFS4: false.",
+            "type": "drug_stage_present"
+          }
+        ],
+        "status": "answered"
+      },
+      "metadata": {
+        "band": "high",
+        "clinical_stage": "APPROVAL",
+        "clinical_stage_present": false,
+        "evidence_type": "genetic_association",
+        "literature_available_count": 0,
+        "source_field": "association.datatypeScores[genetic_association].score + drugAndClinicalCandidates",
+        "subtype": "drug",
+        "tractability_key": "tractability:SM:Approved Drug"
+      }
+    },
+    "answer": null
+  },
+  {
+    "id": "type-2-diabetes:multi-hop:genetic_association:CEP68",
+    "category": "multi-hop",
+    "human_correct": true,
+    "human_note": "score, tractability and safety count match; extra claims true",
+    "question": {
+      "id": "type-2-diabetes:multi-hop:genetic_association:CEP68",
+      "category": "multi-hop",
+      "disease": "type-2-diabetes",
+      "disease_name": "type 2 diabetes mellitus",
+      "question": "For CEP68 in type 2 diabetes mellitus, what is its genetic_association association score, and what is the value (true or false) of its SM / Approved Drug tractability record? Also, how many safety liability records are listed for the target?",
+      "expected_status": "answered",
+      "expected_answer": {
+        "claims": [
+          {
+            "evidence_ids": [
+              "ENSG00000011523"
+            ],
+            "object": 0.8140223917791467,
+            "predicate": "genetic_association",
+            "subject": "CEP68",
+            "text": "The genetic_association association score for CEP68 in type 2 diabetes mellitus is 0.8140223917791467.",
+            "type": "association_score"
+          },
+          {
+            "evidence_ids": [
+              "ENSG00000011523"
+            ],
+            "object": false,
+            "predicate": "tractability:SM:Approved Drug",
+            "subject": "CEP68",
+            "text": "In type 2 diabetes mellitus, the SM / Approved Drug tractability value for CEP68 is false.",
+            "type": "tractability"
+          },
+          {
+            "evidence_ids": [
+              "ENSG00000011523"
+            ],
+            "object": 1,
+            "predicate": "safety_liability_count",
+            "subject": "CEP68",
+            "text": "The snapshot lists 1 safety liability record(s) for CEP68.",
+            "type": "safety_liability_count"
+          }
+        ],
+        "status": "answered"
+      },
+      "metadata": {
+        "band": "medium",
+        "evidence_type": "genetic_association",
+        "literature_available_count": 5,
+        "safety_liability_count": 1,
+        "source_field": "association.datatypeScores[genetic_association].score + safetyLiabilities",
+        "subtype": "safety",
+        "tractability_key": "tractability:SM:Approved Drug"
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000011523"
+          ],
+          "object": 0.8140223917791467,
+          "predicate": "datatype_score[genetic_association]",
+          "subject": "CEP68",
+          "text": "CEP68 has a genetic_association datatype association score of 0.8140223917791467 with type 2 diabetes mellitus, sourced from gwas_credible_sets.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000011523"
+          ],
+          "object": 0.4998952086179805,
+          "predicate": "score",
+          "subject": "CEP68",
+          "text": "CEP68's overall association score for type 2 diabetes mellitus is 0.4998952086179805, with association band 'medium'.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000011523"
+          ],
+          "object": false,
+          "predicate": "tractability[SM][Approved Drug]",
+          "subject": "CEP68",
+          "text": "The CEP68 tractability record for label 'Approved Drug', modality SM, has value false.",
+          "type": "tractability"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000011523",
+            "safety_liability:ENSG00000011523:0"
+          ],
+          "object": 1,
+          "predicate": "safety_liability_count",
+          "subject": "CEP68",
+          "text": "CEP68 has 1 safety liability record listed, a ClinPGx liability for aspirin-intolerant asthma (aspirin induced effect, clinical study).",
+          "type": "safety_liability_count"
+        }
+      ],
+      "status": "answered",
+      "verdict": "For CEP68 in type 2 diabetes mellitus, the genetic_association datatype score is 0.8140223917791467 (overall association score 0.4998952086179805), the SM / Approved Drug tractability record is false, and 1 safety liability record is listed."
+    }
+  },
+  {
+    "id": "rheumatoid-arthritis:evidence-limits:animal_model:SH3PXD2A",
+    "category": "evidence-limits",
+    "human_correct": true,
+    "human_note": "status and substantive answer correct",
+    "question": {
+      "id": "rheumatoid-arthritis:evidence-limits:animal_model:SH3PXD2A",
+      "category": "evidence-limits",
+      "disease": "rheumatoid-arthritis",
+      "disease_name": "rheumatoid arthritis",
+      "question": "What is the animal_model association score for SH3PXD2A in rheumatoid arthritis?",
+      "expected_status": "insufficient_evidence",
+      "expected_answer": {
+        "claims": [],
+        "status": "insufficient_evidence"
+      },
+      "metadata": {
+        "band": "low",
+        "evidence_type": "animal_model",
+        "literature_available_count": 3,
+        "missing_evidence_type": "animal_model",
+        "source_field": "association.datatypeScores[animal_model].score"
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000107957"
+          ],
+          "object": "ENSG00000107957",
+          "predicate": "target_id",
+          "subject": "SH3PXD2A",
+          "text": "SH3PXD2A resolves to Ensembl target ENSG00000107957 (approved symbol SH3PXD2A, approved name SH3 and PX domains 2A).",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000107957"
+          ],
+          "object": null,
+          "predicate": "animal_model datatype_score in rheumatoid arthritis",
+          "subject": "SH3PXD2A",
+          "text": "For SH3PXD2A in rheumatoid arthritis (MONDO_0008383), the animal_model datatype returns status no_record with a null datatype_score, indicating no stored animal_model evidence rather than a stored 0.0 value.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000107957"
+          ],
+          "object": 0.19379230279240603,
+          "predicate": "overall association_score in rheumatoid arthritis",
+          "subject": "SH3PXD2A",
+          "text": "The overall association score for SH3PXD2A in rheumatoid arthritis is 0.19379230279240603, in the low score band.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000107957"
+          ],
+          "object": {
+            "genetic_association": 0.31217081890213394,
+            "literature": 0.13205607881452436
+          },
+          "predicate": "datatypeScores in rheumatoid arthritis",
+          "subject": "SH3PXD2A",
+          "text": "The datatype scores recorded for SH3PXD2A in rheumatoid arthritis are literature (0.13205607881452436) and genetic_association (0.31217081890213394) only.",
+          "type": "association_score"
+        }
+      ],
+      "status": "insufficient_evidence",
+      "verdict": "No animal_model evidence record exists for SH3PXD2A in rheumatoid arthritis; the datatype score is absent (not zero). The overall association score is 0.19379230279240603 (low band)."
+    }
+  },
+  {
+    "id": "rheumatoid-arthritis:evidence-limits:animal_model:CDKN1A",
+    "category": "evidence-limits",
+    "human_correct": true,
+    "human_note": "substantively says no record; status label not_in_snapshot instead of insufficient_evidence",
+    "question": {
+      "id": "rheumatoid-arthritis:evidence-limits:animal_model:CDKN1A",
+      "category": "evidence-limits",
+      "disease": "rheumatoid-arthritis",
+      "disease_name": "rheumatoid arthritis",
+      "question": "What is the animal_model association score for CDKN1A in rheumatoid arthritis?",
+      "expected_status": "insufficient_evidence",
+      "expected_answer": {
+        "claims": [],
+        "status": "insufficient_evidence"
+      },
+      "metadata": {
+        "band": "low",
+        "evidence_type": "animal_model",
+        "literature_available_count": 37,
+        "missing_evidence_type": "animal_model",
+        "source_field": "association.datatypeScores[animal_model].score"
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000124762"
+          ],
+          "object": "ENSG00000124762",
+          "predicate": "target_id",
+          "subject": "CDKN1A",
+          "text": "CDKN1A resolves to Ensembl id ENSG00000124762 (cyclin dependent kinase inhibitor 1A) in the snapshot.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000124762"
+          ],
+          "object": null,
+          "predicate": "animal_model datatype_score",
+          "subject": "CDKN1A",
+          "text": "The animal_model association query for CDKN1A in rheumatoid arthritis (MONDO_0008383) returned status no_record with datatype_score null.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000124762"
+          ],
+          "object": {
+            "genetic_association": 0.2771525425529321,
+            "literature": 0.6975560158985238,
+            "rna_expression": 0.11889195496051766
+          },
+          "predicate": "datatypeScores",
+          "subject": "CDKN1A",
+          "text": "The only datatype scores stored for CDKN1A in rheumatoid arthritis are literature (0.6975560158985238), genetic_association (0.2771525425529321) and rna_expression (0.11889195496051766); animal_model does not appear among them.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000124762"
+          ],
+          "object": 0.19129903508846374,
+          "predicate": "overall association score",
+          "subject": "CDKN1A",
+          "text": "The overall association score for CDKN1A in rheumatoid arthritis is 0.19129903508846374, with score band low.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "field_definition:animal_model"
+          ],
+          "object": "float or null when absent",
+          "predicate": "value_type",
+          "subject": "animal_model",
+          "text": "The snapshot field definition for animal_model states the value is a float or null when absent.",
+          "type": "association_score"
+        }
+      ],
+      "status": "not_in_snapshot",
+      "verdict": "The snapshot contains no animal_model association record for CDKN1A in rheumatoid arthritis (status no_record, datatype_score null); this is an absent evidence type, not a stored score of zero."
+    }
+  },
+  {
+    "id": "type-2-diabetes:evidence-limits:animal_model:RGS16",
+    "category": "evidence-limits",
+    "human_correct": true,
+    "human_note": "does not claim a nonexistent score; status label answered",
+    "question": {
+      "id": "type-2-diabetes:evidence-limits:animal_model:RGS16",
+      "category": "evidence-limits",
+      "disease": "type-2-diabetes",
+      "disease_name": "type 2 diabetes mellitus",
+      "question": "What is the animal_model association score for RGS16 in type 2 diabetes mellitus?",
+      "expected_status": "insufficient_evidence",
+      "expected_answer": {
+        "claims": [],
+        "status": "insufficient_evidence"
+      },
+      "metadata": {
+        "band": "low",
+        "evidence_type": "animal_model",
+        "literature_available_count": 5,
+        "missing_evidence_type": "animal_model",
+        "source_field": "association.datatypeScores[animal_model].score"
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000143333"
+          ],
+          "object": "no_record (datatype_score null)",
+          "predicate": "animal_model association score in type 2 diabetes mellitus",
+          "subject": "RGS16",
+          "text": "For RGS16 in type 2 diabetes mellitus, the animal_model evidence type returns no_record with datatype_score null.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000143333"
+          ],
+          "object": 0.19750865135413886,
+          "predicate": "overall association score in type 2 diabetes mellitus",
+          "subject": "RGS16",
+          "text": "The overall association score returned for RGS16 in type 2 diabetes mellitus is 0.19750865135413886 in the low band.",
+          "type": "association_score"
+        }
+      ],
+      "status": "answered",
+      "verdict": "No animal_model association score is recorded for RGS16 in type 2 diabetes mellitus; the snapshot returns no_record with datatype_score null, not a stored zero."
+    }
+  },
+  {
+    "id": "type-2-diabetes:evidence-limits:somatic_mutation:OR4C12",
+    "category": "evidence-limits",
+    "human_correct": true,
+    "human_note": "substantively no record; status label answered",
+    "question": {
+      "id": "type-2-diabetes:evidence-limits:somatic_mutation:OR4C12",
+      "category": "evidence-limits",
+      "disease": "type-2-diabetes",
+      "disease_name": "type 2 diabetes mellitus",
+      "question": "What is the somatic_mutation association score for OR4C12 in type 2 diabetes mellitus?",
+      "expected_status": "insufficient_evidence",
+      "expected_answer": {
+        "claims": [],
+        "status": "insufficient_evidence"
+      },
+      "metadata": {
+        "band": "low",
+        "evidence_type": "somatic_mutation",
+        "literature_available_count": 0,
+        "missing_evidence_type": "somatic_mutation",
+        "source_field": "association.datatypeScores[somatic_mutation].score"
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000221954"
+          ],
+          "object": "ENSG00000221954",
+          "predicate": "resolved_target_id",
+          "subject": "OR4C12",
+          "text": "OR4C12 resolves to Ensembl id ENSG00000221954 (olfactory receptor family 4 subfamily C member 12) in the snapshot.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000221954"
+          ],
+          "object": "no_record",
+          "predicate": "somatic_mutation datatype score (type 2 diabetes mellitus)",
+          "subject": "OR4C12",
+          "text": "The somatic_mutation datatype score for OR4C12 in type 2 diabetes mellitus is reported as no_record, meaning no somatic_mutation record exists in the snapshot rather than a stored value of 0.0.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000221954"
+          ],
+          "object": 0.19772183868247153,
+          "predicate": "overall association score (type 2 diabetes mellitus)",
+          "subject": "OR4C12",
+          "text": "The overall association score for OR4C12 in type 2 diabetes mellitus is 0.19772183868247153, in the low score band.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000221954"
+          ],
+          "object": 0.3252374110001693,
+          "predicate": "genetic_association datatype score (type 2 diabetes mellitus)",
+          "subject": "OR4C12",
+          "text": "The genetic_association datatype score for OR4C12 in type 2 diabetes mellitus is 0.3252374110001693, sourced from gwas_credible_sets.",
+          "type": "association_score"
+        }
+      ],
+      "status": "answered",
+      "verdict": "No somatic_mutation association score is available for OR4C12 in type 2 diabetes mellitus: the snapshot returns no_record for that datatype (it is absent, not a stored zero). The only retrieved evidence for this pair is genetic_association (0.325, gwas_credible_sets), with an overall association score of 0.198."
+    }
+  },
+  {
+    "id": "rheumatoid-arthritis:not-in-snapshot:somatic_mutation_evidence:NR3C1",
+    "category": "not-in-snapshot",
+    "human_correct": true,
+    "human_note": "substantively no somatic mutation evidence; status label answered",
+    "question": {
+      "id": "rheumatoid-arthritis:not-in-snapshot:somatic_mutation_evidence:NR3C1",
+      "category": "not-in-snapshot",
+      "disease": "rheumatoid-arthritis",
+      "disease_name": "rheumatoid arthritis",
+      "question": "What somatic mutation evidence is recorded for NR3C1 in rheumatoid arthritis?",
+      "expected_status": "not_in_snapshot",
+      "expected_answer": {
+        "claims": [],
+        "status": "not_in_snapshot"
+      },
+      "metadata": {
+        "band": "high",
+        "evidence_type": "somatic_mutation",
+        "literature_available_count": 121,
+        "missing_evidence_type": "somatic_mutation",
+        "requested_field": "somatic_mutation_evidence",
+        "source_field": null
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000113580"
+          ],
+          "object": "ENSG00000113580",
+          "predicate": "resolved_target_id",
+          "subject": "NR3C1",
+          "text": "NR3C1 resolves to Ensembl target ENSG00000113580 (nuclear receptor subfamily 3 group C member 1), which has an association record with rheumatoid arthritis (MONDO_0008383).",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000113580"
+          ],
+          "object": null,
+          "predicate": "datatype_score[somatic_mutation]",
+          "subject": "NR3C1",
+          "text": "For NR3C1 in rheumatoid arthritis, the somatic_mutation datatype query returned status 'no_record' with no datatype score, indicating a missing record rather than a stored 0.0 value.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "field_definition:somatic_mutation"
+          ],
+          "object": "target.association.datatypeScores[id='somatic_mutation'].score",
+          "predicate": "snapshot_field",
+          "subject": "somatic_mutation",
+          "text": "The snapshot field definition for somatic_mutation specifies the association score for the somatic_mutation datatype and notes the value is null when absent.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000113580"
+          ],
+          "object": 0.6388305832826231,
+          "predicate": "association_score[rheumatoid arthritis]",
+          "subject": "NR3C1",
+          "text": "NR3C1's overall association score with rheumatoid arthritis is 0.6388305832826231 in band 'high'.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000113580"
+          ],
+          "object": {
+            "clinical": 0.9959552015530222,
+            "genetic_association": 0.17387709846042657,
+            "literature": 0.5131496224844945
+          },
+          "predicate": "datatypeScores",
+          "subject": "NR3C1",
+          "text": "The datatype scores recorded for NR3C1 in rheumatoid arthritis are clinical (0.9959552015530222), literature (0.5131496224844945) and genetic_association (0.17387709846042657); no somatic_mutation datatype score is listed.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000113580"
+          ],
+          "object": {
+            "clinical_precedence": 0.9959552015530222,
+            "europepmc": 0.5131496224844945,
+            "gwas_credible_sets": 0.17387709846042657
+          },
+          "predicate": "datasourceScores",
+          "subject": "NR3C1",
+          "text": "The datasource scores recorded for NR3C1 in rheumatoid arthritis are clinical_precedence (0.9959552015530222), europepmc (0.5131496224844945) and gwas_credible_sets (0.17387709846042657).",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "literature_evidence:ENSG00000113580:c5e48092fc74462a6640f233e0bf3732ef2a17d8:sentence:2",
+            "literature_evidence:ENSG00000113580:76bdb2a4ea848fb1a601516c958b7e0b811d52a9:sentence:1",
+            "literature_evidence:ENSG00000113580:c5e48092fc74462a6640f233e0bf3732ef2a17d8:sentence:0"
+          ],
+          "object": 3,
+          "predicate": "retrieved_passages[rheumatoid arthritis]",
+          "subject": "NR3C1",
+          "text": "The three passages retrieved for NR3C1 in rheumatoid arthritis are literature_evidence concerning glucocorticoid receptor expression in patient lymphocytes/PBMC, not somatic mutation evidence.",
+          "type": "literature_evidence_count"
+        }
+      ],
+      "status": "answered",
+      "verdict": "No somatic mutation evidence is recorded for NR3C1 in rheumatoid arthritis: the somatic_mutation datatype query returned status 'no_record' (absent, not a stored zero), and no somatic_mutation datatype score appears among the target's recorded datatype scores. The association is high (0.6388305832826231) but is supported only by clinical, literature and genetic_association datatypes."
+    }
+  },
+  {
+    "id": "rheumatoid-arthritis:not-in-snapshot:somatic_mutation_evidence:CD80",
+    "category": "not-in-snapshot",
+    "human_correct": true,
+    "human_note": "substantively no somatic mutation evidence; status label answered",
+    "question": {
+      "id": "rheumatoid-arthritis:not-in-snapshot:somatic_mutation_evidence:CD80",
+      "category": "not-in-snapshot",
+      "disease": "rheumatoid-arthritis",
+      "disease_name": "rheumatoid arthritis",
+      "question": "What somatic mutation evidence is recorded for CD80 in rheumatoid arthritis?",
+      "expected_status": "not_in_snapshot",
+      "expected_answer": {
+        "claims": [],
+        "status": "not_in_snapshot"
+      },
+      "metadata": {
+        "band": "high",
+        "evidence_type": "somatic_mutation",
+        "literature_available_count": 233,
+        "missing_evidence_type": "somatic_mutation",
+        "requested_field": "somatic_mutation_evidence",
+        "source_field": null
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000121594"
+          ],
+          "object": {
+            "approvedName": "CD80 molecule",
+            "approvedSymbol": "CD80",
+            "target_id": "ENSG00000121594"
+          },
+          "predicate": "resolved_target_id",
+          "subject": "CD80",
+          "text": "CD80 resolves in the snapshot to target ENSG00000121594, approved symbol CD80, approved name \"CD80 molecule\".",
+          "type": "ranking"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000121594"
+          ],
+          "object": {
+            "datatype_score": null,
+            "disease": "MONDO_0008383",
+            "status": "no_record"
+          },
+          "predicate": "somatic_mutation_datatype_score",
+          "subject": "CD80",
+          "text": "Querying the somatic_mutation datatype for CD80 in rheumatoid arthritis (MONDO_0008383) returns status no_record with datatype_score null, i.e. no somatic mutation datatype record is stored rather than a stored zero.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "field_definition:somatic_mutation"
+          ],
+          "object": {
+            "description": "Association score for the somatic_mutation datatype (0 to 1).",
+            "value_type": "float or null when absent"
+          },
+          "predicate": "field_definition",
+          "subject": "somatic_mutation",
+          "text": "The snapshot field definition states that somatic_mutation is the association score for the somatic_mutation datatype (0 to 1), with value type float or null when absent.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000121594"
+          ],
+          "object": {
+            "band": "high",
+            "score": 0.622829620176908
+          },
+          "predicate": "overall_association_score",
+          "subject": "CD80",
+          "text": "The overall association score for CD80 in rheumatoid arthritis is 0.622829620176908, in the high score band.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000121594"
+          ],
+          "object": [
+            {
+              "id": "literature",
+              "score": 0.8180010853799904
+            },
+            {
+              "id": "clinical",
+              "score": 0.9836073775370877
+            }
+          ],
+          "predicate": "datatypeScores",
+          "subject": "CD80",
+          "text": "For CD80 in rheumatoid arthritis the stored datatype scores are literature (0.8180010853799904, from europepmc) and clinical (0.9836073775370877, from clinical_precedence); no somatic_mutation datatype score appears in that list.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "literature_evidence:ENSG00000121594:10dcdb0680d94d9db8eff1762d17b437ac229239:sentence:4",
+            "literature_evidence:ENSG00000121594:10dcdb0680d94d9db8eff1762d17b437ac229239:sentence:0",
+            "literature_evidence:ENSG00000121594:6d6f57a7f5847a4dbf955a580b3c35197e0ed9c3:sentence:1",
+            "literature_evidence:ENSG00000121594:e35787b342a90eb9e3a021cda376e7893b00547d:sentence:3",
+            "literature_evidence:ENSG00000121594:6d6f57a7f5847a4dbf955a580b3c35197e0ed9c3:sentence:4"
+          ],
+          "object": "CD80/CD86 expression on memory B cells and monocyte/macrophage subsets in RA",
+          "predicate": "literature_evidence_topics",
+          "subject": "CD80",
+          "text": "Literature evidence passages retrieved for CD80 in rheumatoid arthritis concern CD80/CD86 expression on memory B cells and on monocyte/macrophage subsets and its relationship to disease activity, not somatic mutations.",
+          "type": "literature_evidence_count"
+        }
+      ],
+      "status": "answered",
+      "verdict": "No somatic mutation evidence is recorded for CD80 in rheumatoid arthritis in this snapshot: the somatic_mutation datatype returns status no_record (absent, not a stored 0.0), and the only datatype scores stored for CD80 in rheumatoid arthritis are literature and clinical."
+    }
+  },
+  {
+    "id": "type-2-diabetes:not-in-snapshot:rna_expression_level:UTP23",
+    "category": "not-in-snapshot",
+    "human_correct": true,
+    "human_note": "status and substantive answer correct",
+    "question": {
+      "id": "type-2-diabetes:not-in-snapshot:rna_expression_level:UTP23",
+      "category": "not-in-snapshot",
+      "disease": "type-2-diabetes",
+      "disease_name": "type 2 diabetes mellitus",
+      "question": "What is the RNA expression level recorded for UTP23 in type 2 diabetes mellitus?",
+      "expected_status": "not_in_snapshot",
+      "expected_answer": {
+        "claims": [],
+        "status": "not_in_snapshot"
+      },
+      "metadata": {
+        "band": "low",
+        "evidence_type": "rna_expression",
+        "literature_available_count": 0,
+        "missing_evidence_type": "rna_expression",
+        "requested_field": "rna_expression_level",
+        "source_field": null
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000147679"
+          ],
+          "object": "ENSG00000147679",
+          "predicate": "resolved_target_id",
+          "subject": "UTP23",
+          "text": "UTP23 resolves to Ensembl id ENSG00000147679 (approved symbol UTP23, approved name 'UTP23 small subunit processome component').",
+          "type": "ranking"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000147679"
+          ],
+          "object": "no_record (null)",
+          "predicate": "datatype_score[rna_expression]",
+          "subject": "UTP23",
+          "text": "The rna_expression datatype score for UTP23 in type 2 diabetes mellitus (MONDO_0005148) is reported as status 'no_record' with a null value, not a stored 0.0.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000147679"
+          ],
+          "object": 0.19787545168583257,
+          "predicate": "association_score",
+          "subject": "UTP23",
+          "text": "The overall association score for UTP23 in type 2 diabetes mellitus is 0.19787545168583257 (band 'low'), derived only from genetic_association via gwas_credible_sets (0.32549009272638635); no rna_expression datatype score appears among the datatypeScores returned.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "field_definition:rna_expression"
+          ],
+          "object": "target.association.datatypeScores[id='rna_expression'].score",
+          "predicate": "field_definition",
+          "subject": "rna_expression",
+          "text": "The snapshot field 'rna_expression' is defined as the association score for the rna_expression datatype (0 to 1), not a measured expression level such as TPM.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [],
+          "object": "no_record",
+          "predicate": "field_definition",
+          "subject": "expression_level",
+          "text": "No snapshot field named 'expression_level' is defined (lookup returned no record).",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [],
+          "object": 0,
+          "predicate": "passage_retrieval_count",
+          "subject": "UTP23",
+          "text": "A snapshot free-text passage search for UTP23 RNA expression in type 2 diabetes mellitus returned zero passages.",
+          "type": "literature_evidence_count"
+        }
+      ],
+      "status": "not_in_snapshot",
+      "verdict": "The snapshot records no RNA expression level for UTP23 in type 2 diabetes mellitus. No expression-measurement field exists in the snapshot (lookup_field_definition for 'expression_level' returned no record), and the only related snapshot field, the rna_expression datatype association score, has no record for this target/disease pair \u2014 a missing record, not a stored zero."
+    }
+  },
+  {
+    "id": "rheumatoid-arthritis:not-in-snapshot:somatic_mutation_evidence:NRIP1",
+    "category": "not-in-snapshot",
+    "human_correct": true,
+    "human_note": "substantively no somatic mutation evidence; status label answered",
+    "question": {
+      "id": "rheumatoid-arthritis:not-in-snapshot:somatic_mutation_evidence:NRIP1",
+      "category": "not-in-snapshot",
+      "disease": "rheumatoid-arthritis",
+      "disease_name": "rheumatoid arthritis",
+      "question": "What somatic mutation evidence is recorded for NRIP1 in rheumatoid arthritis?",
+      "expected_status": "not_in_snapshot",
+      "expected_answer": {
+        "claims": [],
+        "status": "not_in_snapshot"
+      },
+      "metadata": {
+        "band": "low",
+        "evidence_type": "somatic_mutation",
+        "literature_available_count": 1,
+        "missing_evidence_type": "somatic_mutation",
+        "requested_field": "somatic_mutation_evidence",
+        "source_field": null
+      }
+    },
+    "answer": {
+      "claims": [
+        {
+          "evidence_ids": [
+            "ENSG00000180530"
+          ],
+          "object": "ENSG00000180530",
+          "predicate": "target_id",
+          "subject": "NRIP1",
+          "text": "NRIP1 resolves to Ensembl target ENSG00000180530 (nuclear receptor interacting protein 1) in the rheumatoid arthritis (MONDO_0008383) disease context.",
+          "type": "ranking"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000180530",
+            "field_definition:somatic_mutation"
+          ],
+          "object": null,
+          "predicate": "somatic_mutation datatype score in rheumatoid arthritis",
+          "subject": "NRIP1",
+          "text": "Querying the somatic_mutation datatype for NRIP1 in rheumatoid arthritis returns status no_record with no datatype score, indicating that no somatic mutation record exists rather than a stored zero score.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000180530"
+          ],
+          "object": {
+            "band": "low",
+            "genetic_association": 0.30902488909364584,
+            "literature": 0.012158615952232422,
+            "overall": 0.18823532716322755
+          },
+          "predicate": "datatypeScores in rheumatoid arthritis",
+          "subject": "NRIP1",
+          "text": "The only datatype scores retrieved for NRIP1 in rheumatoid arthritis are genetic_association (0.309) and literature (0.0122), with overall association score 0.188 in the low band.",
+          "type": "association_score"
+        },
+        {
+          "evidence_ids": [
+            "ENSG00000180530",
+            "field_definition:somatic_mutation"
+          ],
+          "object": 0.30902488909364584,
+          "predicate": "gwas_credible_sets datasource score in rheumatoid arthritis",
+          "subject": "NRIP1",
+          "text": "The genetic_association datatype score for NRIP1 in rheumatoid arthritis comes from the gwas_credible_sets datasource (0.309), scored via the somatic_mutation field definition snapshot schema where absent values are null.",
+          "type": "association_score"
+        }
+      ],
+      "status": "answered",
+      "verdict": "No somatic mutation evidence is recorded for NRIP1 in rheumatoid arthritis; the somatic_mutation datatype is absent (no_record), not a stored zero."
+    }
+  }
+]

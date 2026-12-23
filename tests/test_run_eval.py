@@ -181,16 +181,20 @@ def _analysis_item(
     total_tokens: int = 10,
     elapsed_seconds: float = 1.0,
     cost_usd: float | None = 0.1,
+    outcome: str | None = None,
+    answer_status: str | None = None,
+    extra_supported_claims: int = 0,
 ) -> dict[str, Any]:
     if total_claims is None:
         total_claims = checkable
-    outcome = "correct" if correct else "wrong"
+    if outcome is None:
+        outcome = "correct" if correct else "wrong"
     support_status = (
         "no_checkable_claims"
         if checkable == 0
         else ("supported" if supported == checkable else "not_supported")
     )
-    return {
+    item: dict[str, Any] = {
         "config": config,
         "question_id": question_id,
         "category": category,
@@ -211,6 +215,7 @@ def _analysis_item(
             "claim_coverage": checkable / total_claims if total_claims else 0.0,
             "evidence_support": supported / checkable if checkable else 0.0,
         },
+        "extra_supported_claims": extra_supported_claims,
         "tool_calls": tool_calls,
         "llm_calls": 1,
         "total_tokens": total_tokens,
@@ -220,6 +225,9 @@ def _analysis_item(
         "elapsed_seconds": elapsed_seconds,
         "budget_stopped": False,
     }
+    if answer_status is not None:
+        item["answer"] = {"status": answer_status, "claims": []}
+    return item
 
 
 def _fake_items(*, include_repeat_two: bool = True) -> list[dict[str, Any]]:
@@ -750,9 +758,17 @@ def test_scoring_and_audit_fields_are_added_to_each_item(tmp_path: Path) -> None
             "overclaim",
             "hallucination",
             "refused",
+            "wrong_status_right_content",
         }
         assert isinstance(item["correct"], bool)
         assert item["success"] is item["correct"]
+        assert isinstance(item["extra_supported_claims"], int)
+        assert isinstance(item["extra_unsupported_claims"], int)
+        assert item["extra_supported_claims"] >= 0
+        assert item["extra_unsupported_claims"] >= 0
+        assert item["extra_supported_claims"] + item["extra_unsupported_claims"] == len(
+            item["extra_claim_indices"]
+        )
         assert set(item["audit"]) == {
             "total_claims",
             "checkable_claims",
@@ -872,6 +888,7 @@ def test_analysis_cross_tab_categories_diseases_and_well_studied() -> None:
         "supported_claims": 3,
         "unsupported_claims": 2,
         "misattributed_claims": 0,
+        "extra_supported_claims": 0,
     }
 
 
@@ -1006,3 +1023,142 @@ def test_analysis_handles_missing_repeats_and_unsupported_vs_misattributed() -> 
     assert agent["claim_audit"]["unsupported_claims"] == 1
     assert agent["claim_audit"]["misattributed_claims"] == 1
     assert analysis["overall"]["correctness_by_support"]["correct_but_unsupported"] == 1
+
+
+def test_analysis_reports_correct_answer_and_refusal_splits() -> None:
+    items = [
+        _analysis_item(
+            config="agent",
+            question_id="q-answer",
+            category="lookup",
+            disease="rheumatoid-arthritis",
+            well_studied=True,
+            repeat=1,
+            correct=True,
+            checkable=1,
+            supported=1,
+            answer_status="answered",
+            extra_supported_claims=1,
+        ),
+        _analysis_item(
+            config="agent",
+            question_id="q-refusal",
+            category="evidence-limits",
+            disease="type-2-diabetes",
+            well_studied=False,
+            repeat=1,
+            correct=True,
+            checkable=0,
+            supported=0,
+            answer_status="insufficient_evidence",
+        ),
+        _analysis_item(
+            config="agent",
+            question_id="q-wrong-status",
+            category="not-in-snapshot",
+            disease="type-2-diabetes",
+            well_studied=False,
+            repeat=1,
+            correct=False,
+            checkable=1,
+            supported=0,
+            outcome="wrong_status_right_content",
+            answer_status="answered",
+        ),
+        _analysis_item(
+            config="no_tools",
+            question_id="q-refusal",
+            category="evidence-limits",
+            disease="type-2-diabetes",
+            well_studied=False,
+            repeat=1,
+            correct=False,
+            checkable=0,
+            supported=0,
+            answer_status="answered",
+        ),
+    ]
+
+    analysis = build_analysis(
+        items,
+        disease_slugs=["rheumatoid-arthritis", "type-2-diabetes"],
+    )
+
+    agent = analysis["by_configuration"]["agent"]
+    assert agent["correct_answers"] == 1
+    assert agent["correct_refusals"] == 1
+    assert agent["refusals"] == 1
+    assert agent["refusal_rate"] == pytest.approx(1 / 3)
+    assert agent["wrong_status_right_content"] == 1
+    assert agent["outcome_counts"]["wrong_status_right_content"] == 1
+
+    no_tools = analysis["by_configuration"]["no_tools"]
+    assert no_tools["correct_answers"] == 0
+    assert no_tools["correct_refusals"] == 0
+    assert no_tools["refusals"] == 0
+    assert no_tools["refusal_rate"] == 0.0
+    assert no_tools["outcome_counts"]["wrong_status_right_content"] == 0
+
+    overall = analysis["overall"]
+    assert overall["correct_answers"] == 1
+    assert overall["correct_refusals"] == 1
+    assert overall["refusals"] == 1
+    assert overall["refusal_rate"] == pytest.approx(1 / 4)
+    assert overall["wrong_status_right_content"] == 1
+    assert overall["claim_audit"]["extra_supported_claims"] == 1
+
+    lookup = overall["categories"]["lookup"]
+    assert lookup["correct_answers"] == 1
+    assert lookup["correct_refusals"] == 0
+    assert lookup["refusals"] == 0
+    assert lookup["refusal_rate"] == 0.0
+    assert lookup["wrong_status_right_content"] == 0
+
+    by_disease = overall["by_disease"]["type-2-diabetes"]
+    assert by_disease["correct_answers"] == 0
+    assert by_disease["correct_refusals"] == 1
+    assert by_disease["refusals"] == 1
+    assert by_disease["refusal_rate"] == pytest.approx(1 / 3)
+    assert by_disease["wrong_status_right_content"] == 1
+
+    by_well = overall["by_well_studied"]["true"]
+    assert by_well["correct_answers"] == 1
+    assert by_well["correct_refusals"] == 0
+    assert by_well["refusals"] == 0
+    assert by_well["refusal_rate"] == 0.0
+    assert by_well["wrong_status_right_content"] == 0
+
+    repeat_one = agent["repeat_spread"]["by_repeat"]["1"]
+    assert repeat_one["correct_answers"] == 1
+    assert repeat_one["correct_refusals"] == 1
+    assert repeat_one["refusals"] == 1
+    assert repeat_one["refusal_rate"] == pytest.approx(1 / 3)
+    assert repeat_one["wrong_status_right_content"] == 1
+
+
+def test_analysis_refusal_statuses_can_come_from_scoring_config() -> None:
+    item = _analysis_item(
+        config="agent",
+        question_id="q-custom",
+        category="evidence-limits",
+        disease="type-2-diabetes",
+        well_studied=False,
+        repeat=1,
+        correct=True,
+        checkable=0,
+        supported=0,
+        answer_status="abstained",
+    )
+
+    default_analysis = build_analysis([item])
+    assert default_analysis["overall"]["refusals"] == 0
+    assert default_analysis["overall"]["correct_refusals"] == 0
+
+    configured = build_analysis(
+        [item],
+        scoring_config={"refusal_statuses": ["abstained"]},
+    )
+    assert configured["overall"]["refusals"] == 1
+    assert configured["overall"]["refusal_rate"] == 1.0
+    assert configured["overall"]["correct_refusals"] == 1
+    assert configured["overall"]["correct_answers"] == 0
