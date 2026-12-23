@@ -8,6 +8,10 @@ agent:
   max_output_tokens: 1024
   request_timeout_seconds: 120
 
+evaluation:
+  repeats: 1
+  cache_dir: .cache/eval
+
 workers: 4
 
 seeds:

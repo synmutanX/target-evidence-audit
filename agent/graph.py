@@ -11,6 +11,7 @@ from typing import Annotated, Any, TypedDict
 from langgraph.graph import END, START, StateGraph
 from pydantic import ValidationError
 
+from agent.budget import RunBudget
 from agent.mcp_client import ToolExecutor, load_tool_descriptions
 from agent.models import LLMResponse, StructuredAnswer, ToolCall, ToolDefinition
 
@@ -33,9 +34,11 @@ class AgentState(TypedDict, total=False):
     answer: dict[str, Any] | None
     schema_failure: dict[str, Any] | None
     error: str | None
+    configured_model: str
     model: str
-    provider: str
+    resolved_models: Annotated[list[str], operator.add]
     usage: dict[str, Any]
+    provider: str
     llm_calls: int
     tool_calls: int
     invalid_attempts: int
@@ -174,6 +177,7 @@ class TargetEvidenceAgent:
         tool_descriptions: dict[str, str] | None = None,
         max_tool_calls: int = 8,
         max_output_tokens: int = 1024,
+        budget: RunBudget | None = None,
     ) -> None:
         self.llm = llm
         self.tool_executor = tool_executor
@@ -183,6 +187,7 @@ class TargetEvidenceAgent:
         )
         self.max_tool_calls = max_tool_calls
         self.max_output_tokens = max_output_tokens
+        self.budget = budget
         self._graph = self._build_graph()
 
     def _build_graph(self) -> Any:
@@ -203,6 +208,15 @@ class TargetEvidenceAgent:
         return builder.compile()
 
     async def _call_llm(self, state: AgentState) -> dict[str, Any]:
+        budget = self.budget
+        if budget is not None:
+            stop_reason = budget.try_begin_call()
+            if stop_reason is not None:
+                return {
+                    "answer": None,
+                    "pending_tool_calls": [],
+                    "next_step": "end",
+                }
         messages = state["messages"]
         response: LLMResponse = await asyncio.to_thread(
             self.llm.complete,
@@ -222,7 +236,8 @@ class TargetEvidenceAgent:
             assistant_message["reasoning_content"] = response.reasoning_content
 
         usage = _add_usage(state["usage"], response.usage)
-        model = response.model or getattr(self.llm, "model", "") or state.get("model", "")
+        configured_model = state.get("configured_model") or getattr(self.llm, "model", "") or ""
+        resolved_model = response.model or configured_model
         provider = (
             response.provider or getattr(self.llm, "provider", "") or state.get("provider", "")
         )
@@ -230,11 +245,21 @@ class TargetEvidenceAgent:
             "messages": [assistant_message],
             "usage": usage,
             "llm_calls": state["llm_calls"] + 1,
-            "model": model,
+            "configured_model": configured_model,
+            "resolved_models": [resolved_model],
+            "model": resolved_model,
             "provider": provider,
         }
+        budget_stop_reason = budget.record_usage(response.usage) if budget is not None else None
 
         if normalized_calls:
+            if budget_stop_reason is not None:
+                return {
+                    **base_update,
+                    "answer": None,
+                    "pending_tool_calls": [],
+                    "next_step": "end",
+                }
             return {
                 **base_update,
                 "pending_tool_calls": normalized_calls,
@@ -247,6 +272,14 @@ class TargetEvidenceAgent:
             return {
                 **base_update,
                 "answer": parsed.model_dump(),
+                "pending_tool_calls": [],
+                "next_step": "end",
+            }
+
+        if budget_stop_reason is not None:
+            return {
+                **base_update,
+                "answer": None,
                 "pending_tool_calls": [],
                 "next_step": "end",
             }
@@ -277,6 +310,12 @@ class TargetEvidenceAgent:
         }
 
     async def _execute_tools(self, state: AgentState) -> dict[str, Any]:
+        if self.budget is not None and self.budget.stopped:
+            return {
+                "answer": None,
+                "pending_tool_calls": [],
+                "next_step": "end",
+            }
         pending = state.get("pending_tool_calls", [])
         executed = state["tool_calls"]
         new_messages: list[dict[str, Any]] = []
@@ -311,6 +350,7 @@ class TargetEvidenceAgent:
     async def run(self, question: str) -> dict[str, Any]:
         raw_tools = await self.tool_executor.list_tools()
         advertised_tools = _build_advertised_tools(raw_tools, self.tool_descriptions)
+        configured_model = getattr(self.llm, "model", "") or ""
         initial_state: AgentState = {
             "messages": [
                 {"role": "system", "content": self.system_prompt},
@@ -320,7 +360,9 @@ class TargetEvidenceAgent:
             "answer": None,
             "schema_failure": None,
             "error": None,
-            "model": getattr(self.llm, "model", "") or "",
+            "configured_model": configured_model,
+            "model": configured_model,
+            "resolved_models": [],
             "provider": getattr(self.llm, "provider", "") or "",
             "usage": {
                 "input_tokens": 0,
@@ -339,11 +381,35 @@ class TargetEvidenceAgent:
             config={"recursion_limit": max(10, 2 * self.max_tool_calls + 10)},
         )
         usage = final_state["usage"]
+        resolved_models = list(final_state.get("resolved_models", []))
+        configured_model = (
+            final_state.get("configured_model") or getattr(self.llm, "model", "") or ""
+        )
+        unique_models = set(resolved_models)
+        model_changed = len(unique_models) > 1
+        resolved_model = next(iter(unique_models)) if len(unique_models) == 1 else None
+        if resolved_model is not None:
+            model = resolved_model
+        elif resolved_models:
+            model = resolved_models[-1]
+        else:
+            model = configured_model
+        budget_snapshot = self.budget.snapshot() if self.budget is not None else None
+        budget_stopped = (
+            bool(budget_snapshot["stopped"]) if budget_snapshot is not None else False
+        )
+        budget_stop_reason = (
+            budget_snapshot["stop_reason"] if budget_snapshot is not None else None
+        )
         return {
             "answer": final_state.get("answer"),
             "schema_failure": final_state.get("schema_failure"),
             "error": final_state.get("error"),
-            "model": final_state.get("model") or getattr(self.llm, "model", "") or "",
+            "model": model,
+            "configured_model": configured_model,
+            "resolved_model": resolved_model,
+            "resolved_models": resolved_models,
+            "model_changed": model_changed,
             "provider": final_state.get("provider") or getattr(self.llm, "provider", "") or "",
             "usage": {
                 "input_tokens": usage["input_tokens"],
@@ -353,4 +419,6 @@ class TargetEvidenceAgent:
             },
             "llm_calls": final_state["llm_calls"],
             "tool_calls": final_state["tool_calls"],
+            "budget_stopped": budget_stopped,
+            "budget_stop_reason": budget_stop_reason,
         }

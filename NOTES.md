@@ -211,6 +211,29 @@ changed. The client sends no `tool_choice`, uses role `system`, includes
 assistant `content` and carries `reasoning_content` back on tool-call turns,
 and sends `max_tokens`.
 
+### Pre-Task 7 dry run
+
+- Resolved model tracking: agent results, per-item traces and result
+  provenance now carry `configured_model` (`cheap`), `resolved_models` (one per
+  LLM call), `resolved_model`, and `model_changed`. All 35 calls in the dry
+  run resolved to `deepseek-v4.1-flash-1214`; `model_changed` is false.
+- Budget enforcement: `RunBudget` tracks model calls, tokens and known cost,
+  and cleanly stops the run when a cap is reached. Cost-cap enforcement is
+  explicitly marked false when the router reports no cost
+  (`cost_cap_enforced: false`, `total_cost_usd: null`). Tests cover call-cap
+  and token-cap stops.
+- Dry-run sample: one question per category, alternating rheumatoid arthritis
+  and type 2 diabetes: 5 questions x 3 configurations x 1 repeat = 15 items,
+  all completed, 0 failed, no budget stop. Measured 35 model calls and 158,776
+  tokens; measured per-item sequential wall clock 138.37s, actual run wall
+  clock 49.41s at 4 workers.
+- Extrapolated full dev split (70 questions) totals are in
+  `results/eval_dev_dry_run.json`: combined all three configurations at 1/3/5
+  repeats = 2,222,864 / 6,668,592 / 11,114,320 total tokens. The 1-repeat
+  combined estimate already exceeds the configured 1,000,000-token cap, so a
+  full run under the current config will stop cleanly at the cap unless the
+  cap is raised.
+
 ## Decisions for Sofyan
 
 - Default provider is `openai` through the custom router with config model
@@ -227,8 +250,10 @@ and sends `max_tokens`.
 - `scripts/check_secrets.py` scans the working tree and optionally git history
   for credential patterns, skips the local `.env` file, and never prints a
   matched value.
-- Budget caps per run are 500 model calls, 1,000,000 tokens and $5.00; a run
-  that hits a cap stops cleanly and records that it stopped.
+- Budget caps per run are 500 model calls, 1,000,000 tokens and a configured
+  $5.00 cost cap. Call and token caps are enforced; the cost cap is recorded as
+  unenforced when the router supplies no cost. A run reaching a cap stops
+  cleanly and records that it stopped.
 - Within each score band, target selection takes the highest-scoring targets
   first; selection uses `Disease.associatedTargets` with `enableIndirect: false`.
 - Literature snapshot rows are capped at 3 per target-disease pair and 5 unique
@@ -262,6 +287,9 @@ and sends `max_tokens`.
 - The custom router reports token usage but no monetary cost; `ask.py` records
   `cost_usd: null` rather than inventing a price. Cost-cap enforcement needs a
   configured price per model.
+- The router alias `cheap` resolved to `deepseek-v4.1-flash-1214`; provenance
+  records the configured alias, every resolved model returned by the API and a
+  `model_changed` flag for inconsistency within a run.
 
 ## Spend log
 
@@ -271,3 +299,5 @@ and sends `max_tokens`.
   attempt made no model call). The documented question run used 8,290 tokens.
   The router reported no monetary cost. Total spend: unknown (router reports
   no cost).
+- Pre-Task 7 dry run (5 dev questions x 3 configurations x 1 repeat): 35 model
+  calls, 158,776 tokens; no budget stop; router reported no monetary cost.

@@ -230,3 +230,56 @@ def test_build_provenance_defaults_timestamp(tmp_path: Path) -> None:
     assert stamp.endswith("Z")
     parsed = datetime.fromisoformat(stamp.replace("Z", "+00:00"))
     assert parsed.tzinfo == UTC
+
+
+def test_build_provenance_defaults_model_tracking_fields(tmp_path: Path) -> None:
+    outside = tmp_path / "not-a-repo"
+    outside.mkdir()
+    stamp = "2026-04-05T06:07:08Z"
+
+    provenance = build_provenance(
+        model="gemini-2.5-flash",
+        model_version="2026-01-01",
+        provider="google",
+        repo_root=outside,
+        timestamp=stamp,
+    )
+
+    assert {"configured_model", "resolved_models", "model_changed"}.issubset(
+        REQUIRED_PROVENANCE_KEYS
+    )
+    assert provenance["configured_model"] == "gemini-2.5-flash"
+    assert provenance["resolved_models"] == ["gemini-2.5-flash"]
+    assert provenance["model_changed"] is False
+
+
+def test_build_provenance_records_resolved_model_changes(tmp_path: Path) -> None:
+    outside = tmp_path / "not-a-repo"
+    outside.mkdir()
+    stamp = "2026-04-05T06:07:08Z"
+
+    provenance = build_provenance(
+        model="cheap-alias",
+        configured_model="cheap-alias",
+        resolved_models=["resolved-one", "resolved-two"],
+        model_changed=True,
+        model_version="2026-01-01",
+        provider="router",
+        repo_root=outside,
+        timestamp=stamp,
+    )
+
+    assert provenance["configured_model"] == "cheap-alias"
+    assert provenance["resolved_models"] == ["resolved-one", "resolved-two"]
+    assert provenance["model_changed"] is True
+
+    computed = build_provenance(
+        model="cheap-alias",
+        configured_model="cheap-alias",
+        resolved_models=["resolved-one", "resolved-two"],
+        model_version="2026-01-01",
+        provider="router",
+        repo_root=outside,
+        timestamp=stamp,
+    )
+    assert computed["model_changed"] is True

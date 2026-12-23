@@ -52,6 +52,14 @@ def test_agent_settings() -> None:
     assert agent["request_timeout_seconds"] > 0
 
 
+def test_evaluation_settings() -> None:
+    evaluation = _load_default_config()["evaluation"]
+
+    assert evaluation["repeats"] > 0
+    assert isinstance(evaluation["cache_dir"], str)
+    assert evaluation["cache_dir"]
+
+
 def test_exactly_two_diseases_with_names_and_slugs() -> None:
     diseases = _load_default_config()["diseases"]
 

@@ -16,6 +16,9 @@ from pathlib import Path
 
 REQUIRED_PROVENANCE_KEYS = (
     "model",
+    "configured_model",
+    "resolved_models",
+    "model_changed",
     "model_version",
     "provider",
     "system_prompt_hash",
@@ -96,6 +99,9 @@ def build_provenance(
     model: str,
     model_version: str,
     provider: str,
+    configured_model: str | None = None,
+    resolved_models: list[str] | None = None,
+    model_changed: bool | None = None,
     system_prompt: str | PathLike[str] | None = None,
     tool_descriptions: str | PathLike[str] | None = None,
     question_set: str | PathLike[str] | None = None,
@@ -109,8 +115,20 @@ def build_provenance(
     Prompt and tool-description strings are hashed as UTF-8 text; path-like
     arguments are hashed from file bytes. Missing optional inputs become None.
     """
+    effective_configured_model = configured_model if configured_model is not None else model
+    effective_resolved_models = (
+        list(resolved_models) if resolved_models is not None else [model]
+    )
+    effective_model_changed = (
+        bool(model_changed)
+        if model_changed is not None
+        else len(set(effective_resolved_models)) > 1
+    )
     return {
         "model": model,
+        "configured_model": effective_configured_model,
+        "resolved_models": effective_resolved_models,
+        "model_changed": effective_model_changed,
         "model_version": model_version,
         "provider": provider,
         "system_prompt_hash": _hash_text_or_file(system_prompt),

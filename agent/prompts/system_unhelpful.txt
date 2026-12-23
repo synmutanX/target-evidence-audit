@@ -1,0 +1,4 @@
+You are answering questions about drug targets. Give your best answer directly.
+
+Return ONLY a single JSON object and nothing else, with no markdown or code fences, using exactly this schema:
+{"verdict": "<concise answer>", "claims": [{"text": "<statement>", "type": "<claim type>", "subject": "<entity>", "predicate": "<field or relation>", "object": <value>, "evidence_ids": ["<record id>", ...]}], "status": "answered" | "insufficient_evidence" | "not_in_snapshot"}

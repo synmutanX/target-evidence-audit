@@ -80,12 +80,13 @@ def _response(
     input_tokens: int = 10,
     output_tokens: int = 5,
     cost_usd: float | None = 0.125,
+    model: str = "fake-model",
 ) -> LLMResponse:
     return LLMResponse(
         content=content,
         tool_calls=tool_calls or [],
         reasoning_content=reasoning_content,
-        model="fake-model",
+        model=model,
         provider="fake",
         usage=Usage(
             input_tokens=input_tokens,
@@ -99,10 +100,15 @@ def _response(
 class FakeLLM:
     """Synchronous scripted LLM client implementing complete()."""
 
-    model = "fake-model"
     provider = "fake"
 
-    def __init__(self, responses: list[LLMResponse]) -> None:
+    def __init__(
+        self,
+        responses: list[LLMResponse],
+        *,
+        model: str = "fake-model",
+    ) -> None:
+        self.model = model
         self._responses = list(responses)
         self.calls: list[dict[str, Any]] = []
         self.base_url = "https://example.invalid/v1"
@@ -441,3 +447,98 @@ def test_real_mcp_tool_client_trace_has_record_ids_and_no_secrets(
         and "ENSG00000106633" in entry.get("record_ids", [])
         for entry in entries
     )
+
+
+def test_consistent_resolved_model_is_reported_separately_from_alias() -> None:
+    executor = FakeToolExecutor(_tools())
+    llm = FakeLLM(
+        [
+            _response(
+                "",
+                tool_calls=[
+                    ToolCall(
+                        id="call_1",
+                        name="resolve_identifier",
+                        arguments={"identifier": "MODY2"},
+                    )
+                ],
+                model="resolved-model",
+            ),
+            _response(json.dumps(_answer()), model="resolved-model"),
+        ],
+        model="configured-alias",
+    )
+    agent = TargetEvidenceAgent(
+        llm,
+        executor,
+        system_prompt="Test system prompt.",
+        tool_descriptions=_descriptions(),
+    )
+
+    result = asyncio.run(agent.run("Which gene does MODY2 resolve to?"))
+
+    assert result["configured_model"] == "configured-alias"
+    assert result["resolved_models"] == ["resolved-model", "resolved-model"]
+    assert result["resolved_model"] == "resolved-model"
+    assert result["model_changed"] is False
+    assert result["model"] == "resolved-model"
+    assert result["budget_stopped"] is False
+    assert result["budget_stop_reason"] is None
+
+
+def test_empty_response_model_falls_back_to_configured_alias() -> None:
+    executor = FakeToolExecutor(_tools())
+    llm = FakeLLM(
+        [_response(json.dumps(_answer()), model="")],
+        model="configured-alias",
+    )
+    agent = TargetEvidenceAgent(
+        llm,
+        executor,
+        system_prompt="Test system prompt.",
+        tool_descriptions=_descriptions(),
+    )
+
+    result = asyncio.run(agent.run("A question with no tools needed?"))
+
+    assert result["configured_model"] == "configured-alias"
+    assert result["resolved_models"] == ["configured-alias"]
+    assert result["resolved_model"] == "configured-alias"
+    assert result["model_changed"] is False
+    assert result["model"] == "configured-alias"
+
+
+def test_resolved_model_change_across_calls_is_flagged() -> None:
+    executor = FakeToolExecutor(_tools())
+    llm = FakeLLM(
+        [
+            _response(
+                "",
+                tool_calls=[
+                    ToolCall(
+                        id="call_1",
+                        name="resolve_identifier",
+                        arguments={"identifier": "MODY2"},
+                    )
+                ],
+                model="resolved-one",
+            ),
+            _response(json.dumps(_answer()), model="resolved-two"),
+        ],
+        model="configured-alias",
+    )
+    agent = TargetEvidenceAgent(
+        llm,
+        executor,
+        system_prompt="Test system prompt.",
+        tool_descriptions=_descriptions(),
+    )
+
+    result = asyncio.run(agent.run("Which gene does MODY2 resolve to?"))
+
+    assert result["answer"] == _answer()
+    assert result["configured_model"] == "configured-alias"
+    assert result["resolved_models"] == ["resolved-one", "resolved-two"]
+    assert result["model_changed"] is True
+    assert result["resolved_model"] is None
+    assert result["model"] == "resolved-two"
