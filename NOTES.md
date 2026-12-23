@@ -674,6 +674,15 @@ counts: correct 120, wrong 39, `wrong_status_right_content` 49,
 hallucination 2. The stored baseline usage remains 1,357 model calls /
 5,650,722 tokens / 1,428.65s wall clock.
 
+#### C prediction before prompt clarification (2026-12-24)
+
+Before starting C, I predict that clarifying the three status definitions in
+the agent prompt with one example each should raise `evidence-limits` and
+`not-in-snapshot` correctness, and reduce `wrong_status_right_content` from
+the B2 count of 49. It should not materially change `lookup`, `comparison` or
+`multi-hop`. Whether the prediction held will be recorded after C.
+
+
 
 ## Decisions for Sofyan
 
