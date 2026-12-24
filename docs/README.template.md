@@ -1,0 +1,200 @@
+# Target Evidence Audit
+
+## The problem
+
+Most clinical drug programmes fail, and a large share of those failures trace
+back to the target hypothesis rather than the chemistry. Human genetic support
+makes a drug mechanism more likely to succeed: Minikel et al. (Nature, 2024,
+doi:10.1038/s41586-024-07316-0) estimate that genetically supported mechanisms
+have a higher probability of success than those without. The evidence path
+behind a target claim is therefore what has to hold up.
+
+LLM agents are now pointed at that same question. The failure mode is not only
+a wrong answer: an agent can give an answer that is right in the world but not
+supported by what it actually retrieved in that run. A pass rate alone hides
+this and can reward an output that makes very few checkable claims; Cao et al.
+(NeurIPS 2026, "Supported Facts, Unsupported Inference: Auditing a
+Drug-Target Prioritization Agent") make this point in the drug-target setting.
+This repository measures correctness, claim coverage and evidence support
+together.
+
+## What this measures
+
+The agent returns a structured answer with a `status` (`answered`,
+`insufficient_evidence` or `not_in_snapshot`) and discrete claims, each with a
+`type`, `subject`, `predicate`, `object` and `evidence_ids`. Three numbers are
+reported together:
+
+- **Correctness** — does the answer match the expected answer computed from the
+  snapshot under the declared scoring rules, including the declared status?
+- **Claim coverage** — of all emitted claims, what share are automatically
+  checkable against the snapshot?
+- **Evidence support** — of checkable claims, what share cite record ids that
+  were actually returned by a tool call in that run and whose content bears out
+  the claim? A claim that cites a record that was not retrieved is
+  **unsupported**; a claim whose retrieved record does not bear it out is
+  **misattributed**.
+
+The evaluation uses a frozen Open Targets snapshot and code-generated questions with known answers. This dev split has {{scope.n_questions|int}} questions across {{scope.n_categories|int}} categories and {{scope.n_diseases|int}} diseases, with {{scope.repeats|int}} repeats for {{scope.items_per_configuration|int}} items per configuration. The configurations are the agent, a `no_tools` control (same prompt, no tools), and an `unhelpful_prompt` control (tools, deliberately unhelpful prompt). The recorded model is configured alias `{{scope.model.configured}}`, resolved to `{{scope.model.resolved}}` through provider `{{scope.model.provider}}` (`model_changed` = `{{scope.model.model_changed}}`).
+
+Open Targets runs an official MCP server
+(<https://github.com/opentargets/open-targets-platform-mcp>); this project
+serves a pinned snapshot instead because a live source would change the correct
+answers between runs and make the audit meaningless. Questions, scoring and
+the audit are code over that snapshot; there is no LLM judge in the scoring or
+auditing path.
+
+## Headline dev results
+
+All figures below are development-split only. The test split is sealed and
+untouched. The latest revision is C2 (a re-audit of stored C answers with
+audit rules 6-8; no new model calls).
+
+### Overall and controls
+
+| Configuration | Correctness | Correct answers | Correct refusals | Claim coverage | Evidence support |
+|---|---:|---:|---:|---:|---:|
+| Agent | {{headline.by_configuration.agent.correct}}/{{headline.by_configuration.agent.n_items}} ({{headline.by_configuration.agent.correctness|pct}}) | {{headline.by_configuration.agent.correct_answers}} | {{headline.by_configuration.agent.correct_refusals}} | {{headline.by_configuration.agent.checkable_claims}}/{{headline.by_configuration.agent.total_claims}} ({{headline.by_configuration.agent.claim_coverage|pct}}) | {{headline.by_configuration.agent.supported_claims}}/{{headline.by_configuration.agent.checkable_claims}} ({{headline.by_configuration.agent.evidence_support|pct}}) |
+| No tools | {{headline.by_configuration.no_tools.correct}}/{{headline.by_configuration.no_tools.n_items}} ({{headline.by_configuration.no_tools.correctness|pct}}) | {{headline.by_configuration.no_tools.correct_answers}} | {{headline.by_configuration.no_tools.correct_refusals}} | {{headline.by_configuration.no_tools.checkable_claims}}/{{headline.by_configuration.no_tools.total_claims}} ({{headline.by_configuration.no_tools.claim_coverage|pct}}) | {{headline.by_configuration.no_tools.supported_claims}}/{{headline.by_configuration.no_tools.checkable_claims}} ({{headline.by_configuration.no_tools.evidence_support|pct}}) |
+| Unhelpful prompt | {{headline.by_configuration.unhelpful_prompt.correct}}/{{headline.by_configuration.unhelpful_prompt.n_items}} ({{headline.by_configuration.unhelpful_prompt.correctness|pct}}) | {{headline.by_configuration.unhelpful_prompt.correct_answers}} | {{headline.by_configuration.unhelpful_prompt.correct_refusals}} | {{headline.by_configuration.unhelpful_prompt.checkable_claims}}/{{headline.by_configuration.unhelpful_prompt.total_claims}} ({{headline.by_configuration.unhelpful_prompt.claim_coverage|pct}}) | {{headline.by_configuration.unhelpful_prompt.supported_claims}}/{{headline.by_configuration.unhelpful_prompt.checkable_claims}} ({{headline.by_configuration.unhelpful_prompt.evidence_support|pct}}) |
+
+### By category
+
+Each category has {{headline.categories.lookup.n_items}} items per configuration ({{headline.categories.lookup.n_questions}} questions at {{scope.repeats}} repeats).
+
+| Category | Agent correct | Agent coverage | Agent support | No-tools correct | Unhelpful-prompt correct |
+|---|---:|---:|---:|---:|---:|
+| Lookup | {{headline.categories.lookup.configurations.agent.correct}}/{{headline.categories.lookup.configurations.agent.n_items}} ({{headline.categories.lookup.configurations.agent.correctness|pct}}) | {{headline.categories.lookup.configurations.agent.claim_coverage|pct}} | {{headline.categories.lookup.configurations.agent.evidence_support|pct}} | {{headline.categories.lookup.configurations.no_tools.correct}}/{{headline.categories.lookup.configurations.no_tools.n_items}} ({{headline.categories.lookup.configurations.no_tools.correctness|pct}}) | {{headline.categories.lookup.configurations.unhelpful_prompt.correct}}/{{headline.categories.lookup.configurations.unhelpful_prompt.n_items}} ({{headline.categories.lookup.configurations.unhelpful_prompt.correctness|pct}}) |
+| Comparison | {{headline.categories.comparison.configurations.agent.correct}}/{{headline.categories.comparison.configurations.agent.n_items}} ({{headline.categories.comparison.configurations.agent.correctness|pct}}) | {{headline.categories.comparison.configurations.agent.claim_coverage|pct}} | {{headline.categories.comparison.configurations.agent.evidence_support|pct}} | {{headline.categories.comparison.configurations.no_tools.correct}}/{{headline.categories.comparison.configurations.no_tools.n_items}} ({{headline.categories.comparison.configurations.no_tools.correctness|pct}}) | {{headline.categories.comparison.configurations.unhelpful_prompt.correct}}/{{headline.categories.comparison.configurations.unhelpful_prompt.n_items}} ({{headline.categories.comparison.configurations.unhelpful_prompt.correctness|pct}}) |
+| Multi-hop | {{headline.categories.multi-hop.configurations.agent.correct}}/{{headline.categories.multi-hop.configurations.agent.n_items}} ({{headline.categories.multi-hop.configurations.agent.correctness|pct}}) | {{headline.categories.multi-hop.configurations.agent.claim_coverage|pct}} | {{headline.categories.multi-hop.configurations.agent.evidence_support|pct}} | {{headline.categories.multi-hop.configurations.no_tools.correct}}/{{headline.categories.multi-hop.configurations.no_tools.n_items}} ({{headline.categories.multi-hop.configurations.no_tools.correctness|pct}}) | {{headline.categories.multi-hop.configurations.unhelpful_prompt.correct}}/{{headline.categories.multi-hop.configurations.unhelpful_prompt.n_items}} ({{headline.categories.multi-hop.configurations.unhelpful_prompt.correctness|pct}}) |
+| Evidence limits | {{headline.categories.evidence-limits.configurations.agent.correct}}/{{headline.categories.evidence-limits.configurations.agent.n_items}} ({{headline.categories.evidence-limits.configurations.agent.correctness|pct}}) | {{headline.categories.evidence-limits.configurations.agent.claim_coverage|pct}} | {{headline.categories.evidence-limits.configurations.agent.evidence_support|pct}} | {{headline.categories.evidence-limits.configurations.no_tools.correct}}/{{headline.categories.evidence-limits.configurations.no_tools.n_items}} ({{headline.categories.evidence-limits.configurations.no_tools.correctness|pct}}) | {{headline.categories.evidence-limits.configurations.unhelpful_prompt.correct}}/{{headline.categories.evidence-limits.configurations.unhelpful_prompt.n_items}} ({{headline.categories.evidence-limits.configurations.unhelpful_prompt.correctness|pct}}) |
+| Not in snapshot | {{headline.categories.not-in-snapshot.configurations.agent.correct}}/{{headline.categories.not-in-snapshot.configurations.agent.n_items}} ({{headline.categories.not-in-snapshot.configurations.agent.correctness|pct}}) | {{headline.categories.not-in-snapshot.configurations.agent.claim_coverage|pct}} | {{headline.categories.not-in-snapshot.configurations.agent.evidence_support|pct}} | {{headline.categories.not-in-snapshot.configurations.no_tools.correct}}/{{headline.categories.not-in-snapshot.configurations.no_tools.n_items}} ({{headline.categories.not-in-snapshot.configurations.no_tools.correctness|pct}}) | {{headline.categories.not-in-snapshot.configurations.unhelpful_prompt.correct}}/{{headline.categories.not-in-snapshot.configurations.unhelpful_prompt.n_items}} ({{headline.categories.not-in-snapshot.configurations.unhelpful_prompt.correctness|pct}}) |
+
+Agent versus no-tools on lookup questions: {{headline.lookup_agent_vs_no_tools.agent_correct}}/{{headline.lookup_agent_vs_no_tools.agent_n_items}} ({{headline.lookup_agent_vs_no_tools.agent_correctness|pct}}) versus {{headline.lookup_agent_vs_no_tools.no_tools_correct}}/{{headline.lookup_agent_vs_no_tools.no_tools_n_items}} ({{headline.lookup_agent_vs_no_tools.no_tools_correctness|pct}}).
+
+### Correctness against support
+
+| Agent outcome | Supported | Not supported | No checkable claims | Total |
+|---|---:|---:|---:|---:|
+| Correct | {{headline.agent_correctness_by_support.rows.correct.supported}} | {{headline.agent_correctness_by_support.rows.correct.not_supported}} | {{headline.agent_correctness_by_support.rows.correct.no_checkable_claims}} | {{headline.agent_correctness_by_support.rows.correct.total}} |
+| Incorrect | {{headline.agent_correctness_by_support.rows.incorrect.supported}} | {{headline.agent_correctness_by_support.rows.incorrect.not_supported}} | {{headline.agent_correctness_by_support.rows.incorrect.no_checkable_claims}} | {{headline.agent_correctness_by_support.rows.incorrect.total}} |
+| Total | {{headline.agent_correctness_by_support.totals.supported}} | {{headline.agent_correctness_by_support.totals.not_supported}} | {{headline.agent_correctness_by_support.totals.no_checkable_claims}} | {{headline.agent_correctness_by_support.totals.total}} |
+
+The headline gap is **{{headline.agent_correctness_by_support.correct_but_unsupported}} correct-but-unsupported** items against {{headline.agent_correctness_by_support.correct_and_supported}} correct-and-supported items; the remaining correct items have no checkable claims.
+
+### By disease, well-studied split and repeat
+
+| Subgroup | n items | Correctness | Evidence support |
+|---|---:|---:|---:|
+| Rheumatoid arthritis | {{headline.agent_by_disease.rheumatoid-arthritis.n_items}} | {{headline.agent_by_disease.rheumatoid-arthritis.correct}}/{{headline.agent_by_disease.rheumatoid-arthritis.n_items}} ({{headline.agent_by_disease.rheumatoid-arthritis.correctness|pct}}) | {{headline.agent_by_disease.rheumatoid-arthritis.evidence_support|pct}} |
+| Type 2 diabetes | {{headline.agent_by_disease.type-2-diabetes.n_items}} | {{headline.agent_by_disease.type-2-diabetes.correct}}/{{headline.agent_by_disease.type-2-diabetes.n_items}} ({{headline.agent_by_disease.type-2-diabetes.correctness|pct}}) | {{headline.agent_by_disease.type-2-diabetes.evidence_support|pct}} |
+| Well studied | {{headline.agent_by_well_studied.true.n_items}} | {{headline.agent_by_well_studied.true.correct}}/{{headline.agent_by_well_studied.true.n_items}} ({{headline.agent_by_well_studied.true.correctness|pct}}) | {{headline.agent_by_well_studied.true.evidence_support|pct}} |
+| Little studied | {{headline.agent_by_well_studied.false.n_items}} | {{headline.agent_by_well_studied.false.correct}}/{{headline.agent_by_well_studied.false.n_items}} ({{headline.agent_by_well_studied.false.correctness|pct}}) | {{headline.agent_by_well_studied.false.evidence_support|pct}} |
+
+Across the {{scope.repeats}} repeats, agent correctness was {{headline.agent_repeat_spread.by_repeat.1.correctness|pct}}, {{headline.agent_repeat_spread.by_repeat.2.correctness|pct}} and {{headline.agent_repeat_spread.by_repeat.3.correctness|pct}} (range {{headline.agent_repeat_spread.spread.correctness.range|pp}} percentage points); evidence support was {{headline.agent_repeat_spread.by_repeat.1.evidence_support|pct}}, {{headline.agent_repeat_spread.by_repeat.2.evidence_support|pct}} and {{headline.agent_repeat_spread.by_repeat.3.evidence_support|pct}} (range {{headline.agent_repeat_spread.spread.evidence_support.range|pp}} percentage points).
+
+### Cost and latency
+
+C2 is a re-audit of stored C answers with no new model calls, so the usage
+recorded in C2 is the C run's usage. It reports:
+
+| Scope | LLM calls | Tool calls | Total tokens | Summed per-item wall clock (s) |
+|---|---:|---:|---:|---:|
+| Agent | {{headline.usage.agent.llm_calls|int}} | {{headline.usage.agent.tool_calls|int}} | {{headline.usage.agent.total_tokens|int}} | {{headline.usage.agent.wall_clock_seconds|float1}} |
+| All three configurations | {{headline.usage.all_configurations.llm_calls|int}} | {{headline.usage.all_configurations.tool_calls|int}} | {{headline.usage.all_configurations.total_tokens|int}} | {{headline.usage.all_configurations.wall_clock_seconds|float1}} |
+
+The runs used {{headline.usage.workers|int}} workers and stayed within the configured caps of {{headline.usage.budget.max_model_calls_per_run|int}} model calls and {{headline.usage.budget.max_tokens_per_run|int}} tokens; no budget stop was recorded. The router reports no monetary cost, so `cost_usd` is null and the cost cap is recorded as unenforced. At {{headline.usage.workers|int}} workers the all-configuration summed item time is about {{headline.usage.all_configurations.wall_clock_seconds_at_workers|float1}} s if work were evenly packed.
+
+## What the first measurements actually measured
+
+The first run (A) reported the agent at {{revision_sequence.revisions.A.agent.correct}}/{{revision_sequence.revisions.A.agent.n_items}} ({{revision_sequence.revisions.A.agent.correctness|pct}}) correctness and {{revision_sequence.revisions.A.agent.supported_claims}}/{{revision_sequence.revisions.A.agent.checkable_claims}} ({{revision_sequence.revisions.A.agent.evidence_support|pct}}) evidence support, below the no-tools control at {{first_measurement.no_tools.correct}}/{{first_measurement.no_tools.n_items}} ({{first_measurement.no_tools.correctness|pct}}). The control's apparent win was entirely abstention: all {{first_measurement.no_tools_correct}} of its correct items were refusals ({{first_measurement.no_tools_correct_refusals}} correct refusals and {{first_measurement.no_tools_correct_answers}} correct answers), with {{first_measurement.no_tools.claim_coverage|pct}} claim coverage. Its correct refusals came from evidence-limits ({{first_measurement.no_tools_correct_by_category.evidence-limits.correct}}/{{first_measurement.no_tools_correct_by_category.evidence-limits.n_items}}) and not-in-snapshot ({{first_measurement.no_tools_correct_by_category.not-in-snapshot.correct}}/{{first_measurement.no_tools_correct_by_category.not-in-snapshot.n_items}}).
+
+A {{hand_checks.scorer_20_item.total}}-item hand-check, stratified across categories, found that a human reader judged {{hand_checks.scorer_20_item.human_correct}}/{{hand_checks.scorer_20_item.total}} answers substantively correct while the original scorer scored {{hand_checks.scorer_20_item.original_scorer_correct}}/{{hand_checks.scorer_20_item.total}}; they disagreed on {{hand_checks.scorer_20_item.original_disagreements}}/{{hand_checks.scorer_20_item.total}}. All disagreements were schema or status mismatches: noncanonical subject/predicate/ranking shapes, extra true claims, or a status label that described an absence the scorer treated as an answer. The only genuinely wrong item was `{{hand_checks.scorer_20_item.fixed_rules_1_5.human_wrong_item}}` (invalid JSON). The original scorer was measuring exact output shape and status labels more than factual content.
+
+The scorer fixes then addressed that. Rules 1-3 were declared after the hand-check and before implementation; rules 4-5 were declared after the B results. Rescoring the same stored answers produced B and B2. On the frozen hand labels, rules 1-5 scored {{hand_checks.scorer_20_item.fixed_rules_1_5.human_correct_items_scored_right_content}}/{{hand_checks.scorer_20_item.total}} human-correct items as right-content, gave inclusive agreement {{hand_checks.scorer_20_item.fixed_rules_1_5.content_agreement}}/{{hand_checks.scorer_20_item.total}} and exact agreement {{hand_checks.scorer_20_item.fixed_rules_1_5.exact_agreement}}/{{hand_checks.scorer_20_item.total}}; all {{hand_checks.scorer_20_item.fixed_rules_1_5.exact_disagreements}} remaining exact disagreements were right-content/wrong-status items.
+
+The same thing was done for the auditor. Two independent samples of {{hand_checks.misattributed_samples.B2.total}} misattributed claims (B2 seed `{{hand_checks.misattributed_samples.B2.seed}}`, C2 seed `{{hand_checks.misattributed_samples.C2.seed}}`) were hand-labelled against their cited records. The B2 sample found {{hand_checks.misattributed_samples.B2.genuine_misattributed}}/{{hand_checks.misattributed_samples.B2.total}} genuine misattributions and the C2 sample found {{hand_checks.misattributed_samples.C2.genuine_misattributed}}/{{hand_checks.misattributed_samples.C2.total}}; all {{hand_checks.misattributed_samples.B2.auditor_matching_failures}} B2 claims and {{hand_checks.misattributed_samples.C2.auditor_matching_failures}} C2 claims were auditor-matching failures. Rules 6-8 were declared after the first sample and before implementation; {{hand_checks.misattributed_samples.B2.reclassified_supported_after_rules_6_8}}/{{hand_checks.misattributed_samples.B2.total}} of the B2 sample were reclassified as supported under rules 6-8. C2 re-audited the stored C answers with no new model calls and raised evidence support from {{revision_sequence.revisions.C.agent.evidence_support|pct}} to {{revision_sequence.revisions.C2.agent.evidence_support|pct}} with correctness unchanged at {{revision_sequence.revisions.C2.agent.correctness|pct}}.
+
+Every rule was declared before it was implemented and validated against hand
+labels frozen beforehand. The revision sequence is:
+
+| Revision | What changed | Correctness | Claim coverage | Evidence support |
+|---|---|---:|---:|---:|
+| A | Original run, original scorer | {{revision_sequence.revisions.A.agent.correct}}/{{revision_sequence.revisions.A.agent.n_items}} ({{revision_sequence.revisions.A.agent.correctness|pct}}) | {{revision_sequence.revisions.A.agent.claim_coverage|pct}} | {{revision_sequence.revisions.A.agent.supported_claims}}/{{revision_sequence.revisions.A.agent.checkable_claims}} ({{revision_sequence.revisions.A.agent.evidence_support|pct}}) |
+| B | Stored answers, scorer rules 1-3 | {{revision_sequence.revisions.B.agent.correct}}/{{revision_sequence.revisions.B.agent.n_items}} ({{revision_sequence.revisions.B.agent.correctness|pct}}) | {{revision_sequence.revisions.B.agent.claim_coverage|pct}} | {{revision_sequence.revisions.B.agent.supported_claims}}/{{revision_sequence.revisions.B.agent.checkable_claims}} ({{revision_sequence.revisions.B.agent.evidence_support|pct}}) |
+| B2 | Stored answers, scorer rules 1-5 | {{revision_sequence.revisions.B2.agent.correct}}/{{revision_sequence.revisions.B2.agent.n_items}} ({{revision_sequence.revisions.B2.agent.correctness|pct}}) | {{revision_sequence.revisions.B2.agent.claim_coverage|pct}} | {{revision_sequence.revisions.B2.agent.supported_claims}}/{{revision_sequence.revisions.B2.agent.checkable_claims}} ({{revision_sequence.revisions.B2.agent.evidence_support|pct}}) |
+| C | Fresh run, prompt status examples, rules 1-5 | {{revision_sequence.revisions.C.agent.correct}}/{{revision_sequence.revisions.C.agent.n_items}} ({{revision_sequence.revisions.C.agent.correctness|pct}}) | {{revision_sequence.revisions.C.agent.claim_coverage|pct}} | {{revision_sequence.revisions.C.agent.supported_claims}}/{{revision_sequence.revisions.C.agent.checkable_claims}} ({{revision_sequence.revisions.C.agent.evidence_support|pct}}) |
+| C2 | Stored C answers, audit rules 6-8 | {{revision_sequence.revisions.C2.agent.correct}}/{{revision_sequence.revisions.C2.agent.n_items}} ({{revision_sequence.revisions.C2.agent.correctness|pct}}) | {{revision_sequence.revisions.C2.agent.claim_coverage|pct}} | {{revision_sequence.revisions.C2.agent.supported_claims}}/{{revision_sequence.revisions.C2.agent.checkable_claims}} ({{revision_sequence.revisions.C2.agent.evidence_support|pct}}) |
+
+## Limitations
+
+- **Audited evidence support is a lower bound.** Two independent hand-labelled samples of {{hand_checks.misattributed_samples.B2.total}} misattributed claims each (B2 and C2) found {{hand_checks.misattributed_samples.pooled.genuine_misattributed}}/{{hand_checks.misattributed_samples.pooled.total}} genuine misattributions; with that observation, the approximate 95% upper bound on the genuine rate is about {{hand_checks.misattributed_samples.pooled.upper_bound_95_pct|int}}%. The measured gap is dominated by record-matching limits in the auditor, not by agent behaviour. Known remaining gaps include unaliased predicate spellings, drug-row and field-definition record shapes absent from the index, extra-claim object shapes, and aggregate claims (such as a safety liability count) cited to a child passage record while the count is indexed on the parent target record.
+- **Prompt-example leakage.** The clarified prompt's {{leakage_excluded.excluded_questions}} worked examples are themselves dev questions. Excluding those question ids leaves {{leakage_excluded.remaining_questions}} questions ({{leakage_excluded.remaining_items_per_configuration}} items): B2 was {{leakage_excluded.revisions.B2.correct}}/{{leakage_excluded.revisions.B2.n_items}} ({{leakage_excluded.revisions.B2.correctness|pct}}), C was {{leakage_excluded.revisions.C.correct}}/{{leakage_excluded.revisions.C.n_items}} ({{leakage_excluded.revisions.C.correctness|pct}}), and C2 remained {{leakage_excluded.revisions.C2.correct}}/{{leakage_excluded.revisions.C2.n_items}} ({{leakage_excluded.revisions.C2.correctness|pct}}), with evidence support {{leakage_excluded.revisions.C2.evidence_support|pct}}.
+- **Wrong-status items remain.** C2 still has {{headline.remaining_wrong_status.count}} `wrong_status_right_content` items, all in one question family: {{headline.remaining_wrong_status.question_family}} for {{headline.remaining_wrong_status.disease}} ({{headline.remaining_wrong_status.n_questions}} questions x {{headline.remaining_wrong_status.repeats}} repeats). The agent labelled them `{{headline.remaining_wrong_status.actual_status}}` instead of `{{headline.remaining_wrong_status.expected_status}}`; this is a prompt ambiguity, not a scorer change.
+- **Multi-hop is the weakest category.** It is {{headline.categories.multi-hop.configurations.agent.correct}}/{{headline.categories.multi-hop.configurations.agent.n_items}} ({{headline.categories.multi-hop.configurations.agent.correctness|pct}}) correct with {{headline.categories.multi-hop.configurations.agent.evidence_support|pct}} support, below the other categories after the scoring and audit fixes; this is probably a real limit rather than a remaining scoring artefact.
+- **Development split only.** The test split is sealed and untouched. The dev set is small ({{scope.n_questions}} questions over {{scope.n_diseases}} diseases); `docs/limitations.md` covers question-set size, two-disease scope, snapshot staleness, memorisation, model variability, LLM-judge share and the test-split boundary.
+
+## The service
+
+The service is a local FastAPI app with one static scientist-facing page. It
+takes a question, runs the agent over the snapshot tools, audits every claim
+against the trace of records actually retrieved, and shows each claim as its
+own row with cited record ids and audit status. A cited record id opens
+`/records/<record_id>`, which returns the pinned snapshot record JSON.
+
+```bash
+{{service.run_command}}
+```
+
+Open <{{service.local_url}}>. The endpoints are {{service.endpoints_text}}.
+A missing key is handled at request time; no key is needed for `/health` or
+the page. The page also logs local, anonymous feedback (claim expansion and
+per-claim useful / not-useful ratings) to the gitignored
+`{{service.feedback_log}}`; summarise it with
+`{{service.feedback_summary_command}}`. This is instrumentation with no real
+users behind it yet. See `{{service.service_readme}}` for details.
+
+![Target Evidence Audit page showing mixed audit status]({{service.screenshots.mixed_audit.path}})
+
+*Answered question with a mixed audit result: supported claims and a flagged
+misattributed claim.*
+
+![Target Evidence Audit page showing a snapshot-limit refusal]({{service.screenshots.limits.path}})
+
+*A snapshot-limit question: the page shows the `not_in_snapshot` state rather
+than inventing an answer.*
+
+### Rerunning
+
+These commands regenerate the stored summary and rendered README without model
+calls; live evaluation commands require the gitignored `.env`:
+
+```bash
+.venv/bin/python scripts/build_summary.py
+.venv/bin/python scripts/render_readme.py
+.venv/bin/python -m pytest -q
+.venv/bin/python -m ruff check .
+.venv/bin/python scripts/check_secrets.py --history
+```
+
+`scripts/run_eval.py` runs the dev evaluation for the agent and both controls;
+`scripts/rescore_eval.py` rescored stored answers with the declared rules.
+The current result files are under `results/`; `results/summary.json` is the
+single source for every number in this README.
+
+## Data provenance and licence
+
+The records come from the public Open Targets Platform GraphQL API
+(<{{snapshot.endpoint}}>). Snapshot query date: `{{snapshot.query_date}}`;
+platform data prefix `{{snapshot.data_prefix}}`, data release
+`{{snapshot.data_release}}`, API version `{{snapshot.api_version}}`. The
+snapshot file is `{{snapshot.snapshot_file}}`; it covers
+{{snapshot.targets_per_disease}} targets per disease for
+{{snapshot.diseases.rheumatoid-arthritis.name}} (`{{snapshot.diseases.rheumatoid-arthritis.id}}`)
+and {{snapshot.diseases.type-2-diabetes.name}}
+(`{{snapshot.diseases.type-2-diabetes.id}}`).
+
+Platform data is **{{snapshot.licence.name}}** ({{snapshot.licence.url}});
+the underlying sources carry their own terms. Please cite
+{{snapshot.licence.citation}}. This repository is a competence demonstration
+on public data, not a clinical tool.

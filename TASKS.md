@@ -126,7 +126,7 @@ honest partial repository beats a rushed whole one.
   any response, log or page; a screenshot of the page is saved to `docs/` for
   the README.
 
-- [ ] **Task 9 — Generated README.**
+- [x] **Task 9 — Generated README.**
   `docs/README.template.md` and `scripts/render_readme.py` rendering
   `README.md` from `results/summary.json` (write that file from the dev
   results if the test evaluation has not run, clearly labelled as development

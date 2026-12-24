@@ -30,5 +30,10 @@ jobs:
       - name: Lint
         run: ruff check .
 
+      - name: Check generated summary and README
+        run: |
+          python scripts/build_summary.py --check
+          python scripts/render_readme.py --check
+
       - name: Run tests
         run: pytest -q
