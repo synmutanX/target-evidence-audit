@@ -235,8 +235,20 @@
       padding: 0.9rem 1.15rem;
     }
 
+    .legend-summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .legend-summary::-webkit-details-marker {
+      display: none;
+    }
+
     .legend-heading {
-      margin: 0 0 0.45rem;
       color: var(--muted);
       font-size: 0.78rem;
       font-weight: 700;
@@ -244,9 +256,27 @@
       text-transform: uppercase;
     }
 
+    .legend-toggle {
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .legend-toggle::after {
+      content: "Show";
+    }
+
+    .legend-panel[open] .legend-toggle::after {
+      content: "Hide";
+    }
+
     .legend-rows {
       display: grid;
       gap: 0.45rem;
+    }
+
+    .legend-panel[open] .legend-rows {
+      margin-top: 0.65rem;
     }
 
     .legend-row {
@@ -951,8 +981,11 @@
       <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
     </section>
 
-    <section class="panel legend-panel" aria-labelledby="legend-heading">
-      <h2 id="legend-heading" class="legend-heading">Status key</h2>
+    <details class="panel legend-panel">
+      <summary class="legend-summary">
+        <span id="legend-heading" class="legend-heading">Status key</span>
+        <span class="legend-toggle" aria-hidden="true"></span>
+      </summary>
       <div class="legend-rows">
         <div class="legend-row">
           <span class="legend-label">Answer status</span>
@@ -982,7 +1015,7 @@
         so the partial result is not complete. Audit status is a record-matching
         signal against records retrieved in this run, not ground truth.
       </p>
-    </section>
+    </details>
 
     <section id="result-region" class="result-region" aria-live="polite" aria-busy="false">
       <div class="empty-state">
@@ -1143,6 +1176,16 @@
         } catch (_error) {
           return String(value);
         }
+      }
+
+      function formatVerdictScores(text) {
+        if (typeof text !== "string") {
+          return "";
+        }
+        return text.replace(/\b\d+\.\d{4,}\b/g, (match) => {
+          const value = Number(match);
+          return Number.isFinite(value) ? value.toFixed(3) : match;
+        });
       }
 
       function getErrorMessage(value) {
@@ -1642,7 +1685,7 @@
             "verdict-heading",
             displayStatus === "budget_stopped" ? "Partial verdict" : "Verdict",
           ));
-          verdictBox.append(el("p", "verdict-text", verdict));
+          verdictBox.append(el("p", "verdict-text", formatVerdictScores(verdict)));
           panel.append(verdictBox);
         } else if (displayStatus === "error" || displayStatus === "budget_stopped") {
           panel.append(el(

@@ -5,11 +5,17 @@ Ask a target-evidence question, inspect every structured claim, follow its cited
 record ids into the pinned snapshot, and see whether the audit considers each
 claim supported, misattributed, unsupported, or uncheckable.
 
-![Target Evidence Audit service page](../docs/service-screenshot.png)
+![Target Evidence Audit service page with mixed claim audit status](../docs/service-screenshot.png)
 
-The screenshot is captured from `/` using
-`?question=...&autorun=1` (with optional `?category=...`); the page prefills the
-question and submits automatically for reproducible capture.
+![Target Evidence Audit service not-in-snapshot state](../docs/service-screenshot-limits.png)
+
+The screenshots are captured from `/` using `?question=...&autorun=1` (with
+optional `?category=...`); the page prefills the question and submits
+automatically for reproducible capture. Both use the configured real model,
+not the test fake: the first shows an answered CEP68 multi-hop question with
+mixed per-claim audit status (3 supported, 1 misattributed); the second shows
+a `not_in_snapshot` answer for a CAMK1D RNA-expression-level question where
+the snapshot has no such record.
 
 ## Run locally
 
