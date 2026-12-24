@@ -32,6 +32,8 @@ These limits apply to every number in the generated `README.md` and
   The dev run resolved `cheap` to `deepseek-v4.1-flash-1214`; the test run
   resolved it to `deepseek-v4.1-flash-1017`. The dev-test gap therefore
   includes model-version variation and is not a clean split-only comparison.
+  A separate dev rerun with the current model is reported in the model-version
+  check; it is a measurement only, not another test-split run.
 - **LLM-judge share.** Scoring and claim auditing are code over the snapshot
   and stored records. No LLM judge is used in the scoring or auditing path, so
   the LLM-judge share is zero; the residual error is record-matching and

@@ -1215,6 +1215,43 @@ the test result. The only post-test changes are reporting updates to
 `results/summary.json`, `README.md`, `docs/README.template.md`,
 `docs/limitations.md`, `scripts/build_summary.py`, `TASKS.md` and this log.
 
+#### Model-confound follow-up declaration (2026-12-24)
+
+This additional dev evaluation is run only to explain the Task 13
+model-version confound. It does not replace or change any Task 13 result, and
+it changes no scorer, auditor, prompt, question, split or rule. It uses the
+current `cheap` alias (the model the test run resolved to), the same three
+configurations, three repeats, scorer rules 1-5 and audit rules 6-8. It uses
+a fresh cache so it cannot replay the earlier dev answers; its provenance
+will record the resolved model.
+
+#### Model-confound follow-up result (2026-12-24)
+
+Ran once with the current `cheap` alias. It resolved to
+`deepseek-v4.1-flash-1017`, the same model the test run used, with no
+within-run model change. The run wrote
+`results/eval_dev_current_model.json` and completed 626/630 items. All 210
+agent items completed; 4 control calls failed on invalid tool-argument JSON
+and are counted as wrong. The four failures were the `unhelpful_prompt`
+control on `CAMK1D` (not-in-snapshot, repeats 1 and 2), the same control on
+`PCDH17` (not-in-snapshot, repeat 1), and the `no_tools` control on `RGS16`
+(evidence-limits, repeat 3). The budget did not stop: 1,332 model calls,
+1,040 tool calls and 5,409,369 tokens against caps of 3,000 calls and
+9,000,000 tokens; summed wall clock was 6,360.69 s at 4 workers.
+
+| Split | Earlier model `deepseek-v4.1-flash-1214` | Current model `deepseek-v4.1-flash-1017` |
+|---|---|---|
+| Dev | 153/210 correct (72.86%); coverage 553/553 (100.00%); support 386/553 (69.80%) | 147/210 correct (70.00%); coverage 530/530 (100.00%); support 327/530 (61.70%) |
+| Test | not run | 109/150 correct (72.67%); coverage 363/363 (100.00%); support 238/363 (65.56%) |
+
+The original test-minus-dev gap is -0.19 percentage points correctness and
+-4.24 points evidence support. It decomposes into a model-version part
+(current dev minus earlier dev: -2.86 correctness, 0.00 coverage, -8.10
+support) and a split part (test current minus current dev: +2.67 correctness,
+0.00 coverage, +3.87 support). The split part is positive; the original
+negative gap is model-version variation, not evidence that the test split is
+harder. No scorer, auditor, prompt, question or split change was made.
+
 ### Service screenshot
 
 A human reading the claim and its cited record would call the citation sound: `safety_liability_count = 1` is present in the index under the target record id `ENSG00000011523`, while the claim cites the passage record id `safety_liability:ENSG00000011523:0`, so the mismatch is one of record granularity — an aggregate claim needs to be matched against the parent target record, which the auditor does not do — meaning this is the documented record-matching limit, not an agent error.
@@ -1300,5 +1337,12 @@ A human reading the claim and its cited record would call the citation sound: `s
   305,047 output), summed wall clock 4,009.20s at 4 workers (1,009.73s
   elapsed), no budget stop; the agent alone used 339 calls and 1,590,744
   tokens. The run resolved the `cheap` alias to
+  `deepseek-v4.1-flash-1017`; the router reported no monetary cost, so total
+  spend remains unknown.
+- Model-confound dev rerun (70 questions x 3 repeats x 3 configurations,
+  fresh cache): 626/630 items completed (4 control failures), 1,332 model
+  calls and 1,040 tool calls, 5,409,369 tokens (4,978,959 input, 430,410
+  output), summed wall clock 6,360.69 s at 4 workers (1,590.17 s elapsed),
+  no budget stop. The run resolved `cheap` to
   `deepseek-v4.1-flash-1017`; the router reported no monetary cost, so total
   spend remains unknown.

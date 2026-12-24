@@ -73,7 +73,18 @@ The unhelpful-prompt control shows higher evidence support (79.42%) than the age
 
 The agent's test-minus-dev gap is -0.19 percentage points correctness, 0.00 points claim coverage and -4.24 points evidence support. No design-evaluate-improve search was run (0 configurations evaluated), so this gap is not a search-fitting effect; it is reported as observed.
 
-The configured alias was `cheap` for both splits, but the router resolved it to `deepseek-v4.1-flash-1214` for dev and `deepseek-v4.1-flash-1017` for test; the gap therefore includes model-version variation and is not a clean split-only comparison.
+The configured alias was `cheap` for both splits, but the router resolved it to `deepseek-v4.1-flash-1214` for dev and `deepseek-v4.1-flash-1017` for test; the gap therefore includes model-version variation and is not a clean split-only comparison. The model-matched dev rerun below separates model-version variation from the split difference.
+
+### Model-version check
+
+| Evaluation | Model | Correctness | Claim coverage | Evidence support |
+|---|---|---:|---:|---:|
+| Dev, earlier model | `deepseek-v4.1-flash-1214` | 153/210 (72.86%) | 100.00% | 69.80% |
+| Dev, current model | `deepseek-v4.1-flash-1017` | 147/210 (70.00%) | 100.00% | 61.70% |
+| Test, current model | `deepseek-v4.1-flash-1017` | 109/150 (72.67%) | 100.00% | 65.56% |
+
+The fourth cell, test with the earlier model, was not run. The original test-minus-dev gap decomposes into a model-version part (dev current minus dev earlier) and a split part (test current minus dev current): correctness -2.86 plus 2.67 percentage points, coverage 0.00 plus 0.00 points, and evidence support -8.10 plus 3.87 points. The same decomposition sums to the original gap in the table above.
+The current-model dev rerun completed 626/630 items: all 210 agent items completed, while 4 control calls failed on invalid tool-argument JSON and are counted as wrong. The model comparison above uses the complete agent cells.
 
 ### Dev by category and controls
 
@@ -126,8 +137,9 @@ Across the 3 dev repeats, agent correctness was 74.29%, 71.43% and 72.86% (range
 
 ### Cost and latency
 
-The dev usage below is from C2, a re-audit of stored C answers with no new
-model calls; the test usage is from the single test run. Both report:
+The C2 dev usage below is a re-audit of stored C answers with no new model
+calls; the test usage is from the single test run; the current-model dev
+usage is from the model-matched rerun. The rows report:
 
 | Scope | LLM calls | Tool calls | Total tokens | Summed per-item wall clock (s) |
 |---|---:|---:|---:|---:|
@@ -135,8 +147,10 @@ model calls; the test usage is from the single test run. Both report:
 | All three configurations | 1,365 | 1,101 | 5,749,004 | 6,676.2 |
 | Test: agent | 339 | 356 | 1,590,744 | 1,390.1 |
 | Test: all three configurations | 971 | 771 | 3,985,919 | 4,009.2 |
+| Current dev: agent | 460 | 487 | 2,130,678 | 1,913.4 |
+| Current dev: all three configurations | 1,332 | 1,040 | 5,409,369 | 6,360.7 |
 
-The dev run used 4 workers; the test run used 4. Both stayed within the configured caps of 3,000 model calls and 9,000,000 tokens; no budget stop was recorded. The router reports no monetary cost, so `cost_usd` is null and the cost cap is recorded as unenforced. At 4 workers the dev all-configuration summed item time is about 1,669.0 s; at 4 workers the test all-configuration summed item time is about 1,002.3 s, if work were evenly packed.
+All three runs used 4 workers and stayed within the configured caps of 3,000 model calls and 9,000,000 tokens; no budget stop was recorded. The router reports no monetary cost, so `cost_usd` is null and the cost cap is recorded as unenforced. At 4 workers the C2 dev all-configuration summed item time is about 1,669.0 s; the test time is about 1,002.3 s; the current-model dev time is about 1,590.2 s, if work were evenly packed.
 
 ## What the first measurements actually measured
 

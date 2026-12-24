@@ -25,6 +25,7 @@ DEFAULT_OUTPUT = "results/summary.json"
 QUESTIONS_PATH = "evals/questions_dev.jsonl"
 TEST_QUESTIONS_PATH = "evals/questions_test.jsonl"
 TEST_RESULT_PATH = "results/eval_test_final.json"
+CURRENT_DEV_RESULT_PATH = "results/eval_dev_current_model.json"
 CONFIG_PATH = "configs/default.yaml"
 SNAPSHOT_PATH = "data/snapshot/SNAPSHOT.json"
 
@@ -1026,6 +1027,119 @@ def build_summary(repo_root: str | Path = REPO_ROOT) -> dict[str, Any]:
         ),
     }
 
+    current_dev_result = _load_json(root / CURRENT_DEV_RESULT_PATH)
+    current_dev_items = list(current_dev_result.get("items") or [])
+    current_dev_agent_items = [
+        item
+        for item in current_dev_items
+        if item.get("config") == "agent"
+    ]
+    current_dev_counts_raw = current_dev_result.get("counts")
+    current_dev_counts = (
+        current_dev_counts_raw
+        if isinstance(current_dev_counts_raw, Mapping)
+        else {}
+    )
+    current_dev_settings_raw = current_dev_result.get("settings")
+    current_dev_settings = (
+        current_dev_settings_raw
+        if isinstance(current_dev_settings_raw, Mapping)
+        else {}
+    )
+    current_dev_provenance_raw = current_dev_result.get("provenance")
+    current_dev_provenance = (
+        current_dev_provenance_raw
+        if isinstance(current_dev_provenance_raw, Mapping)
+        else {}
+    )
+    current_dev_configurations = {
+        config_label: summarize_items(
+            [
+                item
+                for item in current_dev_items
+                if item.get("config") == config_label
+            ],
+            refusal_statuses=refusal_statuses,
+        )
+        for config_label in CONFIGURATIONS
+    }
+    current_dev_scope = {
+        "split": "dev",
+        "n_questions": len(questions),
+        "n_categories": len(CATEGORY_ORDER),
+        "n_diseases": len(disease_slugs),
+        "repeats": current_dev_counts.get("repeats"),
+        "items_per_configuration": len(current_dev_agent_items),
+        "planned_items": current_dev_counts.get("planned_items"),
+        "completed_items": current_dev_counts.get("completed_items"),
+        "failed_items": current_dev_counts.get("failed_items"),
+        "skipped_items": current_dev_counts.get("skipped_items"),
+        "workers": current_dev_settings.get("workers"),
+        "cache_dir": current_dev_settings.get("cache_dir"),
+        "model": {
+            "provider": current_dev_provenance.get("provider"),
+            "configured": current_dev_provenance.get("configured_model"),
+            "resolved": (
+                current_dev_provenance.get("model")
+                or current_dev_provenance.get("model_version")
+            ),
+            "model_changed": current_dev_provenance.get("model_changed"),
+        },
+        "provenance": {
+            "git_commit": current_dev_provenance.get("git_commit"),
+            "config_hash": current_dev_provenance.get("config_hash"),
+            "question_set_hash": current_dev_provenance.get("question_set_hash"),
+        },
+    }
+    current_dev_section = {
+        "result_file": CURRENT_DEV_RESULT_PATH,
+        "scope": current_dev_scope,
+        "by_configuration": current_dev_configurations,
+        "agent_correctness_by_support": correctness_by_support(
+            current_dev_agent_items
+        ),
+        "usage": usage_summary(
+            current_dev_result, result_file=CURRENT_DEV_RESULT_PATH
+        ),
+    }
+    earlier_dev_agent = headline_configurations["agent"]
+    current_dev_agent = current_dev_configurations["agent"]
+    current_test_agent = test_configurations["agent"]
+    model_comparison = {
+        "definition": "Agent metrics for the earlier and current resolved models.",
+        "earlier_dev": {
+            "result_file": "results/eval_dev_c2.json",
+            "model": scope["model"]["resolved"],
+            "agent": earlier_dev_agent,
+            "by_configuration": headline_configurations,
+        },
+        "current_dev": {
+            "result_file": CURRENT_DEV_RESULT_PATH,
+            "model": current_dev_scope["model"]["resolved"],
+            "agent": current_dev_agent,
+            "by_configuration": current_dev_configurations,
+        },
+        "current_test": {
+            "result_file": TEST_RESULT_PATH,
+            "model": test_scope["model"]["resolved"],
+            "agent": current_test_agent,
+            "by_configuration": test_configurations,
+        },
+        "decomposition": {
+            "original_test_minus_earlier_dev": _metric_gap(
+                earlier_dev_agent,
+                current_test_agent,
+            ),
+            "model_version_current_dev_minus_earlier_dev": _metric_gap(
+                earlier_dev_agent,
+                current_dev_agent,
+            ),
+            "split_current_test_minus_current_dev": _metric_gap(
+                current_dev_agent,
+                current_test_agent,
+            ),
+        },
+    }
     leakage_revisions: dict[str, dict[str, Any]] = {}
     for label in ("A", "B", "B2", "C", "C2"):
         agent_items = revision_items[label]
@@ -1064,6 +1178,8 @@ def build_summary(repo_root: str | Path = REPO_ROOT) -> dict[str, Any]:
         "headline": headline,
         "dev_test_gap": dev_test_gap,
         "test": test_section,
+        "current_dev": current_dev_section,
+        "model_comparison": model_comparison,
         "hand_checks": HAND_CHECKS,
         "leakage_excluded": leakage_excluded,
         "service": SERVICE_DETAILS,

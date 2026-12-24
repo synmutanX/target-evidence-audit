@@ -73,7 +73,18 @@ The unhelpful-prompt control shows higher evidence support ({{headline.by_config
 
 The agent's test-minus-dev gap is {{dev_test_gap.agent.correctness|pp}} percentage points correctness, {{dev_test_gap.agent.claim_coverage|pp}} points claim coverage and {{dev_test_gap.agent.evidence_support|pp}} points evidence support. No design-evaluate-improve search was run ({{dev_test_gap.search_configurations_evaluated}} configurations evaluated), so this gap is not a search-fitting effect; it is reported as observed.
 
-The configured alias was `cheap` for both splits, but the router resolved it to `{{scope.model.resolved}}` for dev and `{{test.scope.model.resolved}}` for test; the gap therefore includes model-version variation and is not a clean split-only comparison.
+The configured alias was `cheap` for both splits, but the router resolved it to `{{scope.model.resolved}}` for dev and `{{test.scope.model.resolved}}` for test; the gap therefore includes model-version variation and is not a clean split-only comparison. The model-matched dev rerun below separates model-version variation from the split difference.
+
+### Model-version check
+
+| Evaluation | Model | Correctness | Claim coverage | Evidence support |
+|---|---|---:|---:|---:|
+| Dev, earlier model | `{{model_comparison.earlier_dev.model}}` | {{model_comparison.earlier_dev.agent.correct}}/{{model_comparison.earlier_dev.agent.n_items}} ({{model_comparison.earlier_dev.agent.correctness|pct}}) | {{model_comparison.earlier_dev.agent.claim_coverage|pct}} | {{model_comparison.earlier_dev.agent.evidence_support|pct}} |
+| Dev, current model | `{{model_comparison.current_dev.model}}` | {{model_comparison.current_dev.agent.correct}}/{{model_comparison.current_dev.agent.n_items}} ({{model_comparison.current_dev.agent.correctness|pct}}) | {{model_comparison.current_dev.agent.claim_coverage|pct}} | {{model_comparison.current_dev.agent.evidence_support|pct}} |
+| Test, current model | `{{model_comparison.current_test.model}}` | {{model_comparison.current_test.agent.correct}}/{{model_comparison.current_test.agent.n_items}} ({{model_comparison.current_test.agent.correctness|pct}}) | {{model_comparison.current_test.agent.claim_coverage|pct}} | {{model_comparison.current_test.agent.evidence_support|pct}} |
+
+The fourth cell, test with the earlier model, was not run. The original test-minus-dev gap decomposes into a model-version part (dev current minus dev earlier) and a split part (test current minus dev current): correctness {{model_comparison.decomposition.model_version_current_dev_minus_earlier_dev.correctness|pp}} plus {{model_comparison.decomposition.split_current_test_minus_current_dev.correctness|pp}} percentage points, coverage {{model_comparison.decomposition.model_version_current_dev_minus_earlier_dev.claim_coverage|pp}} plus {{model_comparison.decomposition.split_current_test_minus_current_dev.claim_coverage|pp}} points, and evidence support {{model_comparison.decomposition.model_version_current_dev_minus_earlier_dev.evidence_support|pp}} plus {{model_comparison.decomposition.split_current_test_minus_current_dev.evidence_support|pp}} points. The same decomposition sums to the original gap in the table above.
+The current-model dev rerun completed {{current_dev.scope.completed_items}}/{{current_dev.scope.planned_items}} items: all {{current_dev.by_configuration.agent.n_items}} agent items completed, while {{current_dev.scope.failed_items}} control calls failed on invalid tool-argument JSON and are counted as wrong. The model comparison above uses the complete agent cells.
 
 ### Dev by category and controls
 
@@ -126,8 +137,9 @@ Across the {{scope.repeats}} dev repeats, agent correctness was {{headline.agent
 
 ### Cost and latency
 
-The dev usage below is from C2, a re-audit of stored C answers with no new
-model calls; the test usage is from the single test run. Both report:
+The C2 dev usage below is a re-audit of stored C answers with no new model
+calls; the test usage is from the single test run; the current-model dev
+usage is from the model-matched rerun. The rows report:
 
 | Scope | LLM calls | Tool calls | Total tokens | Summed per-item wall clock (s) |
 |---|---:|---:|---:|---:|
@@ -135,8 +147,10 @@ model calls; the test usage is from the single test run. Both report:
 | All three configurations | {{headline.usage.all_configurations.llm_calls|int}} | {{headline.usage.all_configurations.tool_calls|int}} | {{headline.usage.all_configurations.total_tokens|int}} | {{headline.usage.all_configurations.wall_clock_seconds|float1}} |
 | Test: agent | {{test.usage.agent.llm_calls|int}} | {{test.usage.agent.tool_calls|int}} | {{test.usage.agent.total_tokens|int}} | {{test.usage.agent.wall_clock_seconds|float1}} |
 | Test: all three configurations | {{test.usage.all_configurations.llm_calls|int}} | {{test.usage.all_configurations.tool_calls|int}} | {{test.usage.all_configurations.total_tokens|int}} | {{test.usage.all_configurations.wall_clock_seconds|float1}} |
+| Current dev: agent | {{current_dev.usage.agent.llm_calls|int}} | {{current_dev.usage.agent.tool_calls|int}} | {{current_dev.usage.agent.total_tokens|int}} | {{current_dev.usage.agent.wall_clock_seconds|float1}} |
+| Current dev: all three configurations | {{current_dev.usage.all_configurations.llm_calls|int}} | {{current_dev.usage.all_configurations.tool_calls|int}} | {{current_dev.usage.all_configurations.total_tokens|int}} | {{current_dev.usage.all_configurations.wall_clock_seconds|float1}} |
 
-The dev run used {{headline.usage.workers|int}} workers; the test run used {{test.usage.workers|int}}. Both stayed within the configured caps of {{headline.usage.budget.max_model_calls_per_run|int}} model calls and {{headline.usage.budget.max_tokens_per_run|int}} tokens; no budget stop was recorded. The router reports no monetary cost, so `cost_usd` is null and the cost cap is recorded as unenforced. At {{headline.usage.workers|int}} workers the dev all-configuration summed item time is about {{headline.usage.all_configurations.wall_clock_seconds_at_workers|float1}} s; at {{test.usage.workers|int}} workers the test all-configuration summed item time is about {{test.usage.all_configurations.wall_clock_seconds_at_workers|float1}} s, if work were evenly packed.
+All three runs used {{headline.usage.workers|int}} workers and stayed within the configured caps of {{headline.usage.budget.max_model_calls_per_run|int}} model calls and {{headline.usage.budget.max_tokens_per_run|int}} tokens; no budget stop was recorded. The router reports no monetary cost, so `cost_usd` is null and the cost cap is recorded as unenforced. At {{headline.usage.workers|int}} workers the C2 dev all-configuration summed item time is about {{headline.usage.all_configurations.wall_clock_seconds_at_workers|float1}} s; the test time is about {{test.usage.all_configurations.wall_clock_seconds_at_workers|float1}} s; the current-model dev time is about {{current_dev.usage.all_configurations.wall_clock_seconds_at_workers|float1}} s, if work were evenly packed.
 
 ## What the first measurements actually measured
 
