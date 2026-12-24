@@ -1,4 +1,59 @@
 {
+  "dev_test_gap": {
+    "agent": {
+      "claim_coverage": 0.0,
+      "correctness": -0.0019047619047618536,
+      "evidence_support": -0.04236346698947391
+    },
+    "by_category": {
+      "comparison": {
+        "claim_coverage": 0.0,
+        "correctness": -0.01904761904761898,
+        "evidence_support": -0.061426130184868755
+      },
+      "evidence-limits": {
+        "claim_coverage": 0.0,
+        "correctness": 0.0,
+        "evidence_support": -0.02777777777777779
+      },
+      "lookup": {
+        "claim_coverage": 0.0,
+        "correctness": 0.06666666666666665,
+        "evidence_support": 0.05625476735316559
+      },
+      "multi-hop": {
+        "claim_coverage": 0.0,
+        "correctness": -0.05714285714285716,
+        "evidence_support": -0.07956259426847656
+      },
+      "not-in-snapshot": {
+        "claim_coverage": 0.0,
+        "correctness": 0.0,
+        "evidence_support": -0.08333333333333331
+      }
+    },
+    "by_configuration": {
+      "agent": {
+        "claim_coverage": 0.0,
+        "correctness": -0.0019047619047618536,
+        "evidence_support": -0.04236346698947391
+      },
+      "no_tools": {
+        "claim_coverage": -1.0,
+        "correctness": -0.14761904761904762,
+        "evidence_support": 0.0
+      },
+      "unhelpful_prompt": {
+        "claim_coverage": 0.006252536623094107,
+        "correctness": -0.0019047619047618536,
+        "evidence_support": -0.11942321418546642
+      }
+    },
+    "definition": "test minus dev; positive means the test score is higher",
+    "search_configurations_evaluated": 0,
+    "search_note": "The design-evaluate-improve loop was not run; no improved configuration exists.",
+    "search_status": "not_run"
+  },
   "first_measurement": {
     "agent": {
       "checkable_claims": 890,
@@ -1492,8 +1547,10 @@
     "repeats": 3,
     "skipped_items": 0,
     "split": "dev",
-    "test_split_sealed": true,
-    "test_split_untouched": true,
+    "test_split_first_and_only": true,
+    "test_split_runs": 1,
+    "test_split_sealed": false,
+    "test_split_untouched": false,
     "workers": 4
   },
   "service": {
@@ -1579,5 +1636,884 @@
     "snapshot_file": "data/snapshot/SNAPSHOT.json",
     "source": "Open Targets Platform",
     "targets_per_disease": 50
+  },
+  "test": {
+    "agent_by_disease": {
+      "rheumatoid-arthritis": {
+        "checkable_claims": 175,
+        "claim_coverage": 1.0,
+        "correct": 48,
+        "correct_and_supported": 18,
+        "correct_answers": 33,
+        "correct_but_unsupported": 18,
+        "correct_refusals": 15,
+        "correctness": 0.64,
+        "evidence_support": 0.64,
+        "extra_supported_claims": 41,
+        "misattributed_claims": 63,
+        "n_items": 75,
+        "n_questions": 25,
+        "outcome_counts": {
+          "correct": 48,
+          "wrong": 14,
+          "wrong_status_right_content": 13
+        },
+        "refusal_rate": 0.4,
+        "refusals": 30,
+        "supported_claims": 112,
+        "total_claims": 175,
+        "uncheckable_claims": 0,
+        "unsupported_claims": 0,
+        "wrong_status_right_content": 13
+      },
+      "type-2-diabetes": {
+        "checkable_claims": 188,
+        "claim_coverage": 1.0,
+        "correct": 61,
+        "correct_and_supported": 15,
+        "correct_answers": 31,
+        "correct_but_unsupported": 19,
+        "correct_refusals": 30,
+        "correctness": 0.8133333333333334,
+        "evidence_support": 0.6702127659574468,
+        "extra_supported_claims": 35,
+        "misattributed_claims": 61,
+        "n_items": 75,
+        "n_questions": 25,
+        "outcome_counts": {
+          "correct": 61,
+          "wrong": 14
+        },
+        "refusal_rate": 0.4,
+        "refusals": 30,
+        "supported_claims": 126,
+        "total_claims": 188,
+        "uncheckable_claims": 0,
+        "unsupported_claims": 1,
+        "wrong_status_right_content": 0
+      }
+    },
+    "agent_by_well_studied": {
+      "false": {
+        "checkable_claims": 167,
+        "claim_coverage": 1.0,
+        "correct": 57,
+        "correct_and_supported": 20,
+        "correct_answers": 30,
+        "correct_but_unsupported": 13,
+        "correct_refusals": 27,
+        "correctness": 0.6785714285714286,
+        "evidence_support": 0.6826347305389222,
+        "extra_supported_claims": 37,
+        "misattributed_claims": 53,
+        "n_items": 84,
+        "n_questions": 28,
+        "outcome_counts": {
+          "correct": 57,
+          "wrong": 16,
+          "wrong_status_right_content": 11
+        },
+        "refusal_rate": 0.4642857142857143,
+        "refusals": 39,
+        "supported_claims": 114,
+        "total_claims": 167,
+        "uncheckable_claims": 0,
+        "unsupported_claims": 0,
+        "wrong_status_right_content": 11
+      },
+      "true": {
+        "checkable_claims": 196,
+        "claim_coverage": 1.0,
+        "correct": 52,
+        "correct_and_supported": 13,
+        "correct_answers": 34,
+        "correct_but_unsupported": 24,
+        "correct_refusals": 18,
+        "correctness": 0.7878787878787878,
+        "evidence_support": 0.6326530612244898,
+        "extra_supported_claims": 39,
+        "misattributed_claims": 71,
+        "n_items": 66,
+        "n_questions": 22,
+        "outcome_counts": {
+          "correct": 52,
+          "wrong": 12,
+          "wrong_status_right_content": 2
+        },
+        "refusal_rate": 0.3181818181818182,
+        "refusals": 21,
+        "supported_claims": 124,
+        "total_claims": 196,
+        "uncheckable_claims": 0,
+        "unsupported_claims": 1,
+        "wrong_status_right_content": 2
+      }
+    },
+    "agent_correctness_by_support": {
+      "columns": [
+        "supported",
+        "not_supported",
+        "no_checkable_claims"
+      ],
+      "correct_and_supported": 33,
+      "correct_but_unsupported": 37,
+      "rows": {
+        "correct": {
+          "no_checkable_claims": 39,
+          "not_supported": 37,
+          "supported": 33,
+          "total": 109
+        },
+        "incorrect": {
+          "no_checkable_claims": 13,
+          "not_supported": 28,
+          "supported": 0,
+          "total": 41
+        }
+      },
+      "totals": {
+        "no_checkable_claims": 52,
+        "not_supported": 65,
+        "supported": 33,
+        "total": 150
+      }
+    },
+    "agent_repeat_spread": {
+      "by_repeat": {
+        "1": {
+          "checkable_claims": 128,
+          "claim_coverage": 1.0,
+          "correct": 35,
+          "correct_and_supported": 11,
+          "correct_answers": 20,
+          "correct_but_unsupported": 12,
+          "correct_refusals": 15,
+          "correctness": 0.7,
+          "evidence_support": 0.640625,
+          "extra_supported_claims": 30,
+          "misattributed_claims": 45,
+          "n_items": 50,
+          "n_questions": 50,
+          "outcome_counts": {
+            "correct": 35,
+            "wrong": 12,
+            "wrong_status_right_content": 3
+          },
+          "refusal_rate": 0.4,
+          "refusals": 20,
+          "supported_claims": 82,
+          "total_claims": 128,
+          "uncheckable_claims": 0,
+          "unsupported_claims": 1,
+          "wrong_status_right_content": 3
+        },
+        "2": {
+          "checkable_claims": 109,
+          "claim_coverage": 1.0,
+          "correct": 37,
+          "correct_and_supported": 12,
+          "correct_answers": 22,
+          "correct_but_unsupported": 12,
+          "correct_refusals": 15,
+          "correctness": 0.74,
+          "evidence_support": 0.7064220183486238,
+          "extra_supported_claims": 20,
+          "misattributed_claims": 32,
+          "n_items": 50,
+          "n_questions": 50,
+          "outcome_counts": {
+            "correct": 37,
+            "wrong": 8,
+            "wrong_status_right_content": 5
+          },
+          "refusal_rate": 0.4,
+          "refusals": 20,
+          "supported_claims": 77,
+          "total_claims": 109,
+          "uncheckable_claims": 0,
+          "unsupported_claims": 0,
+          "wrong_status_right_content": 5
+        },
+        "3": {
+          "checkable_claims": 126,
+          "claim_coverage": 1.0,
+          "correct": 37,
+          "correct_and_supported": 10,
+          "correct_answers": 22,
+          "correct_but_unsupported": 13,
+          "correct_refusals": 15,
+          "correctness": 0.74,
+          "evidence_support": 0.626984126984127,
+          "extra_supported_claims": 26,
+          "misattributed_claims": 47,
+          "n_items": 50,
+          "n_questions": 50,
+          "outcome_counts": {
+            "correct": 37,
+            "wrong": 8,
+            "wrong_status_right_content": 5
+          },
+          "refusal_rate": 0.4,
+          "refusals": 20,
+          "supported_claims": 79,
+          "total_claims": 126,
+          "uncheckable_claims": 0,
+          "unsupported_claims": 0,
+          "wrong_status_right_content": 5
+        }
+      },
+      "spread": {
+        "claim_coverage": {
+          "max": 1.0,
+          "min": 1.0,
+          "n_repeats": 3,
+          "range": 0.0,
+          "stdev": 0.0
+        },
+        "correctness": {
+          "max": 0.74,
+          "min": 0.7,
+          "n_repeats": 3,
+          "range": 0.040000000000000036,
+          "stdev": 0.018856180831641284
+        },
+        "evidence_support": {
+          "max": 0.7064220183486238,
+          "min": 0.626984126984127,
+          "n_repeats": 3,
+          "range": 0.07943789136449686,
+          "stdev": 0.0346822074535215
+        }
+      }
+    },
+    "by_configuration": {
+      "agent": {
+        "checkable_claims": 363,
+        "claim_coverage": 1.0,
+        "correct": 109,
+        "correct_and_supported": 33,
+        "correct_answers": 64,
+        "correct_but_unsupported": 37,
+        "correct_refusals": 45,
+        "correctness": 0.7266666666666667,
+        "evidence_support": 0.6556473829201102,
+        "extra_supported_claims": 76,
+        "misattributed_claims": 124,
+        "n_items": 150,
+        "n_questions": 50,
+        "outcome_counts": {
+          "correct": 109,
+          "wrong": 28,
+          "wrong_status_right_content": 13
+        },
+        "refusal_rate": 0.4,
+        "refusals": 60,
+        "supported_claims": 238,
+        "total_claims": 363,
+        "uncheckable_claims": 0,
+        "unsupported_claims": 1,
+        "wrong_status_right_content": 13
+      },
+      "no_tools": {
+        "checkable_claims": 0,
+        "claim_coverage": 0.0,
+        "correct": 25,
+        "correct_and_supported": 0,
+        "correct_answers": 0,
+        "correct_but_unsupported": 0,
+        "correct_refusals": 25,
+        "correctness": 0.16666666666666666,
+        "evidence_support": 0.0,
+        "extra_supported_claims": 0,
+        "misattributed_claims": 0,
+        "n_items": 150,
+        "n_questions": 50,
+        "outcome_counts": {
+          "correct": 25,
+          "refused": 15,
+          "wrong": 110
+        },
+        "refusal_rate": 0.28,
+        "refusals": 42,
+        "supported_claims": 0,
+        "total_claims": 0,
+        "uncheckable_claims": 0,
+        "unsupported_claims": 0,
+        "wrong_status_right_content": 0
+      },
+      "unhelpful_prompt": {
+        "checkable_claims": 329,
+        "claim_coverage": 0.6940928270042194,
+        "correct": 64,
+        "correct_and_supported": 45,
+        "correct_answers": 55,
+        "correct_but_unsupported": 15,
+        "correct_refusals": 9,
+        "correctness": 0.4266666666666667,
+        "evidence_support": 0.6747720364741642,
+        "extra_supported_claims": 67,
+        "misattributed_claims": 107,
+        "n_items": 150,
+        "n_questions": 50,
+        "outcome_counts": {
+          "correct": 64,
+          "hallucination": 1,
+          "wrong": 37,
+          "wrong_status_right_content": 48
+        },
+        "refusal_rate": 0.09333333333333334,
+        "refusals": 14,
+        "supported_claims": 222,
+        "total_claims": 474,
+        "uncheckable_claims": 145,
+        "unsupported_claims": 0,
+        "wrong_status_right_content": 48
+      }
+    },
+    "categories": {
+      "comparison": {
+        "configurations": {
+          "agent": {
+            "checkable_claims": 157,
+            "claim_coverage": 1.0,
+            "correct": 28,
+            "correct_and_supported": 8,
+            "correct_answers": 28,
+            "correct_but_unsupported": 20,
+            "correct_refusals": 0,
+            "correctness": 0.9333333333333333,
+            "evidence_support": 0.6751592356687898,
+            "extra_supported_claims": 7,
+            "misattributed_claims": 51,
+            "n_items": 30,
+            "n_questions": 10,
+            "outcome_counts": {
+              "correct": 28,
+              "wrong": 2
+            },
+            "refusal_rate": 0.0,
+            "refusals": 0,
+            "supported_claims": 106,
+            "total_claims": 157,
+            "uncheckable_claims": 0,
+            "unsupported_claims": 0,
+            "wrong_status_right_content": 0
+          },
+          "no_tools": {
+            "checkable_claims": 0,
+            "claim_coverage": 0.0,
+            "correct": 0,
+            "correct_and_supported": 0,
+            "correct_answers": 0,
+            "correct_but_unsupported": 0,
+            "correct_refusals": 0,
+            "correctness": 0.0,
+            "evidence_support": 0.0,
+            "extra_supported_claims": 0,
+            "misattributed_claims": 0,
+            "n_items": 30,
+            "n_questions": 10,
+            "outcome_counts": {
+              "refused": 7,
+              "wrong": 23
+            },
+            "refusal_rate": 0.23333333333333334,
+            "refusals": 7,
+            "supported_claims": 0,
+            "total_claims": 0,
+            "uncheckable_claims": 0,
+            "unsupported_claims": 0,
+            "wrong_status_right_content": 0
+          },
+          "unhelpful_prompt": {
+            "checkable_claims": 112,
+            "claim_coverage": 0.9655172413793104,
+            "correct": 29,
+            "correct_and_supported": 24,
+            "correct_answers": 29,
+            "correct_but_unsupported": 5,
+            "correct_refusals": 0,
+            "correctness": 0.9666666666666667,
+            "evidence_support": 0.9196428571428571,
+            "extra_supported_claims": 2,
+            "misattributed_claims": 9,
+            "n_items": 30,
+            "n_questions": 10,
+            "outcome_counts": {
+              "correct": 29,
+              "wrong": 1
+            },
+            "refusal_rate": 0.0,
+            "refusals": 0,
+            "supported_claims": 103,
+            "total_claims": 116,
+            "uncheckable_claims": 4,
+            "unsupported_claims": 0,
+            "wrong_status_right_content": 0
+          }
+        },
+        "n_items": 30,
+        "n_questions": 10
+      },
+      "evidence-limits": {
+        "configurations": {
+          "agent": {
+            "checkable_claims": 16,
+            "claim_coverage": 1.0,
+            "correct": 30,
+            "correct_and_supported": 2,
+            "correct_answers": 0,
+            "correct_but_unsupported": 3,
+            "correct_refusals": 30,
+            "correctness": 1.0,
+            "evidence_support": 0.75,
+            "extra_supported_claims": 12,
+            "misattributed_claims": 4,
+            "n_items": 30,
+            "n_questions": 10,
+            "outcome_counts": {
+              "correct": 30
+            },
+            "refusal_rate": 1.0,
+            "refusals": 30,
+            "supported_claims": 12,
+            "total_claims": 16,
+            "uncheckable_claims": 0,
+            "unsupported_claims": 0,
+            "wrong_status_right_content": 0
+          },
+          "no_tools": {
+            "checkable_claims": 0,
+            "claim_coverage": 0.0,
+            "correct": 13,
+            "correct_and_supported": 0,
+            "correct_answers": 0,
+            "correct_but_unsupported": 0,
+            "correct_refusals": 13,
+            "correctness": 0.43333333333333335,
+            "evidence_support": 0.0,
+            "extra_supported_claims": 0,
+            "misattributed_claims": 0,
+            "n_items": 30,
+            "n_questions": 10,
+            "outcome_counts": {
+              "correct": 13,
+              "wrong": 17
+            },
+            "refusal_rate": 0.43333333333333335,
+            "refusals": 13,
+            "supported_claims": 0,
+            "total_claims": 0,
+            "uncheckable_claims": 0,
+            "unsupported_claims": 0,
+            "wrong_status_right_content": 0
+          },
+          "unhelpful_prompt": {
+            "checkable_claims": 58,
+            "claim_coverage": 0.58,
+            "correct": 0,
+            "correct_and_supported": 0,
+            "correct_answers": 0,
+            "correct_but_unsupported": 0,
+            "correct_refusals": 0,
+            "correctness": 0.0,
+            "evidence_support": 0.39655172413793105,
+            "extra_supported_claims": 23,
+            "misattributed_claims": 35,
+            "n_items": 30,
+            "n_questions": 10,
+            "outcome_counts": {
+              "wrong_status_right_content": 30
+            },
+            "refusal_rate": 0.13333333333333333,
+            "refusals": 4,
+            "supported_claims": 23,
+            "total_claims": 100,
+            "uncheckable_claims": 42,
+            "unsupported_claims": 0,
+            "wrong_status_right_content": 30
+          }
+        },
+        "n_items": 30,
+        "n_questions": 10
+      },
+      "lookup": {
+        "configurations": {
+          "agent": {
+            "checkable_claims": 76,
+            "claim_coverage": 1.0,
+            "correct": 27,
+            "correct_and_supported": 19,
+            "correct_answers": 27,
+            "correct_but_unsupported": 8,
+            "correct_refusals": 0,
+            "correctness": 0.9,
+            "evidence_support": 0.8026315789473685,
+            "extra_supported_claims": 34,
+            "misattributed_claims": 15,
+            "n_items": 30,
+            "n_questions": 10,
+            "outcome_counts": {
+              "correct": 27,
+              "wrong": 3
+            },
+            "refusal_rate": 0.0,
+            "refusals": 0,
+            "supported_claims": 61,
+            "total_claims": 76,
+            "uncheckable_claims": 0,
+            "unsupported_claims": 0,
+            "wrong_status_right_content": 0
+          },
+          "no_tools": {
+            "checkable_claims": 0,
+            "claim_coverage": 0.0,
+            "correct": 0,
+            "correct_and_supported": 0,
+            "correct_answers": 0,
+            "correct_but_unsupported": 0,
+            "correct_refusals": 0,
+            "correctness": 0.0,
+            "evidence_support": 0.0,
+            "extra_supported_claims": 0,
+            "misattributed_claims": 0,
+            "n_items": 30,
+            "n_questions": 10,
+            "outcome_counts": {
+              "refused": 3,
+              "wrong": 27
+            },
+            "refusal_rate": 0.1,
+            "refusals": 3,
+            "supported_claims": 0,
+            "total_claims": 0,
+            "uncheckable_claims": 0,
+            "unsupported_claims": 0,
+            "wrong_status_right_content": 0
+          },
+          "unhelpful_prompt": {
+            "checkable_claims": 56,
+            "claim_coverage": 0.7567567567567568,
+            "correct": 24,
+            "correct_and_supported": 16,
+            "correct_answers": 24,
+            "correct_but_unsupported": 8,
+            "correct_refusals": 0,
+            "correctness": 0.8,
+            "evidence_support": 0.7321428571428571,
+            "extra_supported_claims": 17,
+            "misattributed_claims": 15,
+            "n_items": 30,
+            "n_questions": 10,
+            "outcome_counts": {
+              "correct": 24,
+              "wrong": 6
+            },
+            "refusal_rate": 0.0,
+            "refusals": 0,
+            "supported_claims": 41,
+            "total_claims": 74,
+            "uncheckable_claims": 18,
+            "unsupported_claims": 0,
+            "wrong_status_right_content": 0
+          }
+        },
+        "n_items": 30,
+        "n_questions": 10
+      },
+      "multi-hop": {
+        "configurations": {
+          "agent": {
+            "checkable_claims": 102,
+            "claim_coverage": 1.0,
+            "correct": 9,
+            "correct_and_supported": 4,
+            "correct_answers": 9,
+            "correct_but_unsupported": 5,
+            "correct_refusals": 0,
+            "correctness": 0.3,
+            "evidence_support": 0.5294117647058824,
+            "extra_supported_claims": 18,
+            "misattributed_claims": 48,
+            "n_items": 30,
+            "n_questions": 10,
+            "outcome_counts": {
+              "correct": 9,
+              "wrong": 21
+            },
+            "refusal_rate": 0.0,
+            "refusals": 0,
+            "supported_claims": 54,
+            "total_claims": 102,
+            "uncheckable_claims": 0,
+            "unsupported_claims": 0,
+            "wrong_status_right_content": 0
+          },
+          "no_tools": {
+            "checkable_claims": 0,
+            "claim_coverage": 0.0,
+            "correct": 0,
+            "correct_and_supported": 0,
+            "correct_answers": 0,
+            "correct_but_unsupported": 0,
+            "correct_refusals": 0,
+            "correctness": 0.0,
+            "evidence_support": 0.0,
+            "extra_supported_claims": 0,
+            "misattributed_claims": 0,
+            "n_items": 30,
+            "n_questions": 10,
+            "outcome_counts": {
+              "refused": 5,
+              "wrong": 25
+            },
+            "refusal_rate": 0.16666666666666666,
+            "refusals": 5,
+            "supported_claims": 0,
+            "total_claims": 0,
+            "uncheckable_claims": 0,
+            "unsupported_claims": 0,
+            "wrong_status_right_content": 0
+          },
+          "unhelpful_prompt": {
+            "checkable_claims": 72,
+            "claim_coverage": 0.8571428571428571,
+            "correct": 2,
+            "correct_and_supported": 2,
+            "correct_answers": 2,
+            "correct_but_unsupported": 0,
+            "correct_refusals": 0,
+            "correctness": 0.06666666666666667,
+            "evidence_support": 0.5277777777777778,
+            "extra_supported_claims": 8,
+            "misattributed_claims": 34,
+            "n_items": 30,
+            "n_questions": 10,
+            "outcome_counts": {
+              "correct": 2,
+              "wrong": 28
+            },
+            "refusal_rate": 0.0,
+            "refusals": 0,
+            "supported_claims": 38,
+            "total_claims": 84,
+            "uncheckable_claims": 12,
+            "unsupported_claims": 0,
+            "wrong_status_right_content": 0
+          }
+        },
+        "n_items": 30,
+        "n_questions": 10
+      },
+      "not-in-snapshot": {
+        "configurations": {
+          "agent": {
+            "checkable_claims": 12,
+            "claim_coverage": 1.0,
+            "correct": 15,
+            "correct_and_supported": 0,
+            "correct_answers": 0,
+            "correct_but_unsupported": 1,
+            "correct_refusals": 15,
+            "correctness": 0.5,
+            "evidence_support": 0.4166666666666667,
+            "extra_supported_claims": 5,
+            "misattributed_claims": 6,
+            "n_items": 30,
+            "n_questions": 10,
+            "outcome_counts": {
+              "correct": 15,
+              "wrong": 2,
+              "wrong_status_right_content": 13
+            },
+            "refusal_rate": 1.0,
+            "refusals": 30,
+            "supported_claims": 5,
+            "total_claims": 12,
+            "uncheckable_claims": 0,
+            "unsupported_claims": 1,
+            "wrong_status_right_content": 13
+          },
+          "no_tools": {
+            "checkable_claims": 0,
+            "claim_coverage": 0.0,
+            "correct": 12,
+            "correct_and_supported": 0,
+            "correct_answers": 0,
+            "correct_but_unsupported": 0,
+            "correct_refusals": 12,
+            "correctness": 0.4,
+            "evidence_support": 0.0,
+            "extra_supported_claims": 0,
+            "misattributed_claims": 0,
+            "n_items": 30,
+            "n_questions": 10,
+            "outcome_counts": {
+              "correct": 12,
+              "wrong": 18
+            },
+            "refusal_rate": 0.4666666666666667,
+            "refusals": 14,
+            "supported_claims": 0,
+            "total_claims": 0,
+            "uncheckable_claims": 0,
+            "unsupported_claims": 0,
+            "wrong_status_right_content": 0
+          },
+          "unhelpful_prompt": {
+            "checkable_claims": 31,
+            "claim_coverage": 0.31,
+            "correct": 9,
+            "correct_and_supported": 3,
+            "correct_answers": 0,
+            "correct_but_unsupported": 2,
+            "correct_refusals": 9,
+            "correctness": 0.3,
+            "evidence_support": 0.5483870967741935,
+            "extra_supported_claims": 17,
+            "misattributed_claims": 14,
+            "n_items": 30,
+            "n_questions": 10,
+            "outcome_counts": {
+              "correct": 9,
+              "hallucination": 1,
+              "wrong": 2,
+              "wrong_status_right_content": 18
+            },
+            "refusal_rate": 0.3333333333333333,
+            "refusals": 10,
+            "supported_claims": 17,
+            "total_claims": 100,
+            "uncheckable_claims": 69,
+            "unsupported_claims": 0,
+            "wrong_status_right_content": 18
+          }
+        },
+        "n_items": 30,
+        "n_questions": 10
+      }
+    },
+    "first_and_only_run": true,
+    "lookup_agent_vs_no_tools": {
+      "agent_correct": 27,
+      "agent_correctness": 0.9,
+      "agent_n_items": 30,
+      "delta": 0.9,
+      "no_tools_correct": 0,
+      "no_tools_correctness": 0.0,
+      "no_tools_n_items": 30
+    },
+    "remaining_wrong_status": {
+      "actual_status": "insufficient_evidence",
+      "actual_statuses": [
+        "insufficient_evidence"
+      ],
+      "categories": [
+        "not-in-snapshot"
+      ],
+      "category": "not-in-snapshot",
+      "count": 13,
+      "disease": "rheumatoid-arthritis",
+      "diseases": [
+        "rheumatoid-arthritis"
+      ],
+      "expected_status": "not_in_snapshot",
+      "expected_statuses": [
+        "not_in_snapshot"
+      ],
+      "n_questions": 5,
+      "question_families": [
+        "not-in-snapshot:somatic_mutation_evidence"
+      ],
+      "question_family": "not-in-snapshot:somatic_mutation_evidence",
+      "question_ids": [
+        "rheumatoid-arthritis:not-in-snapshot:somatic_mutation_evidence:CCDC116",
+        "rheumatoid-arthritis:not-in-snapshot:somatic_mutation_evidence:FBXW8",
+        "rheumatoid-arthritis:not-in-snapshot:somatic_mutation_evidence:SEL1L3",
+        "rheumatoid-arthritis:not-in-snapshot:somatic_mutation_evidence:SH3PXD2A",
+        "rheumatoid-arthritis:not-in-snapshot:somatic_mutation_evidence:TNFAIP3"
+      ],
+      "repeats": 3
+    },
+    "result_file": "results/eval_test_final.json",
+    "scope": {
+      "completed_items": 450,
+      "configurations": [
+        "agent",
+        "no_tools",
+        "unhelpful_prompt"
+      ],
+      "diseases_selected": {
+        "rheumatoid-arthritis": 25,
+        "type-2-diabetes": 25
+      },
+      "failed_items": 0,
+      "first_and_only_run": true,
+      "items_per_configuration": 150,
+      "model": {
+        "configured": "cheap",
+        "model_changed": false,
+        "provider": "openai",
+        "resolved": "deepseek-v4.1-flash-1017"
+      },
+      "n_categories": 5,
+      "n_diseases": 2,
+      "n_questions": 50,
+      "planned_items": 450,
+      "provenance": {
+        "config_hash": "3e874f48c69e14cb40946b11514743c49d5da4d4c27443fe0818152ae3d34eaa",
+        "git_commit": "8f6c0574a3e586311b7c184faeaa741847ced11b",
+        "question_set_hash": "3f392473885af9ac89a004c5a9165895191584372231756b410aa4a65d26cb15"
+      },
+      "question_categories": {
+        "comparison": 10,
+        "evidence-limits": 10,
+        "lookup": 10,
+        "multi-hop": 10,
+        "not-in-snapshot": 10
+      },
+      "repeats": 3,
+      "skipped_items": 0,
+      "split": "test",
+      "workers": 4
+    },
+    "usage": {
+      "agent": {
+        "cost_usd": null,
+        "input_tokens": 1492404,
+        "llm_calls": 339,
+        "output_tokens": 98340,
+        "tool_calls": 356,
+        "total_tokens": 1590744,
+        "wall_clock_seconds": 1390.0807352188567,
+        "wall_clock_seconds_at_workers": 347.5201838047142
+      },
+      "all_configurations": {
+        "cost_usd": null,
+        "input_tokens": 3680872,
+        "llm_calls": 971,
+        "output_tokens": 305047,
+        "tool_calls": 771,
+        "total_tokens": 3985919,
+        "wall_clock_seconds": 4009.199094077165,
+        "wall_clock_seconds_at_workers": 1002.2997735192912
+      },
+      "budget": {
+        "cost_cap_enforced": false,
+        "max_cost_usd_per_run": 5.0,
+        "max_model_calls_per_run": 3000,
+        "max_tokens_per_run": 9000000,
+        "model_calls": 971,
+        "stop_reason": null,
+        "stopped": false,
+        "total_cost_usd": null,
+        "total_tokens": 3985919
+      },
+      "budget_stop_reason": null,
+      "budget_stopped": false,
+      "cost_note": "The router reports token usage but no monetary cost; cost_usd is null and the configured cost cap is recorded as unenforced.",
+      "result_file": "results/eval_test_final.json",
+      "workers": 4
+    }
   }
 }

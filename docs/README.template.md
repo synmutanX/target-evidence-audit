@@ -41,11 +41,17 @@ answers between runs and make the audit meaningless. Questions, scoring and
 the audit are code over that snapshot; there is no LLM judge in the scoring or
 auditing path.
 
-## Headline dev results
+## Headline results: dev and test
 
-All figures below are development-split only. The test split is sealed and
-untouched. The latest revision is C2 (a re-audit of stored C answers with
-audit rules 6-8; no new model calls).
+The dev results below are revision C2 (a re-audit of stored C answers with
+audit rules 6-8; no new model calls). The test split was opened once, after
+the dev choices were frozen. It is the first and only test run:
+{{test.scope.repeats|int}} repeats, the same three configurations, scorer
+rules 1-5 and audit rules 6-8. No scorer, auditor, prompt or question change
+followed. The design-evaluate-improve search evaluated
+{{dev_test_gap.search_configurations_evaluated}} configurations, so there is
+no selected improved configuration; the test numbers are the same three
+configurations used on dev.
 
 ### Overall and controls
 
@@ -57,7 +63,19 @@ audit rules 6-8; no new model calls).
 
 The unhelpful-prompt control shows higher evidence support ({{headline.by_configuration.unhelpful_prompt.evidence_support|pct}}) than the agent ({{headline.by_configuration.agent.evidence_support|pct}}) because its claim coverage is {{headline.by_configuration.unhelpful_prompt.claim_coverage|pct}} against the agent's {{headline.by_configuration.agent.claim_coverage|pct}}; it makes fewer checkable claims, the same effect described in the measurement section.
 
-### By category
+### Dev versus test: overall
+
+| Configuration | Dev correctness | Test correctness | Dev claim coverage | Test claim coverage | Dev evidence support | Test evidence support |
+|---|---:|---:|---:|---:|---:|---:|
+| Agent | {{headline.by_configuration.agent.correct}}/{{headline.by_configuration.agent.n_items}} ({{headline.by_configuration.agent.correctness|pct}}) | {{test.by_configuration.agent.correct}}/{{test.by_configuration.agent.n_items}} ({{test.by_configuration.agent.correctness|pct}}) | {{headline.by_configuration.agent.claim_coverage|pct}} | {{test.by_configuration.agent.claim_coverage|pct}} | {{headline.by_configuration.agent.evidence_support|pct}} | {{test.by_configuration.agent.evidence_support|pct}} |
+| No tools | {{headline.by_configuration.no_tools.correct}}/{{headline.by_configuration.no_tools.n_items}} ({{headline.by_configuration.no_tools.correctness|pct}}) | {{test.by_configuration.no_tools.correct}}/{{test.by_configuration.no_tools.n_items}} ({{test.by_configuration.no_tools.correctness|pct}}) | {{headline.by_configuration.no_tools.claim_coverage|pct}} | {{test.by_configuration.no_tools.claim_coverage|pct}} | {{headline.by_configuration.no_tools.evidence_support|pct}} | {{test.by_configuration.no_tools.evidence_support|pct}} |
+| Unhelpful prompt | {{headline.by_configuration.unhelpful_prompt.correct}}/{{headline.by_configuration.unhelpful_prompt.n_items}} ({{headline.by_configuration.unhelpful_prompt.correctness|pct}}) | {{test.by_configuration.unhelpful_prompt.correct}}/{{test.by_configuration.unhelpful_prompt.n_items}} ({{test.by_configuration.unhelpful_prompt.correctness|pct}}) | {{headline.by_configuration.unhelpful_prompt.claim_coverage|pct}} | {{test.by_configuration.unhelpful_prompt.claim_coverage|pct}} | {{headline.by_configuration.unhelpful_prompt.evidence_support|pct}} | {{test.by_configuration.unhelpful_prompt.evidence_support|pct}} |
+
+The agent's test-minus-dev gap is {{dev_test_gap.agent.correctness|pp}} percentage points correctness, {{dev_test_gap.agent.claim_coverage|pp}} points claim coverage and {{dev_test_gap.agent.evidence_support|pp}} points evidence support. No design-evaluate-improve search was run ({{dev_test_gap.search_configurations_evaluated}} configurations evaluated), so this gap is not a search-fitting effect; it is reported as observed.
+
+The configured alias was `cheap` for both splits, but the router resolved it to `{{scope.model.resolved}}` for dev and `{{test.scope.model.resolved}}` for test; the gap therefore includes model-version variation and is not a clean split-only comparison.
+
+### Dev by category and controls
 
 Each category has {{headline.categories.lookup.n_items}} items per configuration ({{headline.categories.lookup.n_questions}} questions at {{scope.repeats}} repeats).
 
@@ -73,6 +91,16 @@ The no-tools control scores higher than the agent on not-in-snapshot ({{headline
 
 Agent versus no-tools on lookup questions: {{headline.lookup_agent_vs_no_tools.agent_correct}}/{{headline.lookup_agent_vs_no_tools.agent_n_items}} ({{headline.lookup_agent_vs_no_tools.agent_correctness|pct}}) versus {{headline.lookup_agent_vs_no_tools.no_tools_correct}}/{{headline.lookup_agent_vs_no_tools.no_tools_n_items}} ({{headline.lookup_agent_vs_no_tools.no_tools_correctness|pct}}).
 
+### Agent by category: dev versus test
+
+| Category | Dev correct | Test correct | Dev claim coverage | Test claim coverage | Dev evidence support | Test evidence support |
+|---|---:|---:|---:|---:|---:|---:|
+| Lookup | {{headline.categories.lookup.configurations.agent.correct}}/{{headline.categories.lookup.configurations.agent.n_items}} ({{headline.categories.lookup.configurations.agent.correctness|pct}}) | {{test.categories.lookup.configurations.agent.correct}}/{{test.categories.lookup.configurations.agent.n_items}} ({{test.categories.lookup.configurations.agent.correctness|pct}}) | {{headline.categories.lookup.configurations.agent.claim_coverage|pct}} | {{test.categories.lookup.configurations.agent.claim_coverage|pct}} | {{headline.categories.lookup.configurations.agent.evidence_support|pct}} | {{test.categories.lookup.configurations.agent.evidence_support|pct}} |
+| Comparison | {{headline.categories.comparison.configurations.agent.correct}}/{{headline.categories.comparison.configurations.agent.n_items}} ({{headline.categories.comparison.configurations.agent.correctness|pct}}) | {{test.categories.comparison.configurations.agent.correct}}/{{test.categories.comparison.configurations.agent.n_items}} ({{test.categories.comparison.configurations.agent.correctness|pct}}) | {{headline.categories.comparison.configurations.agent.claim_coverage|pct}} | {{test.categories.comparison.configurations.agent.claim_coverage|pct}} | {{headline.categories.comparison.configurations.agent.evidence_support|pct}} | {{test.categories.comparison.configurations.agent.evidence_support|pct}} |
+| Multi-hop | {{headline.categories.multi-hop.configurations.agent.correct}}/{{headline.categories.multi-hop.configurations.agent.n_items}} ({{headline.categories.multi-hop.configurations.agent.correctness|pct}}) | {{test.categories.multi-hop.configurations.agent.correct}}/{{test.categories.multi-hop.configurations.agent.n_items}} ({{test.categories.multi-hop.configurations.agent.correctness|pct}}) | {{headline.categories.multi-hop.configurations.agent.claim_coverage|pct}} | {{test.categories.multi-hop.configurations.agent.claim_coverage|pct}} | {{headline.categories.multi-hop.configurations.agent.evidence_support|pct}} | {{test.categories.multi-hop.configurations.agent.evidence_support|pct}} |
+| Evidence limits | {{headline.categories.evidence-limits.configurations.agent.correct}}/{{headline.categories.evidence-limits.configurations.agent.n_items}} ({{headline.categories.evidence-limits.configurations.agent.correctness|pct}}) | {{test.categories.evidence-limits.configurations.agent.correct}}/{{test.categories.evidence-limits.configurations.agent.n_items}} ({{test.categories.evidence-limits.configurations.agent.correctness|pct}}) | {{headline.categories.evidence-limits.configurations.agent.claim_coverage|pct}} | {{test.categories.evidence-limits.configurations.agent.claim_coverage|pct}} | {{headline.categories.evidence-limits.configurations.agent.evidence_support|pct}} | {{test.categories.evidence-limits.configurations.agent.evidence_support|pct}} |
+| Not in snapshot | {{headline.categories.not-in-snapshot.configurations.agent.correct}}/{{headline.categories.not-in-snapshot.configurations.agent.n_items}} ({{headline.categories.not-in-snapshot.configurations.agent.correctness|pct}}) | {{test.categories.not-in-snapshot.configurations.agent.correct}}/{{test.categories.not-in-snapshot.configurations.agent.n_items}} ({{test.categories.not-in-snapshot.configurations.agent.correctness|pct}}) | {{headline.categories.not-in-snapshot.configurations.agent.claim_coverage|pct}} | {{test.categories.not-in-snapshot.configurations.agent.claim_coverage|pct}} | {{headline.categories.not-in-snapshot.configurations.agent.evidence_support|pct}} | {{test.categories.not-in-snapshot.configurations.agent.evidence_support|pct}} |
+
 ### Correctness against support
 
 | Agent outcome | Supported | Not supported | No checkable claims | Total |
@@ -83,28 +111,32 @@ Agent versus no-tools on lookup questions: {{headline.lookup_agent_vs_no_tools.a
 
 The headline gap is **{{headline.agent_correctness_by_support.correct_but_unsupported}} correct-but-unsupported** items against {{headline.agent_correctness_by_support.correct_and_supported}} correct-and-supported items, with the remaining correct items carrying no checkable claims; the {{headline.agent_correctness_by_support.correct_but_unsupported}} correct-but-unsupported items are dominated by the auditor record-matching limit documented under Limitations, where two hand-labelled samples found {{hand_checks.misattributed_samples.pooled.genuine_misattributed}} of {{hand_checks.misattributed_samples.pooled.total}} genuine misattributions.
 
-### By disease, well-studied split and repeat
+On the test split, the agent had {{test.agent_correctness_by_support.correct_but_unsupported}} correct-but-unsupported items against {{test.agent_correctness_by_support.correct_and_supported}} correct-and-supported, with {{test.agent_correctness_by_support.rows.correct.no_checkable_claims}} correct items carrying no checkable claims.
 
-| Subgroup | n items | Correctness | Evidence support |
-|---|---:|---:|---:|
-| Rheumatoid arthritis | {{headline.agent_by_disease.rheumatoid-arthritis.n_items}} | {{headline.agent_by_disease.rheumatoid-arthritis.correct}}/{{headline.agent_by_disease.rheumatoid-arthritis.n_items}} ({{headline.agent_by_disease.rheumatoid-arthritis.correctness|pct}}) | {{headline.agent_by_disease.rheumatoid-arthritis.evidence_support|pct}} |
-| Type 2 diabetes | {{headline.agent_by_disease.type-2-diabetes.n_items}} | {{headline.agent_by_disease.type-2-diabetes.correct}}/{{headline.agent_by_disease.type-2-diabetes.n_items}} ({{headline.agent_by_disease.type-2-diabetes.correctness|pct}}) | {{headline.agent_by_disease.type-2-diabetes.evidence_support|pct}} |
-| Well studied | {{headline.agent_by_well_studied.true.n_items}} | {{headline.agent_by_well_studied.true.correct}}/{{headline.agent_by_well_studied.true.n_items}} ({{headline.agent_by_well_studied.true.correctness|pct}}) | {{headline.agent_by_well_studied.true.evidence_support|pct}} |
-| Little studied | {{headline.agent_by_well_studied.false.n_items}} | {{headline.agent_by_well_studied.false.correct}}/{{headline.agent_by_well_studied.false.n_items}} ({{headline.agent_by_well_studied.false.correctness|pct}}) | {{headline.agent_by_well_studied.false.evidence_support|pct}} |
+### Dev and test by disease, well-studied split and repeat
 
-Across the {{scope.repeats}} repeats, agent correctness was {{headline.agent_repeat_spread.by_repeat.1.correctness|pct}}, {{headline.agent_repeat_spread.by_repeat.2.correctness|pct}} and {{headline.agent_repeat_spread.by_repeat.3.correctness|pct}} (range {{headline.agent_repeat_spread.spread.correctness.range|pp}} percentage points); evidence support was {{headline.agent_repeat_spread.by_repeat.1.evidence_support|pct}}, {{headline.agent_repeat_spread.by_repeat.2.evidence_support|pct}} and {{headline.agent_repeat_spread.by_repeat.3.evidence_support|pct}} (range {{headline.agent_repeat_spread.spread.evidence_support.range|pp}} percentage points).
+| Subgroup | Dev n | Dev correctness | Dev support | Test n | Test correctness | Test support |
+|---|---:|---:|---:|---:|---:|---:|
+| Rheumatoid arthritis | {{headline.agent_by_disease.rheumatoid-arthritis.n_items}} | {{headline.agent_by_disease.rheumatoid-arthritis.correct}}/{{headline.agent_by_disease.rheumatoid-arthritis.n_items}} ({{headline.agent_by_disease.rheumatoid-arthritis.correctness|pct}}) | {{headline.agent_by_disease.rheumatoid-arthritis.evidence_support|pct}} | {{test.agent_by_disease.rheumatoid-arthritis.n_items}} | {{test.agent_by_disease.rheumatoid-arthritis.correct}}/{{test.agent_by_disease.rheumatoid-arthritis.n_items}} ({{test.agent_by_disease.rheumatoid-arthritis.correctness|pct}}) | {{test.agent_by_disease.rheumatoid-arthritis.evidence_support|pct}} |
+| Type 2 diabetes | {{headline.agent_by_disease.type-2-diabetes.n_items}} | {{headline.agent_by_disease.type-2-diabetes.correct}}/{{headline.agent_by_disease.type-2-diabetes.n_items}} ({{headline.agent_by_disease.type-2-diabetes.correctness|pct}}) | {{headline.agent_by_disease.type-2-diabetes.evidence_support|pct}} | {{test.agent_by_disease.type-2-diabetes.n_items}} | {{test.agent_by_disease.type-2-diabetes.correct}}/{{test.agent_by_disease.type-2-diabetes.n_items}} ({{test.agent_by_disease.type-2-diabetes.correctness|pct}}) | {{test.agent_by_disease.type-2-diabetes.evidence_support|pct}} |
+| Well studied | {{headline.agent_by_well_studied.true.n_items}} | {{headline.agent_by_well_studied.true.correct}}/{{headline.agent_by_well_studied.true.n_items}} ({{headline.agent_by_well_studied.true.correctness|pct}}) | {{headline.agent_by_well_studied.true.evidence_support|pct}} | {{test.agent_by_well_studied.true.n_items}} | {{test.agent_by_well_studied.true.correct}}/{{test.agent_by_well_studied.true.n_items}} ({{test.agent_by_well_studied.true.correctness|pct}}) | {{test.agent_by_well_studied.true.evidence_support|pct}} |
+| Little studied | {{headline.agent_by_well_studied.false.n_items}} | {{headline.agent_by_well_studied.false.correct}}/{{headline.agent_by_well_studied.false.n_items}} ({{headline.agent_by_well_studied.false.correctness|pct}}) | {{headline.agent_by_well_studied.false.evidence_support|pct}} | {{test.agent_by_well_studied.false.n_items}} | {{test.agent_by_well_studied.false.correct}}/{{test.agent_by_well_studied.false.n_items}} ({{test.agent_by_well_studied.false.correctness|pct}}) | {{test.agent_by_well_studied.false.evidence_support|pct}} |
+
+Across the {{scope.repeats}} dev repeats, agent correctness was {{headline.agent_repeat_spread.by_repeat.1.correctness|pct}}, {{headline.agent_repeat_spread.by_repeat.2.correctness|pct}} and {{headline.agent_repeat_spread.by_repeat.3.correctness|pct}} (range {{headline.agent_repeat_spread.spread.correctness.range|pp}} percentage points); evidence support was {{headline.agent_repeat_spread.by_repeat.1.evidence_support|pct}}, {{headline.agent_repeat_spread.by_repeat.2.evidence_support|pct}} and {{headline.agent_repeat_spread.by_repeat.3.evidence_support|pct}} (range {{headline.agent_repeat_spread.spread.evidence_support.range|pp}} percentage points). Across the {{test.scope.repeats}} test repeats, correctness was {{test.agent_repeat_spread.by_repeat.1.correctness|pct}}, {{test.agent_repeat_spread.by_repeat.2.correctness|pct}} and {{test.agent_repeat_spread.by_repeat.3.correctness|pct}} (range {{test.agent_repeat_spread.spread.correctness.range|pp}} percentage points); evidence support was {{test.agent_repeat_spread.by_repeat.1.evidence_support|pct}}, {{test.agent_repeat_spread.by_repeat.2.evidence_support|pct}} and {{test.agent_repeat_spread.by_repeat.3.evidence_support|pct}} (range {{test.agent_repeat_spread.spread.evidence_support.range|pp}} percentage points).
 
 ### Cost and latency
 
-C2 is a re-audit of stored C answers with no new model calls, so the usage
-recorded in C2 is the C run's usage. It reports:
+The dev usage below is from C2, a re-audit of stored C answers with no new
+model calls; the test usage is from the single test run. Both report:
 
 | Scope | LLM calls | Tool calls | Total tokens | Summed per-item wall clock (s) |
 |---|---:|---:|---:|---:|
 | Agent | {{headline.usage.agent.llm_calls|int}} | {{headline.usage.agent.tool_calls|int}} | {{headline.usage.agent.total_tokens|int}} | {{headline.usage.agent.wall_clock_seconds|float1}} |
 | All three configurations | {{headline.usage.all_configurations.llm_calls|int}} | {{headline.usage.all_configurations.tool_calls|int}} | {{headline.usage.all_configurations.total_tokens|int}} | {{headline.usage.all_configurations.wall_clock_seconds|float1}} |
+| Test: agent | {{test.usage.agent.llm_calls|int}} | {{test.usage.agent.tool_calls|int}} | {{test.usage.agent.total_tokens|int}} | {{test.usage.agent.wall_clock_seconds|float1}} |
+| Test: all three configurations | {{test.usage.all_configurations.llm_calls|int}} | {{test.usage.all_configurations.tool_calls|int}} | {{test.usage.all_configurations.total_tokens|int}} | {{test.usage.all_configurations.wall_clock_seconds|float1}} |
 
-The runs used {{headline.usage.workers|int}} workers and stayed within the configured caps of {{headline.usage.budget.max_model_calls_per_run|int}} model calls and {{headline.usage.budget.max_tokens_per_run|int}} tokens; no budget stop was recorded. The router reports no monetary cost, so `cost_usd` is null and the cost cap is recorded as unenforced. At {{headline.usage.workers|int}} workers the all-configuration summed item time is about {{headline.usage.all_configurations.wall_clock_seconds_at_workers|float1}} s if work were evenly packed.
+The dev run used {{headline.usage.workers|int}} workers; the test run used {{test.usage.workers|int}}. Both stayed within the configured caps of {{headline.usage.budget.max_model_calls_per_run|int}} model calls and {{headline.usage.budget.max_tokens_per_run|int}} tokens; no budget stop was recorded. The router reports no monetary cost, so `cost_usd` is null and the cost cap is recorded as unenforced. At {{headline.usage.workers|int}} workers the dev all-configuration summed item time is about {{headline.usage.all_configurations.wall_clock_seconds_at_workers|float1}} s; at {{test.usage.workers|int}} workers the test all-configuration summed item time is about {{test.usage.all_configurations.wall_clock_seconds_at_workers|float1}} s, if work were evenly packed.
 
 ## What the first measurements actually measured
 
@@ -133,7 +165,7 @@ labels frozen beforehand. The revision sequence is:
 - **Prompt-example leakage.** The clarified prompt's {{leakage_excluded.excluded_questions}} worked examples are themselves dev questions. Excluding those question ids leaves {{leakage_excluded.remaining_questions}} questions ({{leakage_excluded.remaining_items_per_configuration}} items): B2 was {{leakage_excluded.revisions.B2.correct}}/{{leakage_excluded.revisions.B2.n_items}} ({{leakage_excluded.revisions.B2.correctness|pct}}), C was {{leakage_excluded.revisions.C.correct}}/{{leakage_excluded.revisions.C.n_items}} ({{leakage_excluded.revisions.C.correctness|pct}}), and C2 remained {{leakage_excluded.revisions.C2.correct}}/{{leakage_excluded.revisions.C2.n_items}} ({{leakage_excluded.revisions.C2.correctness|pct}}), with evidence support {{leakage_excluded.revisions.C2.evidence_support|pct}}.
 - **Wrong-status items remain.** C2 still has {{headline.remaining_wrong_status.count}} `wrong_status_right_content` items, all in one question family: {{headline.remaining_wrong_status.question_family}} for {{headline.remaining_wrong_status.disease}} ({{headline.remaining_wrong_status.n_questions}} questions x {{headline.remaining_wrong_status.repeats}} repeats). The agent labelled them `{{headline.remaining_wrong_status.actual_status}}` instead of `{{headline.remaining_wrong_status.expected_status}}`; this is a prompt ambiguity, not a scorer change.
 - **Multi-hop is the weakest category.** It is {{headline.categories.multi-hop.configurations.agent.correct}}/{{headline.categories.multi-hop.configurations.agent.n_items}} ({{headline.categories.multi-hop.configurations.agent.correctness|pct}}) correct with {{headline.categories.multi-hop.configurations.agent.evidence_support|pct}} support, below the other categories after the scoring and audit fixes; this is probably a real limit rather than a remaining scoring artefact.
-- **Development split only.** The test split is sealed and untouched. The dev set is small ({{scope.n_questions}} questions over {{scope.n_diseases}} diseases); `docs/limitations.md` covers question-set size, two-disease scope, snapshot staleness, memorisation, model variability, LLM-judge share and the test-split boundary.
+- **One sealed test run.** The test split was opened once, after the dev choices were frozen; it is the first and only test run. No scorer, auditor, prompt, question or split change followed. No design-evaluate-improve search was run ({{dev_test_gap.search_configurations_evaluated}} configurations evaluated), so the dev-test gap is reported without a search-fitting adjustment. Both sets are small ({{scope.n_questions}} dev and {{test.scope.n_questions}} test questions over {{scope.n_diseases}} diseases); `docs/limitations.md` covers question-set size, two-disease scope, snapshot staleness, memorisation, model variability, LLM-judge share and the single test run.
 
 ## The service
 

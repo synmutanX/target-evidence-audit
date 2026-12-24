@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build results/summary.json from the stored development evaluation results.
+"""Build results/summary.json from the stored dev and test evaluation results.
 
 Every evaluation number used by the generated README comes from this script
 and is stored in results/summary.json. The script reads only stored result
@@ -23,6 +23,8 @@ import yaml
 REPO_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = "results/summary.json"
 QUESTIONS_PATH = "evals/questions_dev.jsonl"
+TEST_QUESTIONS_PATH = "evals/questions_test.jsonl"
+TEST_RESULT_PATH = "results/eval_test_final.json"
 CONFIG_PATH = "configs/default.yaml"
 SNAPSHOT_PATH = "data/snapshot/SNAPSHOT.json"
 
@@ -629,12 +631,22 @@ def _lookup_comparison(
         "delta": agent_summary["correctness"] - no_tools_summary["correctness"],
     }
 
+def _metric_gap(
+    dev: Mapping[str, Any],
+    test: Mapping[str, Any],
+) -> dict[str, float]:
+    """Return test-minus-dev gaps for the reported headline metrics."""
+    return {
+        key: float(test.get(key, 0.0)) - float(dev.get(key, 0.0))
+        for key in ("correctness", "claim_coverage", "evidence_support")
+    }
 
 def build_summary(repo_root: str | Path = REPO_ROOT) -> dict[str, Any]:
     """Build the complete summary payload from stored results and metadata."""
     root = Path(repo_root).resolve()
     config = _load_config(root / CONFIG_PATH)
     questions = _load_questions(root / QUESTIONS_PATH)
+    test_questions = _load_questions(root / TEST_QUESTIONS_PATH)
     refusal_statuses = _refusal_statuses(config)
     snapshot_raw = _load_json(root / SNAPSHOT_PATH)
 
@@ -645,6 +657,11 @@ def build_summary(repo_root: str | Path = REPO_ROOT) -> dict[str, Any]:
     c2_items = list(c2_result.get("items") or [])
     c2_agent_items = [
         item for item in c2_items if item.get("config") == "agent"
+    ]
+    test_result = _load_json(root / TEST_RESULT_PATH)
+    test_items = list(test_result.get("items") or [])
+    test_agent_items = [
+        item for item in test_items if item.get("config") == "agent"
     ]
 
     counts = c2_result.get("counts")
@@ -663,8 +680,10 @@ def build_summary(repo_root: str | Path = REPO_ROOT) -> dict[str, Any]:
 
     scope = {
         "split": "dev",
-        "test_split_sealed": True,
-        "test_split_untouched": True,
+        "test_split_sealed": False,
+        "test_split_untouched": False,
+        "test_split_runs": 1,
+        "test_split_first_and_only": True,
         "configurations": list(CONFIGURATIONS),
         "n_questions": len(questions),
         "n_categories": len(CATEGORY_ORDER),
@@ -835,6 +854,178 @@ def build_summary(repo_root: str | Path = REPO_ROOT) -> dict[str, Any]:
         "weakest_agent_category": weakest_agent_category,
     }
 
+    test_counts_raw = test_result.get("counts")
+    test_counts = (
+        test_counts_raw if isinstance(test_counts_raw, Mapping) else {}
+    )
+    test_settings_raw = test_result.get("settings")
+    test_settings = (
+        test_settings_raw if isinstance(test_settings_raw, Mapping) else {}
+    )
+    test_questions_meta_raw = test_result.get("questions")
+    test_questions_meta = (
+        test_questions_meta_raw
+        if isinstance(test_questions_meta_raw, Mapping)
+        else {}
+    )
+    test_provenance_raw = test_result.get("provenance")
+    test_provenance = (
+        test_provenance_raw
+        if isinstance(test_provenance_raw, Mapping)
+        else {}
+    )
+    test_scope = {
+        "split": "test",
+        "first_and_only_run": True,
+        "configurations": list(CONFIGURATIONS),
+        "n_questions": len(test_questions),
+        "n_categories": len(CATEGORY_ORDER),
+        "n_diseases": len(disease_slugs),
+        "repeats": test_counts.get("repeats"),
+        "items_per_configuration": len(test_agent_items),
+        "planned_items": test_counts.get("planned_items"),
+        "completed_items": test_counts.get("completed_items"),
+        "failed_items": test_counts.get("failed_items"),
+        "skipped_items": test_counts.get("skipped_items"),
+        "workers": test_settings.get("workers"),
+        "question_categories": test_questions_meta.get(
+            "categories_selected", {}
+        ),
+        "diseases_selected": test_questions_meta.get("diseases_selected", {}),
+        "model": {
+            "provider": test_provenance.get("provider"),
+            "configured": test_provenance.get("configured_model"),
+            "resolved": (
+                test_provenance.get("model")
+                or test_provenance.get("model_version")
+            ),
+            "model_changed": test_provenance.get("model_changed"),
+        },
+        "provenance": {
+            "git_commit": test_provenance.get("git_commit"),
+            "config_hash": test_provenance.get("config_hash"),
+            "question_set_hash": test_provenance.get("question_set_hash"),
+        },
+    }
+    test_configurations = {
+        config_label: summarize_items(
+            [
+                item
+                for item in test_items
+                if item.get("config") == config_label
+            ],
+            refusal_statuses=refusal_statuses,
+        )
+        for config_label in CONFIGURATIONS
+    }
+    test_categories: dict[str, dict[str, Any]] = {}
+    for category in CATEGORY_ORDER:
+        test_category_items = [
+            item for item in test_items if item.get("category") == category
+        ]
+        test_agent_category_items = [
+            item
+            for item in test_category_items
+            if item.get("config") == "agent"
+        ]
+        test_categories[category] = {
+            "n_items": len(test_agent_category_items),
+            "n_questions": len(
+                {
+                    item.get("question_id")
+                    for item in test_agent_category_items
+                    if item.get("question_id") is not None
+                }
+            ),
+            "configurations": {
+                config_label: summarize_items(
+                    [
+                        item
+                        for item in test_category_items
+                        if item.get("config") == config_label
+                    ],
+                    refusal_statuses=refusal_statuses,
+                )
+                for config_label in CONFIGURATIONS
+            },
+        }
+    test_agent_by_disease = {
+        slug: summarize_items(
+            [
+                item
+                for item in test_agent_items
+                if item.get("disease") == slug
+            ],
+            refusal_statuses=refusal_statuses,
+        )
+        for slug in disease_slugs
+    }
+    test_agent_by_well_studied = {
+        "true": summarize_items(
+            [
+                item
+                for item in test_agent_items
+                if item.get("well_studied") is True
+            ],
+            refusal_statuses=refusal_statuses,
+        ),
+        "false": summarize_items(
+            [
+                item
+                for item in test_agent_items
+                if item.get("well_studied") is False
+            ],
+            refusal_statuses=refusal_statuses,
+        ),
+    }
+    test_section = {
+        "result_file": TEST_RESULT_PATH,
+        "first_and_only_run": True,
+        "scope": test_scope,
+        "by_configuration": test_configurations,
+        "categories": test_categories,
+        "agent_correctness_by_support": correctness_by_support(
+            test_agent_items
+        ),
+        "agent_by_disease": test_agent_by_disease,
+        "agent_by_well_studied": test_agent_by_well_studied,
+        "agent_repeat_spread": repeat_spread(test_agent_items),
+        "lookup_agent_vs_no_tools": _lookup_comparison(
+            test_items, refusal_statuses=refusal_statuses
+        ),
+        "usage": usage_summary(
+            test_result, result_file=TEST_RESULT_PATH
+        ),
+        "remaining_wrong_status": _remaining_wrong_status(test_agent_items),
+    }
+    dev_test_gap = {
+        "definition": "test minus dev; positive means the test score is higher",
+        "search_status": "not_run",
+        "search_configurations_evaluated": 0,
+        "search_note": (
+            "The design-evaluate-improve loop was not run; no improved "
+            "configuration exists."
+        ),
+        "by_configuration": {
+            config_label: _metric_gap(
+                headline_configurations[config_label],
+                test_configurations[config_label],
+            )
+            for config_label in CONFIGURATIONS
+        },
+        "by_category": {
+            category: _metric_gap(
+                headline_categories[category]["configurations"]["agent"],
+                test_categories[category]["configurations"]["agent"],
+            )
+            for category in CATEGORY_ORDER
+        },
+        "agent": _metric_gap(
+            headline_configurations["agent"],
+            test_configurations["agent"],
+        ),
+    }
+
     leakage_revisions: dict[str, dict[str, Any]] = {}
     for label in ("A", "B", "B2", "C", "C2"):
         agent_items = revision_items[label]
@@ -871,6 +1062,8 @@ def build_summary(repo_root: str | Path = REPO_ROOT) -> dict[str, Any]:
         },
         "first_measurement": first_measurement,
         "headline": headline,
+        "dev_test_gap": dev_test_gap,
+        "test": test_section,
         "hand_checks": HAND_CHECKS,
         "leakage_excluded": leakage_excluded,
         "service": SERVICE_DETAILS,

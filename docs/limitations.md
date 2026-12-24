@@ -3,11 +3,12 @@
 These limits apply to every number in the generated `README.md` and
 `results/summary.json`.
 
-- **Question-set size.** The dev question set is small. The rendered README
-  reports the exact question count and per-category split from
-  `results/summary.json`; small categories and three repeats mean subgroup
-  cells are small and interval estimates would be wide. Treat the results as a
-  competence demonstration on this generated set, not a population estimate.
+- **Question-set size.** The dev and test question sets are small. The
+  rendered README reports the exact question counts and per-category split
+  for both splits from `results/summary.json`; small categories and three
+  repeats mean subgroup cells are small and interval estimates would be
+  wide. Treat the results as a competence demonstration on this generated
+  set, not a population estimate.
 - **Two diseases only.** The snapshot covers type 2 diabetes and rheumatoid
   arthritis. Target selection, association bands, evidence availability and
   tractability differ in other diseases; nothing here establishes performance
@@ -28,15 +29,20 @@ These limits apply to every number in the generated `README.md` and
   alias; every run records the resolved model name, flags changes within a run,
   and the evaluation uses three repeats to expose spread. Results are for the
   recorded model and provider only, not a claim about other models or prompts.
+  The dev run resolved `cheap` to `deepseek-v4.1-flash-1214`; the test run
+  resolved it to `deepseek-v4.1-flash-1017`. The dev-test gap therefore
+  includes model-version variation and is not a clean split-only comparison.
 - **LLM-judge share.** Scoring and claim auditing are code over the snapshot
   and stored records. No LLM judge is used in the scoring or auditing path, so
   the LLM-judge share is zero; the residual error is record-matching and
   scorer-rule error, documented through the hand-labelled samples in the
   README and `NOTES.md`.
-- **Development split only until Task 13.** All reported numbers are from the
-  development split. The held-out test split is sealed and untouched until
-  Task 13; no test-split result exists yet, and the README is explicitly
-  labelled as development results.
+- **One sealed test run.** The test split was opened once after all dev
+  choices and rules were frozen. That run is the first and only test run; no
+  scorer, auditor, prompt, question or split change followed it. The
+  design-evaluate-improve search was not run, so no search-fitting
+  adjustment is available; the dev-test gap is reported as observed, not as
+  a search-corrected estimate.
 - **Auditor record matching.** Audited evidence support is a lower bound.
   Independent hand-labelled samples of misattributed claims found that the
   flagged claims were citation-sound auditor-matching failures; the known

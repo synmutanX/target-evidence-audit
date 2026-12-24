@@ -183,7 +183,7 @@ honest partial repository beats a rushed whole one.
   the deltas reported; if no candidate is accepted, that is recorded as the
   result rather than loosening the rule.
 
-- [ ] **Task 13 — Sealed test evaluation.**
+- [x] **Task 13 — Sealed test evaluation.**
   Run the baseline agent, the improved agent and both controls on the test
   split, once, with the configured repeats. Write
   `results/eval_test_final.json`, update `results/summary.json`, and re-render

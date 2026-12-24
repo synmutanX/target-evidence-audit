@@ -1163,7 +1163,57 @@ extra-claim object shapes.
 
 The dev numbers come from a prompt whose three worked examples are dev
 questions. Excluding those three question ids, C was 144/201 (71.64%)
-against B2 116/201 (57.71%). The test split remains sealed and untouched.
+against B2 116/201 (57.71%). The test split remained sealed and untouched
+through the dev analysis; Task 13 below records its first and only opening.
+
+#### Task 13 sealed-test declaration (2026-12-24)
+
+Before opening the sealed test split, I record that the test-split result will
+be reported whatever it is. No scorer, auditor, prompt, question or
+test-split change may be made after seeing the result. This will be the first
+and only test-split run: the same three configurations (`agent`, `no_tools`,
+`unhelpful_prompt`) with three repeats, scored with rules 1-5 and audited with
+rules 6-8. The design-evaluate-improve search was not run, so zero
+configurations were evaluated and there is no improved configuration to test.
+The result will be written to `results/eval_test_final.json`; changes after
+the run are limited to reporting both splits in `results/summary.json`,
+`README.md`, `docs/limitations.md` and this log.
+
+#### Task 13 test result (2026-12-24)
+
+This was the first and only test-split run. It used the same three
+configurations as dev, three repeats, scorer rules 1-5 and audit rules 6-8.
+All 450 planned items completed, with 0 failed and 0 skipped; the budget did
+not stop the run. Result: `results/eval_test_final.json`; traces:
+`traces/eval_test/`.
+
+| Split | Configuration | Correct | Claim coverage | Evidence support |
+|---|---|---:|---:|---:|
+| Dev C2 | Agent | 153/210 (72.86%) | 553/553 (100.00%) | 386/553 (69.80%) |
+| Test | Agent | 109/150 (72.67%) | 363/363 (100.00%) | 238/363 (65.56%) |
+| Dev C2 | No tools | 66/210 (31.43%) | 6/6 (100.00%) | 0/6 (0.00%) |
+| Test | No tools | 25/150 (16.67%) | 0/0 (0.00%) | 0/0 (0.00%) |
+| Dev C2 | Unhelpful prompt | 90/210 (42.86%) | 379/551 (68.78%) | 301/379 (79.42%) |
+| Test | Unhelpful prompt | 64/150 (42.67%) | 329/474 (69.41%) | 222/329 (67.48%) |
+
+The agent's test-minus-dev gap is -0.19 percentage points correctness, 0.00
+points claim coverage and -4.24 points evidence support. The configured alias
+`cheap` resolved to `deepseek-v4.1-flash-1214` on dev and
+`deepseek-v4.1-flash-1017` on test, so the gap includes model-version
+variation and is not a clean split-only comparison. The
+design-evaluate-improve search was not run: 0 configurations were evaluated,
+so there is no improved configuration and no search-fitting adjustment.
+
+Test agent by category: lookup 27/30, comparison 28/30, multi-hop 9/30,
+evidence-limits 30/30, not-in-snapshot 15/30. Test evidence support by
+category was 80.26%, 67.52%, 52.94%, 75.00% and 41.67% respectively. The
+full per-category, per-repeat and subgroup numbers are in
+`results/summary.json` and the rendered `README.md`.
+
+No scorer, auditor, prompt, question or split change was made after seeing
+the test result. The only post-test changes are reporting updates to
+`results/summary.json`, `README.md`, `docs/README.template.md`,
+`docs/limitations.md`, `scripts/build_summary.py`, `TASKS.md` and this log.
 
 ### Service screenshot
 
@@ -1245,3 +1295,10 @@ A human reading the claim and its cited record would call the citation sound: `s
   1,365 model calls, 5,749,004 tokens (5,215,143 input, 533,861 output),
   summed wall-clock 6,676.17s at 4 workers (1,669s elapsed), no budget stop;
   router reported no monetary cost, so total spend remains unknown.
+- Task 13 sealed test run (50 questions x 3 repeats x 3 configurations):
+  971 model calls and 771 tool calls, 3,985,919 tokens (3,680,872 input,
+  305,047 output), summed wall clock 4,009.20s at 4 workers (1,009.73s
+  elapsed), no budget stop; the agent alone used 339 calls and 1,590,744
+  tokens. The run resolved the `cheap` alias to
+  `deepseek-v4.1-flash-1017`; the router reported no monetary cost, so total
+  spend remains unknown.

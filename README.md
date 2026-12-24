@@ -41,11 +41,17 @@ answers between runs and make the audit meaningless. Questions, scoring and
 the audit are code over that snapshot; there is no LLM judge in the scoring or
 auditing path.
 
-## Headline dev results
+## Headline results: dev and test
 
-All figures below are development-split only. The test split is sealed and
-untouched. The latest revision is C2 (a re-audit of stored C answers with
-audit rules 6-8; no new model calls).
+The dev results below are revision C2 (a re-audit of stored C answers with
+audit rules 6-8; no new model calls). The test split was opened once, after
+the dev choices were frozen. It is the first and only test run:
+3 repeats, the same three configurations, scorer
+rules 1-5 and audit rules 6-8. No scorer, auditor, prompt or question change
+followed. The design-evaluate-improve search evaluated
+0 configurations, so there is
+no selected improved configuration; the test numbers are the same three
+configurations used on dev.
 
 ### Overall and controls
 
@@ -57,7 +63,19 @@ audit rules 6-8; no new model calls).
 
 The unhelpful-prompt control shows higher evidence support (79.42%) than the agent (69.80%) because its claim coverage is 68.78% against the agent's 100.00%; it makes fewer checkable claims, the same effect described in the measurement section.
 
-### By category
+### Dev versus test: overall
+
+| Configuration | Dev correctness | Test correctness | Dev claim coverage | Test claim coverage | Dev evidence support | Test evidence support |
+|---|---:|---:|---:|---:|---:|---:|
+| Agent | 153/210 (72.86%) | 109/150 (72.67%) | 100.00% | 100.00% | 69.80% | 65.56% |
+| No tools | 66/210 (31.43%) | 25/150 (16.67%) | 100.00% | 0.00% | 0.00% | 0.00% |
+| Unhelpful prompt | 90/210 (42.86%) | 64/150 (42.67%) | 68.78% | 69.41% | 79.42% | 67.48% |
+
+The agent's test-minus-dev gap is -0.19 percentage points correctness, 0.00 points claim coverage and -4.24 points evidence support. No design-evaluate-improve search was run (0 configurations evaluated), so this gap is not a search-fitting effect; it is reported as observed.
+
+The configured alias was `cheap` for both splits, but the router resolved it to `deepseek-v4.1-flash-1214` for dev and `deepseek-v4.1-flash-1017` for test; the gap therefore includes model-version variation and is not a clean split-only comparison.
+
+### Dev by category and controls
 
 Each category has 42 items per configuration (14 questions at 3 repeats).
 
@@ -73,6 +91,16 @@ The no-tools control scores higher than the agent on not-in-snapshot (64.29% aga
 
 Agent versus no-tools on lookup questions: 35/42 (83.33%) versus 3/42 (7.14%).
 
+### Agent by category: dev versus test
+
+| Category | Dev correct | Test correct | Dev claim coverage | Test claim coverage | Dev evidence support | Test evidence support |
+|---|---:|---:|---:|---:|---:|---:|
+| Lookup | 35/42 (83.33%) | 27/30 (90.00%) | 100.00% | 100.00% | 74.64% | 80.26% |
+| Comparison | 40/42 (95.24%) | 28/30 (93.33%) | 100.00% | 100.00% | 73.66% | 67.52% |
+| Multi-hop | 15/42 (35.71%) | 9/30 (30.00%) | 100.00% | 100.00% | 60.90% | 52.94% |
+| Evidence limits | 42/42 (100.00%) | 30/30 (100.00%) | 100.00% | 100.00% | 77.78% | 75.00% |
+| Not in snapshot | 21/42 (50.00%) | 15/30 (50.00%) | 100.00% | 100.00% | 50.00% | 41.67% |
+
 ### Correctness against support
 
 | Agent outcome | Supported | Not supported | No checkable claims | Total |
@@ -83,28 +111,32 @@ Agent versus no-tools on lookup questions: 35/42 (83.33%) versus 3/42 (7.14%).
 
 The headline gap is **60 correct-but-unsupported** items against 43 correct-and-supported items, with the remaining correct items carrying no checkable claims; the 60 correct-but-unsupported items are dominated by the auditor record-matching limit documented under Limitations, where two hand-labelled samples found 0 of 20 genuine misattributions.
 
-### By disease, well-studied split and repeat
+On the test split, the agent had 37 correct-but-unsupported items against 33 correct-and-supported, with 39 correct items carrying no checkable claims.
 
-| Subgroup | n items | Correctness | Evidence support |
-|---|---:|---:|---:|
-| Rheumatoid arthritis | 105 | 62/105 (59.05%) | 67.92% |
-| Type 2 diabetes | 105 | 91/105 (86.67%) | 71.53% |
-| Well studied | 141 | 98/141 (69.50%) | 67.36% |
-| Little studied | 69 | 55/69 (79.71%) | 75.29% |
+### Dev and test by disease, well-studied split and repeat
 
-Across the 3 repeats, agent correctness was 74.29%, 71.43% and 72.86% (range 2.86 percentage points); evidence support was 67.35%, 68.02% and 74.05% (range 6.71 percentage points).
+| Subgroup | Dev n | Dev correctness | Dev support | Test n | Test correctness | Test support |
+|---|---:|---:|---:|---:|---:|---:|
+| Rheumatoid arthritis | 105 | 62/105 (59.05%) | 67.92% | 75 | 48/75 (64.00%) | 64.00% |
+| Type 2 diabetes | 105 | 91/105 (86.67%) | 71.53% | 75 | 61/75 (81.33%) | 67.02% |
+| Well studied | 141 | 98/141 (69.50%) | 67.36% | 66 | 52/66 (78.79%) | 63.27% |
+| Little studied | 69 | 55/69 (79.71%) | 75.29% | 84 | 57/84 (67.86%) | 68.26% |
+
+Across the 3 dev repeats, agent correctness was 74.29%, 71.43% and 72.86% (range 2.86 percentage points); evidence support was 67.35%, 68.02% and 74.05% (range 6.71 percentage points). Across the 3 test repeats, correctness was 70.00%, 74.00% and 74.00% (range 4.00 percentage points); evidence support was 64.06%, 70.64% and 62.70% (range 7.94 percentage points).
 
 ### Cost and latency
 
-C2 is a re-audit of stored C answers with no new model calls, so the usage
-recorded in C2 is the C run's usage. It reports:
+The dev usage below is from C2, a re-audit of stored C answers with no new
+model calls; the test usage is from the single test run. Both report:
 
 | Scope | LLM calls | Tool calls | Total tokens | Summed per-item wall clock (s) |
 |---|---:|---:|---:|---:|
 | Agent | 500 | 520 | 2,316,126 | 2,136.4 |
 | All three configurations | 1,365 | 1,101 | 5,749,004 | 6,676.2 |
+| Test: agent | 339 | 356 | 1,590,744 | 1,390.1 |
+| Test: all three configurations | 971 | 771 | 3,985,919 | 4,009.2 |
 
-The runs used 4 workers and stayed within the configured caps of 3,000 model calls and 9,000,000 tokens; no budget stop was recorded. The router reports no monetary cost, so `cost_usd` is null and the cost cap is recorded as unenforced. At 4 workers the all-configuration summed item time is about 1,669.0 s if work were evenly packed.
+The dev run used 4 workers; the test run used 4. Both stayed within the configured caps of 3,000 model calls and 9,000,000 tokens; no budget stop was recorded. The router reports no monetary cost, so `cost_usd` is null and the cost cap is recorded as unenforced. At 4 workers the dev all-configuration summed item time is about 1,669.0 s; at 4 workers the test all-configuration summed item time is about 1,002.3 s, if work were evenly packed.
 
 ## What the first measurements actually measured
 
@@ -133,7 +165,7 @@ labels frozen beforehand. The revision sequence is:
 - **Prompt-example leakage.** The clarified prompt's 3 worked examples are themselves dev questions. Excluding those question ids leaves 67 questions (201 items): B2 was 116/201 (57.71%), C was 144/201 (71.64%), and C2 remained 144/201 (71.64%), with evidence support 69.87%.
 - **Wrong-status items remain.** C2 still has 21 `wrong_status_right_content` items, all in one question family: not-in-snapshot:somatic_mutation_evidence for rheumatoid-arthritis (7 questions x 3 repeats). The agent labelled them `insufficient_evidence` instead of `not_in_snapshot`; this is a prompt ambiguity, not a scorer change.
 - **Multi-hop is the weakest category.** It is 15/42 (35.71%) correct with 60.90% support, below the other categories after the scoring and audit fixes; this is probably a real limit rather than a remaining scoring artefact.
-- **Development split only.** The test split is sealed and untouched. The dev set is small (70 questions over 2 diseases); `docs/limitations.md` covers question-set size, two-disease scope, snapshot staleness, memorisation, model variability, LLM-judge share and the test-split boundary.
+- **One sealed test run.** The test split was opened once, after the dev choices were frozen; it is the first and only test run. No scorer, auditor, prompt, question or split change followed. No design-evaluate-improve search was run (0 configurations evaluated), so the dev-test gap is reported without a search-fitting adjustment. Both sets are small (70 dev and 50 test questions over 2 diseases); `docs/limitations.md` covers question-set size, two-disease scope, snapshot staleness, memorisation, model variability, LLM-judge share and the single test run.
 
 ## The service
 
