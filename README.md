@@ -73,18 +73,7 @@ The unhelpful-prompt control shows higher evidence support (79.42%) than the age
 
 The agent's test-minus-dev gap is -0.19 percentage points correctness, 0.00 points claim coverage and -4.24 points evidence support. No design-evaluate-improve search was run (0 configurations evaluated), so this gap is not a search-fitting effect; it is reported as observed.
 
-The configured alias was `cheap` for both splits, but the router resolved it to `deepseek-v4.1-flash-1214` for dev and `deepseek-v4.1-flash-1017` for test; the gap therefore includes model-version variation and is not a clean split-only comparison. The model-matched dev rerun below separates model-version variation from the split difference.
-
-### Model-version check
-
-| Evaluation | Model | Correctness | Claim coverage | Evidence support |
-|---|---|---:|---:|---:|
-| Dev, earlier model | `deepseek-v4.1-flash-1214` | 153/210 (72.86%) | 100.00% | 69.80% |
-| Dev, current model | `deepseek-v4.1-flash-1017` | 147/210 (70.00%) | 100.00% | 61.70% |
-| Test, current model | `deepseek-v4.1-flash-1017` | 109/150 (72.67%) | 100.00% | 65.56% |
-
-The fourth cell, test with the earlier model, was not run. The original test-minus-dev gap decomposes into a model-version part (dev current minus dev earlier) and a split part (test current minus dev current): correctness -2.86 plus 2.67 percentage points, coverage 0.00 plus 0.00 points, and evidence support -8.10 plus 3.87 points. The same decomposition sums to the original gap in the table above.
-The current-model dev rerun completed 626/630 items: all 210 agent items completed, while 4 control calls failed on invalid tool-argument JSON and are counted as wrong. The model comparison above uses the complete agent cells.
+The configured alias was `cheap` for both splits, but the router resolved it to `deepseek-v4.1-flash-1214` for dev and `deepseek-v4.1-flash-1017` for test; the gap therefore includes model-version variation and is not a clean split-only comparison. The model-version finding below separates model-version variation from the split difference.
 
 ### Dev by category and controls
 
@@ -151,6 +140,41 @@ usage is from the model-matched rerun. The rows report:
 | Current dev: all three configurations | 1,332 | 1,040 | 5,409,369 | 6,360.7 |
 
 All three runs used 4 workers and stayed within the configured caps of 3,000 model calls and 9,000,000 tokens; no budget stop was recorded. The router reports no monetary cost, so `cost_usd` is null and the cost cap is recorded as unenforced. At 4 workers the C2 dev all-configuration summed item time is about 1,669.0 s; the test time is about 1,002.3 s; the current-model dev time is about 1,590.2 s, if work were evenly packed.
+
+## Finding: a provider alias is not a model version
+
+The same configured alias, `cheap`, resolved to two different model versions
+across runs on two different days (2026-12-23 and 2026-12-24): `deepseek-v4.1-flash-1214`
+on the earlier dev run and `deepseek-v4.1-flash-1017` on the
+test run and the model-matched dev rerun. On identical dev questions, the
+model-version difference was -2.86 points of correctness and
+-8.10 points of evidence support. It was detected only
+because the resolved model is captured in provenance on every call; the alias
+alone would have hidden it.
+
+| Evaluation | Model | Correctness | Claim coverage | Evidence support |
+|---|---|---:|---:|---:|
+| Dev, earlier model | `deepseek-v4.1-flash-1214` | 153/210 (72.86%) | 100.00% | 69.80% |
+| Dev, current model | `deepseek-v4.1-flash-1017` | 147/210 (70.00%) | 100.00% | 61.70% |
+| Test, current model | `deepseek-v4.1-flash-1017` | 109/150 (72.67%) | 100.00% | 65.56% |
+
+The fourth cell, test with the earlier model, was not run. The original
+test-minus-dev gap decomposes into a model-version part (dev current minus dev
+earlier) and a split part (test current minus dev current): correctness
+-2.86 plus 2.67 percentage points, coverage
+0.00 plus 0.00 points, and evidence support
+-8.10 plus 3.87 points. The same decomposition sums
+to the original gap in the table above. The current-model dev rerun completed
+626/630 items: all 210 agent items completed,
+while 4 control calls failed on invalid tool-argument JSON and are counted as wrong. The model comparison uses the
+complete agent cells.
+
+For anyone running an agent evaluation against a provider alias: the alias is
+a routing policy, not a model version. Record the resolved model in every
+result and trace, and do not compare runs across an alias change as if the
+model were fixed. A difference measured across that change contains both the
+model-version difference and the change you meant to test; a model-matched
+rerun is the minimum needed to separate them.
 
 ## What the first measurements actually measured
 
