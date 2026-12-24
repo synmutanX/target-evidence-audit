@@ -1150,6 +1150,21 @@ record index, and extra-claim object shapes. No auditor, scorer, question or
 agent-prompt change was made after C2; no model calls were made for either
 C2 or this hand-check.
 
+#### Audit limitation and dev-scope caveats (2026-12-24)
+
+Audited evidence support is a lower bound. Two independent hand-labelled
+samples of 10 misattributed claims each, drawn by different seeds from B2
+(seed 20261224) and C2 (seed 20261225), found 0 genuine misattributions; with
+0 of 20 observed, the 95% upper bound on the genuine rate is about 15%. The
+measured gap is dominated by record-matching limits in the auditor, not by
+agent behaviour. Known remaining gaps: unaliased predicate spellings,
+drug-row and field-definition record shapes absent from the index, and
+extra-claim object shapes.
+
+The dev numbers come from a prompt whose three worked examples are dev
+questions. Excluding those three question ids, C was 144/201 (71.64%)
+against B2 116/201 (57.71%). The test split remains sealed and untouched.
+
 ## Decisions for Sofyan
 
 - Default provider is `openai` through the custom router with config model
