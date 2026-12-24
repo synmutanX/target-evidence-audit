@@ -5,18 +5,15 @@
 Most clinical drug programmes fail, and a large share of those failures trace
 back to the target hypothesis rather than the chemistry. Human genetic support
 makes a drug mechanism more likely to succeed: Minikel et al. (Nature, 2024,
-doi:10.1038/s41586-024-07316-0) estimate that genetically supported mechanisms
-have a higher probability of success than those without. The evidence path
-behind a target claim is therefore what has to hold up.
+doi:10.1038/s41586-024-07316-0) estimate that drug mechanisms with genetic
+support have a 2.6-fold higher probability of success than those without. The
+evidence path behind a target claim is therefore what has to hold up.
 
 LLM agents are now pointed at that same question. The failure mode is not only
 a wrong answer: an agent can give an answer that is right in the world but not
 supported by what it actually retrieved in that run. A pass rate alone hides
-this and can reward an output that makes very few checkable claims; Cao et al.
-(NeurIPS 2026, "Supported Facts, Unsupported Inference: Auditing a
-Drug-Target Prioritization Agent") make this point in the drug-target setting.
-This repository measures correctness, claim coverage and evidence support
-together.
+this and can reward an output that makes very few checkable claims. In run A,
+the no-tools control scored {{first_measurement.no_tools.correct}}/{{first_measurement.no_tools.n_items}} while returning no claims, with {{first_measurement.no_tools.claim_coverage|pct}} claim coverage — which is why this repository reports correctness, claim coverage and evidence support together rather than a pass rate alone.
 
 ## What this measures
 
@@ -58,6 +55,8 @@ audit rules 6-8; no new model calls).
 | No tools | {{headline.by_configuration.no_tools.correct}}/{{headline.by_configuration.no_tools.n_items}} ({{headline.by_configuration.no_tools.correctness|pct}}) | {{headline.by_configuration.no_tools.correct_answers}} | {{headline.by_configuration.no_tools.correct_refusals}} | {{headline.by_configuration.no_tools.checkable_claims}}/{{headline.by_configuration.no_tools.total_claims}} ({{headline.by_configuration.no_tools.claim_coverage|pct}}) | {{headline.by_configuration.no_tools.supported_claims}}/{{headline.by_configuration.no_tools.checkable_claims}} ({{headline.by_configuration.no_tools.evidence_support|pct}}) |
 | Unhelpful prompt | {{headline.by_configuration.unhelpful_prompt.correct}}/{{headline.by_configuration.unhelpful_prompt.n_items}} ({{headline.by_configuration.unhelpful_prompt.correctness|pct}}) | {{headline.by_configuration.unhelpful_prompt.correct_answers}} | {{headline.by_configuration.unhelpful_prompt.correct_refusals}} | {{headline.by_configuration.unhelpful_prompt.checkable_claims}}/{{headline.by_configuration.unhelpful_prompt.total_claims}} ({{headline.by_configuration.unhelpful_prompt.claim_coverage|pct}}) | {{headline.by_configuration.unhelpful_prompt.supported_claims}}/{{headline.by_configuration.unhelpful_prompt.checkable_claims}} ({{headline.by_configuration.unhelpful_prompt.evidence_support|pct}}) |
 
+The unhelpful-prompt control shows higher evidence support ({{headline.by_configuration.unhelpful_prompt.evidence_support|pct}}) than the agent ({{headline.by_configuration.agent.evidence_support|pct}}) because its claim coverage is {{headline.by_configuration.unhelpful_prompt.claim_coverage|pct}} against the agent's {{headline.by_configuration.agent.claim_coverage|pct}}; it makes fewer checkable claims, the same effect described in the measurement section.
+
 ### By category
 
 Each category has {{headline.categories.lookup.n_items}} items per configuration ({{headline.categories.lookup.n_questions}} questions at {{scope.repeats}} repeats).
@@ -70,6 +69,8 @@ Each category has {{headline.categories.lookup.n_items}} items per configuration
 | Evidence limits | {{headline.categories.evidence-limits.configurations.agent.correct}}/{{headline.categories.evidence-limits.configurations.agent.n_items}} ({{headline.categories.evidence-limits.configurations.agent.correctness|pct}}) | {{headline.categories.evidence-limits.configurations.agent.claim_coverage|pct}} | {{headline.categories.evidence-limits.configurations.agent.evidence_support|pct}} | {{headline.categories.evidence-limits.configurations.no_tools.correct}}/{{headline.categories.evidence-limits.configurations.no_tools.n_items}} ({{headline.categories.evidence-limits.configurations.no_tools.correctness|pct}}) | {{headline.categories.evidence-limits.configurations.unhelpful_prompt.correct}}/{{headline.categories.evidence-limits.configurations.unhelpful_prompt.n_items}} ({{headline.categories.evidence-limits.configurations.unhelpful_prompt.correctness|pct}}) |
 | Not in snapshot | {{headline.categories.not-in-snapshot.configurations.agent.correct}}/{{headline.categories.not-in-snapshot.configurations.agent.n_items}} ({{headline.categories.not-in-snapshot.configurations.agent.correctness|pct}}) | {{headline.categories.not-in-snapshot.configurations.agent.claim_coverage|pct}} | {{headline.categories.not-in-snapshot.configurations.agent.evidence_support|pct}} | {{headline.categories.not-in-snapshot.configurations.no_tools.correct}}/{{headline.categories.not-in-snapshot.configurations.no_tools.n_items}} ({{headline.categories.not-in-snapshot.configurations.no_tools.correctness|pct}}) | {{headline.categories.not-in-snapshot.configurations.unhelpful_prompt.correct}}/{{headline.categories.not-in-snapshot.configurations.unhelpful_prompt.n_items}} ({{headline.categories.not-in-snapshot.configurations.unhelpful_prompt.correctness|pct}}) |
 
+The no-tools control scores higher than the agent on not-in-snapshot ({{headline.categories.not-in-snapshot.configurations.no_tools.correctness|pct}} against {{headline.categories.not-in-snapshot.configurations.agent.correctness|pct}}) because of the {{headline.remaining_wrong_status.count}} wrong-status items described under Limitations.
+
 Agent versus no-tools on lookup questions: {{headline.lookup_agent_vs_no_tools.agent_correct}}/{{headline.lookup_agent_vs_no_tools.agent_n_items}} ({{headline.lookup_agent_vs_no_tools.agent_correctness|pct}}) versus {{headline.lookup_agent_vs_no_tools.no_tools_correct}}/{{headline.lookup_agent_vs_no_tools.no_tools_n_items}} ({{headline.lookup_agent_vs_no_tools.no_tools_correctness|pct}}).
 
 ### Correctness against support
@@ -80,7 +81,7 @@ Agent versus no-tools on lookup questions: {{headline.lookup_agent_vs_no_tools.a
 | Incorrect | {{headline.agent_correctness_by_support.rows.incorrect.supported}} | {{headline.agent_correctness_by_support.rows.incorrect.not_supported}} | {{headline.agent_correctness_by_support.rows.incorrect.no_checkable_claims}} | {{headline.agent_correctness_by_support.rows.incorrect.total}} |
 | Total | {{headline.agent_correctness_by_support.totals.supported}} | {{headline.agent_correctness_by_support.totals.not_supported}} | {{headline.agent_correctness_by_support.totals.no_checkable_claims}} | {{headline.agent_correctness_by_support.totals.total}} |
 
-The headline gap is **{{headline.agent_correctness_by_support.correct_but_unsupported}} correct-but-unsupported** items against {{headline.agent_correctness_by_support.correct_and_supported}} correct-and-supported items; the remaining correct items have no checkable claims.
+The headline gap is **{{headline.agent_correctness_by_support.correct_but_unsupported}} correct-but-unsupported** items against {{headline.agent_correctness_by_support.correct_and_supported}} correct-and-supported items, with the remaining correct items carrying no checkable claims; the {{headline.agent_correctness_by_support.correct_but_unsupported}} correct-but-unsupported items are dominated by the auditor record-matching limit documented under Limitations, where two hand-labelled samples found {{hand_checks.misattributed_samples.pooled.genuine_misattributed}} of {{hand_checks.misattributed_samples.pooled.total}} genuine misattributions.
 
 ### By disease, well-studied split and repeat
 

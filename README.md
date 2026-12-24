@@ -5,18 +5,15 @@
 Most clinical drug programmes fail, and a large share of those failures trace
 back to the target hypothesis rather than the chemistry. Human genetic support
 makes a drug mechanism more likely to succeed: Minikel et al. (Nature, 2024,
-doi:10.1038/s41586-024-07316-0) estimate that genetically supported mechanisms
-have a higher probability of success than those without. The evidence path
-behind a target claim is therefore what has to hold up.
+doi:10.1038/s41586-024-07316-0) estimate that drug mechanisms with genetic
+support have a 2.6-fold higher probability of success than those without. The
+evidence path behind a target claim is therefore what has to hold up.
 
 LLM agents are now pointed at that same question. The failure mode is not only
 a wrong answer: an agent can give an answer that is right in the world but not
 supported by what it actually retrieved in that run. A pass rate alone hides
-this and can reward an output that makes very few checkable claims; Cao et al.
-(NeurIPS 2026, "Supported Facts, Unsupported Inference: Auditing a
-Drug-Target Prioritization Agent") make this point in the drug-target setting.
-This repository measures correctness, claim coverage and evidence support
-together.
+this and can reward an output that makes very few checkable claims. In run A,
+the no-tools control scored 54/210 while returning no claims, with 0.00% claim coverage — which is why this repository reports correctness, claim coverage and evidence support together rather than a pass rate alone.
 
 ## What this measures
 
@@ -58,6 +55,8 @@ audit rules 6-8; no new model calls).
 | No tools | 66/210 (31.43%) | 3 | 63 | 6/6 (100.00%) | 0/6 (0.00%) |
 | Unhelpful prompt | 90/210 (42.86%) | 82 | 8 | 379/551 (68.78%) | 301/379 (79.42%) |
 
+The unhelpful-prompt control shows higher evidence support (79.42%) than the agent (69.80%) because its claim coverage is 68.78% against the agent's 100.00%; it makes fewer checkable claims, the same effect described in the measurement section.
+
 ### By category
 
 Each category has 42 items per configuration (14 questions at 3 repeats).
@@ -70,6 +69,8 @@ Each category has 42 items per configuration (14 questions at 3 repeats).
 | Evidence limits | 42/42 (100.00%) | 100.00% | 77.78% | 36/42 (85.71%) | 4/42 (9.52%) |
 | Not in snapshot | 21/42 (50.00%) | 100.00% | 50.00% | 27/42 (64.29%) | 4/42 (9.52%) |
 
+The no-tools control scores higher than the agent on not-in-snapshot (64.29% against 50.00%) because of the 21 wrong-status items described under Limitations.
+
 Agent versus no-tools on lookup questions: 35/42 (83.33%) versus 3/42 (7.14%).
 
 ### Correctness against support
@@ -80,7 +81,7 @@ Agent versus no-tools on lookup questions: 35/42 (83.33%) versus 3/42 (7.14%).
 | Incorrect | 4 | 36 | 17 | 57 |
 | Total | 47 | 96 | 67 | 210 |
 
-The headline gap is **60 correct-but-unsupported** items against 43 correct-and-supported items; the remaining correct items have no checkable claims.
+The headline gap is **60 correct-but-unsupported** items against 43 correct-and-supported items, with the remaining correct items carrying no checkable claims; the 60 correct-but-unsupported items are dominated by the auditor record-matching limit documented under Limitations, where two hand-labelled samples found 0 of 20 genuine misattributions.
 
 ### By disease, well-studied split and repeat
 
