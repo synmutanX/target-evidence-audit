@@ -1,0 +1,1987 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description"
+    content="Local target-evidence audit: question, claims, records, and audit status.">
+  <title>Target Evidence Audit</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f2f5f8;
+      --surface: #ffffff;
+      --ink: #17212b;
+      --muted: #566676;
+      --line: #d6dfe8;
+      --accent: #1f5578;
+      --accent-strong: #153d58;
+      --green-bg: #e7f7ee;
+      --green-border: #1f8a4c;
+      --green-ink: #0e5a2e;
+      --amber-bg: #fff5dc;
+      --amber-border: #b87400;
+      --amber-ink: #6b4200;
+      --purple-bg: #f1ecff;
+      --purple-border: #6b46c1;
+      --purple-ink: #4a238c;
+      --red-bg: #fdecec;
+      --red-border: #c62828;
+      --red-ink: #8e1b1b;
+      --orange-bg: #fff0e4;
+      --orange-border: #cf4d14;
+      --orange-ink: #7e300b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.5;
+    }
+
+    .wrap {
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0.75rem;
+      z-index: 10;
+      padding: 0.45rem 0.7rem;
+      background: var(--surface);
+      color: var(--accent-strong);
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+    }
+
+    .site-header {
+      padding: 2.2rem 0 1.9rem;
+      color: #ffffff;
+      background: linear-gradient(135deg, #123a57 0%, #1d5d76 100%);
+      border-bottom: 4px solid #d6a84b;
+    }
+
+    .eyebrow {
+      margin: 0 0 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #cfe7f2;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.8rem, 4vw, 2.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+    }
+
+    .subtitle {
+      max-width: 800px;
+      margin: 0.7rem 0 0;
+      font-size: 1.02rem;
+      line-height: 1.55;
+      color: #e5f3f9;
+    }
+
+    main {
+      padding: 0.25rem 0 2rem;
+    }
+
+    .panel {
+      margin-top: 1.1rem;
+      padding: 1.2rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 2px 10px rgba(16, 42, 67, 0.05);
+    }
+
+    .ask-panel {
+      margin-top: 1.35rem;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      line-height: 1.3;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.9rem;
+    }
+
+    .hint {
+      margin: 0.35rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    .ask-form {
+      display: grid;
+      gap: 0.45rem;
+      margin-top: 0.85rem;
+    }
+
+    label {
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    textarea,
+    input[type="text"] {
+      width: 100%;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid #b8c6d4;
+      border-radius: 9px;
+      background: #ffffff;
+      color: var(--ink);
+      font: inherit;
+      line-height: 1.45;
+    }
+
+    textarea {
+      min-height: 5.2rem;
+      resize: vertical;
+    }
+
+    textarea:focus,
+    input[type="text"]:focus {
+      outline: 3px solid rgba(31, 85, 120, 0.25);
+      border-color: #2b6f8f;
+    }
+
+    .form-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 0.75rem 1rem;
+      margin-top: 0.2rem;
+    }
+
+    .field {
+      flex: 1 1 320px;
+      display: grid;
+      gap: 0.3rem;
+      min-width: 0;
+    }
+
+    .submit-field {
+      flex: 0 0 auto;
+    }
+
+    .primary-button,
+    .rating-button {
+      border-radius: 9px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-button {
+      min-height: 2.55rem;
+      padding: 0.55rem 1.25rem;
+      border: 1px solid var(--accent-strong);
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .primary-button:hover:not(:disabled) {
+      background: var(--accent-strong);
+    }
+
+    .primary-button:disabled {
+      cursor: wait;
+      opacity: 0.68;
+    }
+
+    button:focus-visible,
+    summary:focus-visible,
+    a:focus-visible {
+      outline: 3px solid rgba(31, 85, 120, 0.35);
+      outline-offset: 2px;
+    }
+
+    .form-message {
+      min-height: 1.25rem;
+      margin: 0.65rem 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .legend-panel {
+      padding: 0.9rem 1.15rem;
+    }
+
+    .legend-heading {
+      margin: 0 0 0.45rem;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .legend-rows {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .legend-label {
+      min-width: 5.9rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .legend-note {
+      margin-top: 0.6rem;
+    }
+
+    .status-answered {
+      --status-bg: var(--green-bg);
+      --status-border: var(--green-border);
+      --status-ink: var(--green-ink);
+    }
+
+    .status-insufficient_evidence {
+      --status-bg: var(--amber-bg);
+      --status-border: var(--amber-border);
+      --status-ink: var(--amber-ink);
+    }
+
+    .status-not_in_snapshot {
+      --status-bg: var(--purple-bg);
+      --status-border: var(--purple-border);
+      --status-ink: var(--purple-ink);
+    }
+
+    .status-error {
+      --status-bg: var(--red-bg);
+      --status-border: var(--red-border);
+      --status-ink: var(--red-ink);
+    }
+
+    .status-budget_stopped {
+      --status-bg: var(--orange-bg);
+      --status-border: var(--orange-border);
+      --status-ink: var(--orange-ink);
+    }
+
+    .status-loading {
+      --status-bg: #eef4fa;
+      --status-border: #5f82a3;
+      --status-ink: #234a6b;
+    }
+
+    .status-chip,
+    .status-badge,
+    .audit-badge,
+    .flag-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .status-chip,
+    .status-badge {
+      border-color: var(--status-border, var(--line));
+      background: var(--status-bg, #eef1f5);
+      color: var(--status-ink, var(--ink));
+    }
+
+    .status-chip {
+      padding: 0.22rem 0.58rem;
+      font-size: 0.78rem;
+    }
+
+    .status-badge {
+      padding: 0.34rem 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    .status-chip::before,
+    .status-badge::before {
+      content: "";
+      width: 0.55rem;
+      height: 0.55rem;
+      flex: none;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .audit-supported {
+      border-color: var(--green-border);
+      background: var(--green-bg);
+      color: var(--green-ink);
+    }
+
+    .audit-misattributed,
+    .audit-unsupported {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+      color: var(--red-ink);
+    }
+
+    .audit-uncheckable {
+      border-color: #7b8794;
+      background: #eef1f5;
+      color: #3f4b57;
+    }
+
+    .audit-badge {
+      padding: 0.25rem 0.6rem;
+      font-size: 0.8rem;
+    }
+
+    .flag-pill {
+      padding: 0.22rem 0.52rem;
+      border-color: #a41616;
+      background: #a41616;
+      color: #ffffff;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+    }
+
+    .result-region {
+      margin-top: 0.25rem;
+    }
+
+    .empty-state {
+      margin-top: 1.1rem;
+      padding: 1.2rem 1.25rem;
+      background: #f9fbfc;
+      border: 1px dashed #aebfce;
+      border-radius: 14px;
+      color: var(--muted);
+    }
+
+    .empty-state h2 {
+      margin: 0 0 0.35rem;
+      color: var(--ink);
+      font-size: 1.05rem;
+    }
+
+    .empty-state p {
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.9em;
+    }
+
+    .result-panel {
+      margin-top: 1.1rem;
+      padding: 1.2rem 1.25rem;
+      border: 1px solid var(--status-border, var(--line));
+      border-left: 8px solid var(--status-border, var(--line));
+      border-radius: 14px;
+      background: var(--surface);
+      box-shadow: 0 2px 10px rgba(16, 42, 67, 0.05);
+    }
+
+    .result-panel.status-answered {
+      background: #f4fbf7;
+    }
+
+    .result-panel.status-insufficient_evidence {
+      background: #fffaef;
+    }
+
+    .result-panel.status-not_in_snapshot {
+      background: #f8f5ff;
+    }
+
+    .result-panel.status-error {
+      background: #fff4f4;
+    }
+
+    .result-panel.status-budget_stopped {
+      background: #fff7ef;
+    }
+
+    .result-panel.status-loading {
+      background: #f6f9fc;
+    }
+
+    .result-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .status-title {
+      color: var(--status-ink, var(--ink));
+      font-size: 1.16rem;
+      font-weight: 800;
+    }
+
+    .status-explanation {
+      margin: 0.65rem 0 0;
+      font-size: 0.98rem;
+      line-height: 1.5;
+    }
+
+    .result-detail {
+      margin-top: 0.7rem;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--status-border, var(--line));
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.8);
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .error-detail {
+      border-color: var(--red-border);
+      background: #fff0f0;
+      color: #701515;
+    }
+
+    .budget-detail {
+      border-color: var(--orange-border);
+      background: #fff2e6;
+      color: #6d2909;
+    }
+
+    .verdict-box {
+      margin-top: 0.9rem;
+      padding: 0.85rem 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #ffffff;
+    }
+
+    .verdict-heading {
+      margin: 0 0 0.25rem;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .verdict-text {
+      margin: 0;
+      font-size: 1.04rem;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .verdict-missing {
+      margin: 0.85rem 0 0;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .result-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.55rem 0.9rem;
+      margin: 0.95rem 0 0;
+      padding-top: 0.8rem;
+      border-top: 1px solid rgba(23, 33, 43, 0.14);
+    }
+
+    .meta-item {
+      min-width: 0;
+    }
+
+    .meta-item.meta-wide {
+      grid-column: 1 / -1;
+    }
+
+    .meta-item dt {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .meta-item dd {
+      margin: 0.15rem 0 0;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86em;
+    }
+
+    .loading-message {
+      margin: 0;
+      font-weight: 700;
+      color: var(--status-ink, var(--ink));
+    }
+
+    .loading-question {
+      margin: 0.4rem 0 0;
+      color: var(--muted);
+      overflow-wrap: anywhere;
+    }
+
+    .claims-section {
+      margin-top: 1.25rem;
+    }
+
+    .claims-heading-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .audit-note {
+      margin: 0.4rem 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .audit-summary {
+      margin: 0.55rem 0 0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #334454;
+    }
+
+    .flagged-summary {
+      margin-top: 0.65rem;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--red-border);
+      border-left: 5px solid var(--red-border);
+      border-radius: 9px;
+      background: var(--red-bg);
+      color: var(--red-ink);
+      font-size: 0.9rem;
+    }
+
+    .claims-empty {
+      margin-top: 0.75rem;
+      padding: 0.85rem 0.95rem;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: #f9fbfc;
+      color: var(--muted);
+    }
+
+    .claims-empty p {
+      margin: 0;
+    }
+
+    .claim-list {
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 0.8rem;
+    }
+
+    .claim-card {
+      padding: 1rem 1.05rem;
+      border: 1px solid var(--line);
+      border-left: 4px solid #8fa3b5;
+      border-radius: 12px;
+      background: #ffffff;
+      box-shadow: 0 1px 5px rgba(16, 42, 67, 0.04);
+    }
+
+    .claim-card.claim-flagged {
+      border-left-color: var(--red-border);
+      background: linear-gradient(90deg, #fff5f5 0%, #ffffff 260px);
+    }
+
+    .claim-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .claim-number {
+      font-size: 0.95rem;
+      font-weight: 800;
+    }
+
+    .claim-type {
+      padding: 0.18rem 0.45rem;
+      border: 1px solid #c9d8e5;
+      border-radius: 6px;
+      background: #f1f6fa;
+      color: #234a6b;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      overflow-wrap: anywhere;
+    }
+
+    .claim-text {
+      margin: 0.15rem 0 0.7rem;
+      font-size: 1.04rem;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .claim-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.45rem 0.9rem;
+      margin: 0 0 0.65rem;
+    }
+
+    .claim-fields div,
+    .details-list div {
+      min-width: 0;
+    }
+
+    .claim-fields dt,
+    .details-list dt {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .claim-fields dd,
+    .details-list dd {
+      margin: 0.1rem 0 0;
+      overflow-wrap: anywhere;
+      white-space: pre-wrap;
+    }
+
+    .claim-fields dd {
+      font-size: 0.92rem;
+      line-height: 1.4;
+    }
+
+    .evidence-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.35rem 0.55rem;
+      margin: 0.35rem 0 0;
+    }
+
+    .evidence-label {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .evidence-links {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .evidence-link {
+      display: inline-block;
+      max-width: 100%;
+      padding: 0.16rem 0.45rem;
+      border: 1px solid #b9d1e6;
+      border-radius: 6px;
+      background: #eef5fb;
+      color: #124a73;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8rem;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .evidence-link:hover {
+      background: #dfeef9;
+      text-decoration: underline;
+    }
+
+    .no-evidence {
+      color: var(--red-ink);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .audit-reason {
+      margin: 0.5rem 0 0;
+      font-size: 0.9rem;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .claim-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      gap: 0.65rem 1rem;
+      margin-top: 0.7rem;
+      padding-top: 0.65rem;
+      border-top: 1px dashed var(--line);
+    }
+
+    .claim-details {
+      flex: 1 1 250px;
+      min-width: 0;
+    }
+
+    .claim-details summary {
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .details-body {
+      margin-top: 0.5rem;
+      padding: 0.6rem 0.7rem;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+
+    .details-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.4rem 0.75rem;
+      margin: 0;
+    }
+
+    .details-list dd {
+      font-size: 0.84rem;
+      line-height: 1.4;
+    }
+
+    .details-note {
+      margin: 0.5rem 0 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .rating-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .rating-label {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .rating-button {
+      padding: 0.32rem 0.65rem;
+      border: 1px solid #b8c6d4;
+      background: #ffffff;
+      color: var(--ink);
+      font-size: 0.82rem;
+    }
+
+    .rating-button:hover {
+      border-color: var(--accent);
+      background: #f1f6fa;
+    }
+
+    .rating-button[aria-pressed="true"] {
+      border-color: var(--accent-strong);
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .feedback-ack {
+      flex-basis: 100%;
+      min-height: 1.05rem;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    .privacy-panel {
+      border-left: 5px solid #93a9bb;
+      background: #fbfcfd;
+    }
+
+    .privacy-panel p {
+      margin: 0.45rem 0 0;
+      color: #344454;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .site-footer {
+      padding: 0.2rem 0 2rem;
+      color: var(--muted);
+      font-size: 0.82rem;
+      text-align: center;
+    }
+
+    noscript .panel {
+      border-color: var(--red-border);
+      background: var(--red-bg);
+      color: var(--red-ink);
+    }
+
+    @media (max-width: 720px) {
+      .wrap {
+        width: min(100% - 1.2rem, 1120px);
+      }
+
+      .site-header {
+        padding: 1.7rem 0 1.5rem;
+      }
+
+      .panel,
+      .result-panel {
+        padding: 1rem;
+      }
+
+      .claim-fields,
+      .result-meta,
+      .details-list {
+        grid-template-columns: 1fr;
+      }
+
+      .meta-item.meta-wide {
+        grid-column: auto;
+      }
+
+      .rating-group {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Pinned Open Targets snapshot &middot; local evidence audit</p>
+      <h1>Target Evidence Audit</h1>
+      <p class="subtitle">
+        Ask a target&ndash;disease question and inspect every claim: the snapshot
+        record ids it cites, whether the records retrieved in this run support
+        it, and which claims are flagged.
+      </p>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <noscript>
+      <div class="panel">
+        This page needs JavaScript to call <code>/ask</code> and render audited
+        claims. The API endpoints remain available directly.
+      </div>
+    </noscript>
+
+    <section class="panel ask-panel" aria-labelledby="ask-heading">
+      <div class="section-heading">
+        <h2 id="ask-heading">Ask the snapshot</h2>
+        <p class="hint">
+          The configured LLM answers with snapshot tools; each claim is then
+          audited against the trace of records actually retrieved in this run.
+        </p>
+      </div>
+
+      <form id="ask-form" class="ask-form">
+        <label for="question">Question</label>
+        <textarea id="question" name="question" rows="3" required
+          placeholder="e.g. What is the KCNJ11 association score in type 2 diabetes?"></textarea>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="category">Question category <span class="muted">(optional)</span></label>
+            <input id="category" name="category" type="text" list="category-options"
+              autocomplete="off" placeholder="Auto-detect, or enter a category">
+            <datalist id="category-options">
+              <option value="lookup"></option>
+              <option value="comparison"></option>
+              <option value="multi-hop"></option>
+              <option value="evidence-limits"></option>
+              <option value="not-in-snapshot"></option>
+            </datalist>
+          </div>
+          <div class="submit-field">
+            <button id="ask-button" class="primary-button" type="submit">Ask</button>
+          </div>
+        </div>
+      </form>
+
+      <p id="form-message" class="form-message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel legend-panel" aria-labelledby="legend-heading">
+      <h2 id="legend-heading" class="legend-heading">Status key</h2>
+      <div class="legend-rows">
+        <div class="legend-row">
+          <span class="legend-label">Answer status</span>
+          <span class="status-chip status-answered">answered</span>
+          <span class="status-chip status-insufficient_evidence">insufficient_evidence</span>
+          <span class="status-chip status-not_in_snapshot">not_in_snapshot</span>
+          <span class="status-chip status-error">error</span>
+          <span class="status-chip status-budget_stopped">budget_stopped</span>
+        </div>
+        <div class="legend-row">
+          <span class="legend-label">Claim audit</span>
+          <span class="audit-badge audit-supported">supported</span>
+          <span class="audit-badge audit-misattributed">misattributed</span>
+          <span class="audit-badge audit-unsupported">unsupported</span>
+          <span class="audit-badge audit-uncheckable">uncheckable</span>
+          <span class="flag-pill">FLAGGED</span>
+        </div>
+      </div>
+      <p class="hint legend-note">
+        <strong>answered</strong> means the requested evidence is present in
+        retrieved records; <strong>insufficient_evidence</strong> means the
+        snapshot retrieved the target/context but not the requested field;
+        <strong>not_in_snapshot</strong> means the requested evidence type or
+        measurement is outside this snapshot. <strong>error</strong> means the
+        request or agent failed and error text is shown;
+        <strong>budget_stopped</strong> means a configured budget cap was hit,
+        so the partial result is not complete. Audit status is a record-matching
+        signal against records retrieved in this run, not ground truth.
+      </p>
+    </section>
+
+    <section id="result-region" class="result-region" aria-live="polite" aria-busy="false">
+      <div class="empty-state">
+        <h2>No question asked yet</h2>
+        <p>
+          Enter a question above, or open this page with
+          <code>?question=...&amp;autorun=1</code> to submit automatically (also
+          supports an optional <code>&amp;category=...</code>).
+        </p>
+      </div>
+    </section>
+
+    <section class="panel privacy-panel" aria-labelledby="privacy-heading">
+      <h2 id="privacy-heading">Privacy and feedback</h2>
+      <p>
+        <strong>Local and anonymous.</strong> This service runs locally, with
+        no personal identifiers collected. Feedback is instrumentation with no real users yet.
+        Expanding a claim or clicking Useful / Not useful sends only the run id,
+        question, optional question category, claim index and type, event, and
+        rating to this local service. Feedback log records contain no client IP,
+        user-agent, or user identity fields. Please do not enter personal
+        information into questions.
+      </p>
+      <p>
+        Feedback is appended to the gitignored local
+        <code>results/feedback.jsonl</code> log and can be summarised with
+        <code>scripts/summarise_feedback.py</code>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    Target Evidence Audit &middot; local demonstration on a pinned snapshot &middot;
+    not a clinical tool
+  </footer>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const ALLOWED_AUDIT_STATUSES = new Set([
+        "supported",
+        "misattributed",
+        "unsupported",
+        "uncheckable",
+      ]);
+
+      const STATUS_META = {
+        answered: {
+          label: "answered",
+          title: "Answered",
+          explanation:
+            "The agent returned a structured answer. Every claim is audited " +
+            "against the snapshot records actually retrieved in this run.",
+        },
+        insufficient_evidence: {
+          label: "insufficient_evidence",
+          title: "Insufficient evidence",
+          explanation:
+            "The snapshot has no record for the requested field or evidence, " +
+            "so the agent did not make an unsupported claim. This preserved " +
+            "status is a refusal, not an empty answer.",
+        },
+        not_in_snapshot: {
+          label: "not_in_snapshot",
+          title: "Not in snapshot",
+          explanation:
+            "The requested evidence type, field, or measurement is outside the " +
+            "pinned snapshot. This preserved status is a refusal, not an answer " +
+            "from model memory.",
+        },
+        error: {
+          label: "error",
+          title: "Error",
+          explanation:
+            "The request did not produce a complete audited answer. The error " +
+            "details below are shown instead of an empty answer.",
+        },
+        budget_stopped: {
+          label: "budget_stopped",
+          title: "Budget stopped",
+          explanation:
+            "The run reached a configured model, token, or cost cap before " +
+            "finishing. This is not a complete answer; the stop reason and any " +
+            "partial content are shown below.",
+        },
+      };
+
+      const AUDIT_REASON_FALLBACK = {
+        supported: "All cited retrieved record(s) bear out the claim.",
+        misattributed:
+          "A cited record was retrieved in this run but does not bear out the claim.",
+        unsupported:
+          "A cited record was not retrieved in this run, or the claim cites no evidence ids.",
+        uncheckable: "The claim type is outside the checkable vocabulary.",
+      };
+
+      const form = document.getElementById("ask-form");
+      const questionInput = document.getElementById("question");
+      const categoryInput = document.getElementById("category");
+      const askButton = document.getElementById("ask-button");
+      const formMessage = document.getElementById("form-message");
+      const resultRegion = document.getElementById("result-region");
+
+      let requestSequence = 0;
+
+      function isRecord(value) {
+        return value !== null && typeof value === "object" && !Array.isArray(value);
+      }
+
+      function el(tagName, className, text) {
+        const node = document.createElement(tagName);
+        if (className) {
+          node.className = className;
+        }
+        if (text !== undefined && text !== null) {
+          node.textContent = String(text);
+        }
+        return node;
+      }
+
+      function optionalString(value) {
+        if (typeof value === "string") {
+          const trimmed = value.trim();
+          return trimmed || null;
+        }
+        if (value === null || value === undefined) {
+          return null;
+        }
+        return String(value).trim() || null;
+      }
+
+      function firstNonEmptyString(...values) {
+        for (const value of values) {
+          if (typeof value === "string" && value.trim()) {
+            return value.trim();
+          }
+        }
+        return "";
+      }
+
+      function formatValue(value) {
+        if (value === null) {
+          return "null";
+        }
+        if (value === undefined) {
+          return "(not provided)";
+        }
+        if (typeof value === "string") {
+          return value.trim() ? value : "(empty string)";
+        }
+        if (typeof value === "number" || typeof value === "boolean") {
+          return String(value);
+        }
+        try {
+          const formatted = JSON.stringify(value, null, 2);
+          return formatted === undefined ? String(value) : formatted;
+        } catch (_error) {
+          return String(value);
+        }
+      }
+
+      function getErrorMessage(value) {
+        if (value === null || value === undefined) {
+          return "";
+        }
+        if (typeof value === "string") {
+          return value.trim();
+        }
+        if (typeof value === "boolean") {
+          return value ? "The service reported an error." : "";
+        }
+        if (typeof value === "number") {
+          return String(value);
+        }
+        if (isRecord(value)) {
+          for (const key of ["message", "detail", "error"]) {
+            const candidate = getErrorMessage(value[key]);
+            if (candidate) {
+              return candidate;
+            }
+          }
+          if (!Object.keys(value).length) {
+            return "";
+          }
+          return formatValue(value);
+        }
+        return formatValue(value);
+      }
+
+      function normaliseNonNegativeIndex(value, fallback) {
+        if (typeof value === "number" && Number.isInteger(value) && value >= 0) {
+          return value;
+        }
+        if (typeof value === "string" && /^\d+$/.test(value.trim())) {
+          return Number(value.trim());
+        }
+        return fallback;
+      }
+
+      function normaliseEvidenceId(value) {
+        if (typeof value === "string") {
+          return value.trim();
+        }
+        if (typeof value === "number" && Number.isFinite(value)) {
+          return String(value);
+        }
+        if (isRecord(value) && typeof value.record_id === "string") {
+          return value.record_id.trim();
+        }
+        return "";
+      }
+
+      function extractEvidenceIds(claim, detail) {
+        let rawIds = [];
+        if (Array.isArray(claim.evidence_ids)) {
+          rawIds = claim.evidence_ids;
+        } else if (typeof claim.evidence_ids === "string") {
+          rawIds = [claim.evidence_ids];
+        } else if (Array.isArray(detail.evidence_ids)) {
+          rawIds = detail.evidence_ids;
+        }
+        if (!rawIds.length && Array.isArray(claim.record_links)) {
+          rawIds = claim.record_links.map((link) =>
+            isRecord(link) ? link.record_id : link
+          );
+        }
+        return rawIds.map(normaliseEvidenceId).filter((item) => item !== "");
+      }
+
+      function normaliseAuditStatus(rawStatus, claim, detail) {
+        let candidate = "";
+        if (typeof rawStatus === "string") {
+          candidate = rawStatus.trim().toLowerCase().replace(/[\s-]+/g, "_");
+        }
+        if (ALLOWED_AUDIT_STATUSES.has(candidate)) {
+          return candidate;
+        }
+        if (claim.supported === true || detail.supported === true) {
+          return "supported";
+        }
+        return "uncheckable";
+      }
+
+      function rawClaimsFor(data) {
+        const answer = isRecord(data.answer) ? data.answer : null;
+        const audit = isRecord(data.audit) ? data.audit : null;
+        if (Array.isArray(data.claims) && data.claims.length) {
+          return data.claims;
+        }
+        if (answer && Array.isArray(answer.claims) && answer.claims.length) {
+          return answer.claims;
+        }
+        if (Array.isArray(data.claims)) {
+          return data.claims;
+        }
+        if (answer && Array.isArray(answer.claims)) {
+          return answer.claims;
+        }
+        if (audit && Array.isArray(audit.details)) {
+          return audit.details;
+        }
+        return [];
+      }
+
+      function normaliseClaims(data) {
+        const audit = isRecord(data.audit) ? data.audit : null;
+        const detailMap = new Map();
+        if (audit && Array.isArray(audit.details)) {
+          audit.details.forEach((item, position) => {
+            if (!isRecord(item)) {
+              return;
+            }
+            const index = normaliseNonNegativeIndex(item.index, position);
+            if (!detailMap.has(index)) {
+              detailMap.set(index, item);
+            }
+          });
+        }
+
+        const rawClaims = rawClaimsFor(data);
+
+        return rawClaims.map((raw, position) => {
+          const claim = isRecord(raw) ? raw : {};
+          const index = normaliseNonNegativeIndex(claim.index, position);
+          const detail = detailMap.get(index) || detailMap.get(position) || {};
+          const rawStatus =
+            claim.audit_status ?? claim.auditStatus ?? detail.audit_status ?? detail.status;
+          const auditStatus = normaliseAuditStatus(rawStatus, claim, detail);
+          const rawReason =
+            claim.audit_reason ?? claim.auditReason ?? detail.audit_reason ?? detail.reason;
+          const reason = firstNonEmptyString(rawReason) ||
+            AUDIT_REASON_FALLBACK[auditStatus];
+          const typeValue = claim.type;
+          const rawType =
+            typeof typeValue === "string" ? typeValue.trim()
+              : (typeValue === null || typeValue === undefined ? "" : String(typeValue));
+          const rawText = firstNonEmptyString(claim.text);
+          return {
+            index,
+            position,
+            text: rawText || "(No claim text was returned.)",
+            rawType,
+            typeDisplay: rawType || "(not provided)",
+            subject: claim.subject,
+            predicate: claim.predicate,
+            object: claim.object,
+            evidence_ids: extractEvidenceIds(claim, detail),
+            audit_status: auditStatus,
+            audit_reason: reason,
+            matched_record_id: firstNonEmptyString(
+              detail.matched_record_id,
+              claim.matched_record_id,
+            ),
+          };
+        });
+      }
+
+      function resolveDisplayStatus(data) {
+        const answer = isRecord(data.answer) ? data.answer : null;
+        const rawStatus =
+          typeof data.status === "string" ? data.status.trim().toLowerCase() : "";
+        const answerStatus =
+          answer && typeof answer.status === "string"
+            ? answer.status.trim().toLowerCase()
+            : "";
+        const rawClaims = rawClaimsFor(data);
+        const hasClaims = rawClaims.length > 0;
+        const verdict = firstNonEmptyString(data.verdict, answer && answer.verdict);
+        const errorMessage = getErrorMessage(data.error) ||
+          getErrorMessage(answer && answer.error);
+        const hasError = Boolean(
+          errorMessage || data.error_kind || data.schema_failure === true
+        );
+
+        if (
+          data.budget_stopped === true ||
+          rawStatus === "budget_stopped" ||
+          rawStatus === "budget_stop"
+        ) {
+          return "budget_stopped";
+        }
+        if (rawStatus === "error" || rawStatus === "schema_failure") {
+          return "error";
+        }
+        if (
+          rawStatus === "insufficient_evidence" ||
+          rawStatus === "not_in_snapshot"
+        ) {
+          return rawStatus;
+        }
+        if (data.schema_failure === true) {
+          return "error";
+        }
+        if (rawStatus === "answered") {
+          if (hasError && !hasClaims && !verdict) {
+            return "error";
+          }
+          return "answered";
+        }
+        if (
+          answerStatus === "insufficient_evidence" ||
+          answerStatus === "not_in_snapshot"
+        ) {
+          return answerStatus;
+        }
+        if (answerStatus === "answered") {
+          return "answered";
+        }
+        return "error";
+      }
+
+      function appendMeta(list, label, value, options) {
+        const settings = options || {};
+        const item = el("div", "meta-item" + (settings.wide ? " meta-wide" : ""));
+        item.append(el("dt", "", label));
+        item.append(el("dd", settings.mono ? "mono" : "", value));
+        list.append(item);
+      }
+
+      function appendField(list, label, value) {
+        const item = el("div");
+        item.append(el("dt", "", label));
+        item.append(el("dd", "", formatValue(value)));
+        list.append(item);
+      }
+
+      async function sendClaimFeedback(context, claim, eventName, rating, ackNode, state) {
+        const sequence = ++state.ackSequence;
+        ackNode.textContent = "Saving feedback locally...";
+        const payload = {
+          run_id: context.runId || "",
+          question: context.question || "",
+          question_category: context.questionCategory || null,
+          claim_index: claim.index,
+          claim_type: claim.rawType || "",
+          event: eventName,
+          rating,
+        };
+        try {
+          const response = await fetch("/feedback", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "omit",
+            body: JSON.stringify(payload),
+          });
+          if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+          }
+          if (sequence === state.ackSequence) {
+            let detail = "claim expanded";
+            if (eventName === "claim_rating") {
+              detail = rating === "useful" ? "marked useful" : "marked not useful";
+            }
+            ackNode.textContent = "Feedback recorded locally: " + detail + ".";
+          }
+        } catch (_error) {
+          if (sequence === state.ackSequence) {
+            ackNode.textContent =
+              "Feedback was not recorded locally (server or network error).";
+          }
+        }
+      }
+
+      function buildClaimCard(claim, position, context) {
+        const flagged =
+          claim.audit_status === "unsupported" ||
+          claim.audit_status === "misattributed";
+        const card = el("article", "claim-card" + (flagged ? " claim-flagged" : ""));
+        card.dataset.claimIndex = String(claim.index);
+        card.dataset.auditStatus = claim.audit_status;
+
+        const header = el("div", "claim-header");
+        header.append(el("span", "claim-number", "Claim " + (position + 1)));
+        header.append(el("span", "claim-type", "type: " + claim.typeDisplay));
+        header.append(el(
+          "span",
+          "audit-badge audit-" + claim.audit_status,
+          claim.audit_status,
+        ));
+        if (flagged) {
+          header.append(el("span", "flag-pill", "FLAGGED"));
+        }
+        card.append(header);
+
+        card.append(el("p", "claim-text", claim.text));
+
+        const fields = el("dl", "claim-fields");
+        appendField(fields, "Type", claim.typeDisplay);
+        appendField(fields, "Subject", claim.subject);
+        appendField(fields, "Predicate", claim.predicate);
+        appendField(fields, "Object", claim.object);
+        card.append(fields);
+
+        const evidenceRow = el("div", "evidence-row");
+        evidenceRow.append(el("span", "evidence-label", "Evidence record ids:"));
+        if (!claim.evidence_ids.length) {
+          evidenceRow.append(el("span", "no-evidence", "none cited"));
+        } else {
+          const links = el("span", "evidence-links");
+          claim.evidence_ids.forEach((recordId) => {
+            const link = el("a", "evidence-link", recordId);
+            link.href = "/records/" + encodeURIComponent(recordId);
+            link.setAttribute("target", "_blank");
+            link.setAttribute("rel", "noopener");
+            link.title = "Open snapshot record JSON in a new tab";
+            links.append(link);
+          });
+          evidenceRow.append(links);
+        }
+        card.append(evidenceRow);
+
+        const reason = el("p", "audit-reason");
+        reason.append(el("strong", "", "Audit reason: "));
+        reason.append(document.createTextNode(claim.audit_reason));
+        card.append(reason);
+
+        const actions = el("div", "claim-actions");
+        const details = el("details", "claim-details");
+        details.append(el("summary", "", "Show claim details"));
+        const detailsBody = el("div", "details-body");
+        const detailsList = el("dl", "details-list");
+        const appendDetail = (label, value, mono) => {
+          const item = el("div");
+          item.append(el("dt", "", label));
+          item.append(el("dd", mono ? "mono" : "", value));
+          detailsList.append(item);
+        };
+        appendDetail("Claim index", String(claim.index));
+        appendDetail("Claim type", claim.typeDisplay);
+        appendDetail("Audit status", claim.audit_status);
+        appendDetail(
+          "Matched record id",
+          claim.matched_record_id || "none",
+          Boolean(claim.matched_record_id),
+        );
+        appendDetail(
+          "Evidence record ids",
+          claim.evidence_ids.length ? claim.evidence_ids.join(", ") : "none cited",
+          claim.evidence_ids.length > 0,
+        );
+        detailsBody.append(detailsList);
+        detailsBody.append(el(
+          "p",
+          "details-note",
+          "Audit checks this claim against snapshot records actually retrieved " +
+          "in this run. Expanding records anonymous local feedback for this claim.",
+        ));
+        details.append(detailsBody);
+        actions.append(details);
+
+        const ratingGroup = el("div", "rating-group");
+        ratingGroup.setAttribute("role", "group");
+        ratingGroup.setAttribute(
+          "aria-label",
+          "Was claim " + (position + 1) + " useful?",
+        );
+        ratingGroup.append(el("span", "rating-label", "Was this claim useful?"));
+        const ack = el("span", "feedback-ack", "Local feedback only.");
+        ack.setAttribute("role", "status");
+        ack.setAttribute("aria-live", "polite");
+        const state = { ackSequence: 0 };
+
+        const ratingButtons = [];
+        const makeRatingButton = (label, ratingValue) => {
+          const button = el("button", "rating-button", label);
+          button.type = "button";
+          button.dataset.rating = ratingValue;
+          button.setAttribute("aria-pressed", "false");
+          button.addEventListener("click", () => {
+            ratingButtons.forEach((other) => {
+              other.setAttribute(
+                "aria-pressed",
+                other === button ? "true" : "false",
+              );
+            });
+            sendClaimFeedback(
+              context,
+              claim,
+              "claim_rating",
+              ratingValue,
+              ack,
+              state,
+            );
+          });
+          ratingButtons.push(button);
+          ratingGroup.append(button);
+        };
+        makeRatingButton("Useful", "useful");
+        makeRatingButton("Not useful", "not_useful");
+        actions.append(ratingGroup);
+        actions.append(ack);
+        card.append(actions);
+
+        details.addEventListener("toggle", () => {
+          if (details.open) {
+            sendClaimFeedback(
+              context,
+              claim,
+              "claim_expanded",
+              null,
+              ack,
+              state,
+            );
+          }
+        });
+        return card;
+      }
+
+      function renderResult(data, submitted) {
+        const displayStatus = resolveDisplayStatus(data);
+        const meta = STATUS_META[displayStatus] || STATUS_META.error;
+        const answer = isRecord(data.answer) ? data.answer : null;
+        const claims = normaliseClaims(data);
+        const responseQuestion = firstNonEmptyString(data.question);
+        const question = responseQuestion || submitted.question;
+        const responseCategory = firstNonEmptyString(
+          data.question_category,
+          data.category,
+        );
+        const questionCategory = responseCategory || submitted.category || "";
+        const runId = firstNonEmptyString(data.run_id);
+        const verdict = firstNonEmptyString(data.verdict, answer && answer.verdict);
+
+        let errorText = getErrorMessage(data.error) ||
+          getErrorMessage(answer && answer.error);
+        if (displayStatus === "error" && !errorText) {
+          errorText = "The service returned an error status without an error message.";
+        }
+        const schemaFailure = data.schema_failure === true;
+        const budgetStopped =
+          displayStatus === "budget_stopped" || data.budget_stopped === true;
+        let budgetReason = firstNonEmptyString(data.budget_stop_reason);
+        if (budgetStopped && !budgetReason) {
+          const rawReason = data.budget_stop_reason;
+          if (
+            rawReason !== null &&
+            rawReason !== undefined &&
+            String(rawReason).trim()
+          ) {
+            budgetReason = String(rawReason).trim();
+          } else {
+            budgetReason =
+              "No budget_stop_reason was supplied; the run reached a " +
+              "configured budget cap.";
+          }
+        }
+        const errorKind = firstNonEmptyString(data.error_kind);
+
+        const fragment = document.createDocumentFragment();
+        const panel = el("section", "result-panel status-" + displayStatus);
+        panel.dataset.status = displayStatus;
+
+        const top = el("div", "result-top");
+        top.append(el(
+          "span",
+          "status-badge status-" + displayStatus,
+          meta.label,
+        ));
+        top.append(el("span", "status-title", meta.title));
+        panel.append(top);
+        panel.append(el("p", "status-explanation", meta.explanation));
+
+        if (errorText) {
+          const box = el("div", "result-detail error-detail");
+          box.append(el("strong", "", "Error: "));
+          box.append(el("span", "", errorText));
+          panel.append(box);
+        }
+        if (schemaFailure) {
+          const box = el("div", "result-detail error-detail");
+          box.append(el("strong", "", "Schema failure: "));
+          box.append(el(
+            "span",
+            "",
+            "The model output did not conform to the structured-answer schema.",
+          ));
+          panel.append(box);
+        }
+        if (budgetStopped) {
+          const box = el("div", "result-detail budget-detail");
+          box.append(el("strong", "", "Budget stop reason: "));
+          box.append(el("span", "", budgetReason));
+          panel.append(box);
+        }
+        if (errorKind) {
+          const box = el("div", "result-detail");
+          box.append(el("strong", "", "Error kind: "));
+          box.append(el("code", "", errorKind));
+          panel.append(box);
+        }
+
+        if (verdict) {
+          const verdictBox = el("div", "verdict-box");
+          verdictBox.append(el(
+            "h2",
+            "verdict-heading",
+            displayStatus === "budget_stopped" ? "Partial verdict" : "Verdict",
+          ));
+          verdictBox.append(el("p", "verdict-text", verdict));
+          panel.append(verdictBox);
+        } else if (displayStatus === "error" || displayStatus === "budget_stopped") {
+          panel.append(el(
+            "p",
+            "verdict-missing",
+            "No complete verdict is available for this run.",
+          ));
+        } else {
+          panel.append(el("p", "verdict-missing", "No verdict text was returned."));
+        }
+
+        const metaList = el("dl", "result-meta");
+        appendMeta(metaList, "Question", question || "(no question returned)", {
+          wide: true,
+        });
+        appendMeta(metaList, "Question category", questionCategory || "not specified");
+        appendMeta(metaList, "Run id", runId || "not provided", { mono: true });
+
+        const resolvedModel = firstNonEmptyString(data.resolved_model);
+        const configuredModel = firstNonEmptyString(data.configured_model);
+        const genericModel = firstNonEmptyString(data.model);
+        let modelText = resolvedModel || configuredModel || genericModel;
+        if (
+          resolvedModel &&
+          configuredModel &&
+          resolvedModel !== configuredModel
+        ) {
+          modelText += " (configured: " + configuredModel + ")";
+        }
+        if (modelText) {
+          appendMeta(metaList, "Model", modelText, { mono: true });
+        }
+        const provider = firstNonEmptyString(data.provider);
+        if (provider) {
+          appendMeta(metaList, "Provider", provider);
+        }
+        const callParts = [];
+        if (
+          typeof data.llm_calls === "number" ||
+          typeof data.llm_calls === "string"
+        ) {
+          callParts.push("LLM calls: " + String(data.llm_calls));
+        }
+        if (
+          typeof data.tool_calls === "number" ||
+          typeof data.tool_calls === "string"
+        ) {
+          callParts.push("tool calls: " + String(data.tool_calls));
+        }
+        if (callParts.length) {
+          appendMeta(metaList, "Run activity", callParts.join(" \u00b7 "));
+        }
+        panel.append(metaList);
+        fragment.append(panel);
+
+        const claimsSection = el("section", "claims-section");
+        claimsSection.setAttribute("aria-labelledby", "claims-heading");
+        const headingRow = el("div", "claims-heading-row");
+        const claimsHeading = el("h2", "", "Claims (" + claims.length + ")");
+        claimsHeading.id = "claims-heading";
+        headingRow.append(claimsHeading);
+        claimsSection.append(headingRow);
+        claimsSection.append(el(
+          "p",
+          "audit-note",
+          "Audit status is a record-matching signal against records retrieved " +
+          "in this run, not ground truth.",
+        ));
+
+        if (claims.length) {
+          const counts = {
+            supported: 0,
+            misattributed: 0,
+            unsupported: 0,
+            uncheckable: 0,
+          };
+          claims.forEach((claim) => {
+            if (Object.prototype.hasOwnProperty.call(counts, claim.audit_status)) {
+              counts[claim.audit_status] += 1;
+            } else {
+              counts.uncheckable += 1;
+            }
+          });
+          claimsSection.append(el(
+            "p",
+            "audit-summary",
+            "Audit summary: " +
+              claims.length + " total \u00b7 " +
+              counts.supported + " supported \u00b7 " +
+              counts.misattributed + " misattributed \u00b7 " +
+              counts.unsupported + " unsupported \u00b7 " +
+              counts.uncheckable + " uncheckable",
+          ));
+          const flaggedCount = counts.misattributed + counts.unsupported;
+          if (flaggedCount > 0) {
+            const flaggedSummary = el("div", "flagged-summary");
+            flaggedSummary.append(el(
+              "strong",
+              "",
+              flaggedCount + " flagged claim" + (flaggedCount === 1 ? "" : "s") + ": ",
+            ));
+            flaggedSummary.append(document.createTextNode(
+              "misattributed or unsupported claims are marked below and are " +
+              "not backed by the cited records as checked.",
+            ));
+            claimsSection.append(flaggedSummary);
+          }
+        }
+
+        if (!claims.length) {
+          let emptyMessage = "";
+          if (displayStatus === "answered") {
+            emptyMessage =
+              "The answer status is answered, but the response contained no " +
+              "claims to audit.";
+          } else if (displayStatus === "insufficient_evidence") {
+            emptyMessage =
+              "No claims were returned: the agent made no evidence claim for " +
+              "this insufficient-evidence question.";
+          } else if (displayStatus === "not_in_snapshot") {
+            emptyMessage =
+              "No claims were returned: the requested evidence is not in the " +
+              "pinned snapshot.";
+          } else if (displayStatus === "budget_stopped") {
+            emptyMessage =
+              "No claims are available because the run stopped at a budget cap " +
+              "before returning an auditable structured answer.";
+          } else {
+            emptyMessage =
+              "No claims are available because the run errored before " +
+              "returning an auditable structured answer.";
+          }
+          const emptyBox = el("div", "claims-empty");
+          emptyBox.append(el("p", "", emptyMessage));
+          claimsSection.append(emptyBox);
+        } else {
+          const context = {
+            runId,
+            question,
+            questionCategory: questionCategory || null,
+          };
+          const list = el("div", "claim-list");
+          claims.forEach((claim, position) => {
+            list.append(buildClaimCard(claim, position, context));
+          });
+          claimsSection.append(list);
+        }
+
+        fragment.append(claimsSection);
+        resultRegion.replaceChildren(fragment);
+        resultRegion.dataset.status = displayStatus;
+        resultRegion.setAttribute("aria-busy", "false");
+      }
+
+      function renderLoading(question) {
+        resultRegion.setAttribute("aria-busy", "true");
+        const panel = el("section", "result-panel status-loading");
+        panel.setAttribute("role", "status");
+        panel.append(el(
+          "p",
+          "loading-message",
+          "Running the agent and auditing claims against this run's trace...",
+        ));
+        if (question) {
+          panel.append(el("p", "loading-question", "Question: " + question));
+        }
+        resultRegion.replaceChildren(panel);
+      }
+
+      function renderErrorResult(message, kind, submitted) {
+        renderResult(
+          {
+            status: "error",
+            question: submitted.question,
+            question_category: submitted.category || null,
+            error: message,
+            error_kind: kind,
+            claims: [],
+            answer: null,
+          },
+          submitted,
+        );
+      }
+
+      async function performAsk() {
+        if (askButton.disabled) {
+          return;
+        }
+        const question = questionInput.value.trim();
+        const category = categoryInput.value.trim();
+        const submitted = { question, category };
+        if (!question) {
+          formMessage.textContent = "Enter a question before asking.";
+          questionInput.focus();
+          renderErrorResult(
+            "Enter a question before asking.",
+            "validation_error",
+            submitted,
+          );
+          return;
+        }
+
+        const sequence = ++requestSequence;
+        askButton.disabled = true;
+        askButton.textContent = "Asking...";
+        formMessage.textContent = "Running the agent and audit...";
+        renderLoading(question);
+
+        const body = { question };
+        if (category) {
+          body.category = category;
+        }
+
+        try {
+          const response = await fetch("/ask", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            credentials: "omit",
+            body: JSON.stringify(body),
+          });
+          const rawText = await response.text();
+          let payload = null;
+          let parseFailed = false;
+          if (rawText.trim()) {
+            try {
+              payload = JSON.parse(rawText);
+            } catch (_error) {
+              parseFailed = true;
+            }
+          }
+          if (sequence !== requestSequence) {
+            return;
+          }
+          if (!response.ok) {
+            let message = "";
+            if (isRecord(payload)) {
+              message = firstNonEmptyString(
+                getErrorMessage(payload.error),
+                getErrorMessage(payload.detail),
+                getErrorMessage(payload.message),
+              );
+            } else if (typeof payload === "string") {
+              message = payload.trim();
+            } else if (rawText.trim()) {
+              message = rawText.trim().slice(0, 500);
+            }
+            if (!message) {
+              message = "The /ask request failed with HTTP " + response.status +
+                (response.statusText ? " " + response.statusText : "") + ".";
+            }
+            renderErrorResult(
+              message,
+              response.status === 503 ? "llm_config_error" : "http_" + response.status,
+              submitted,
+            );
+            formMessage.textContent =
+              "Request failed (HTTP " + response.status + "). See the error panel below.";
+            return;
+          }
+          if (parseFailed || !isRecord(payload)) {
+            renderErrorResult(
+              "The service returned a response that was not a valid JSON object.",
+              "invalid_response",
+              submitted,
+            );
+            formMessage.textContent =
+              "Invalid response from the service; see the error panel below.";
+            return;
+          }
+          renderResult(payload, submitted);
+          formMessage.textContent = "";
+        } catch (error) {
+          if (sequence !== requestSequence) {
+            return;
+          }
+          const detail =
+            error instanceof Error && error.message
+              ? " (" + error.message + ")"
+              : "";
+          renderErrorResult(
+            "Network error: could not reach /ask" + detail +
+              ". Check that the local service is running and try again.",
+            "network_error",
+            submitted,
+          );
+          formMessage.textContent = "Network error; see the error panel below.";
+        } finally {
+          if (sequence === requestSequence) {
+            askButton.disabled = false;
+            askButton.textContent = "Ask";
+            resultRegion.setAttribute("aria-busy", "false");
+          }
+        }
+      }
+
+      function initialise() {
+        const params = new URLSearchParams(window.location.search);
+        const initialQuestion = params.get("question");
+        const initialCategory = params.get("category");
+        if (initialQuestion !== null) {
+          questionInput.value = initialQuestion;
+        }
+        if (initialCategory !== null) {
+          categoryInput.value = initialCategory;
+        }
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+          if (askButton.disabled) {
+            return;
+          }
+          performAsk();
+        });
+
+        const autorun = params.get("autorun");
+        if (autorun === "1" || autorun === "true") {
+          const runAutomatically = () => {
+            if (questionInput.value.trim()) {
+              performAsk();
+            } else {
+              formMessage.textContent =
+                "autorun=1 requires a non-empty question query parameter.";
+              renderErrorResult(
+                "autorun=1 was set, but no question was provided in the URL.",
+                "missing_question",
+                { question: "", category: categoryInput.value.trim() },
+              );
+            }
+          };
+          if (document.readyState === "complete") {
+            runAutomatically();
+          } else {
+            window.addEventListener("load", runAutomatically, { once: true });
+          }
+        }
+      }
+
+      initialise();
+    })();
+  </script>
+</body>
+</html>

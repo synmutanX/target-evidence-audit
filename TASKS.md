@@ -106,7 +106,7 @@ honest partial repository beats a rushed whole one.
   the correct-but-unsupported count is reported as a headline number; the
   spend is in `NOTES.md`.
 
-- [ ] **Task 8 — The tool a scientist can open.**
+- [x] **Task 8 — The tool a scientist can open.**
   `service/`: a FastAPI app with `POST /ask` (a question in, the structured
   answer out), `GET /health`, and one static page served by the app. The page
   takes a question and shows, for each claim: the claim, the record ids it
