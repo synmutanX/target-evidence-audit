@@ -1165,6 +1165,10 @@ The dev numbers come from a prompt whose three worked examples are dev
 questions. Excluding those three question ids, C was 144/201 (71.64%)
 against B2 116/201 (57.71%). The test split remains sealed and untouched.
 
+### Service screenshot
+
+A human reading the claim and its cited record would call the citation sound: `safety_liability_count = 1` is present in the index under the target record id `ENSG00000011523`, while the claim cites the passage record id `safety_liability:ENSG00000011523:0`, so the mismatch is one of record granularity — an aggregate claim needs to be matched against the parent target record, which the auditor does not do — meaning this is the documented record-matching limit, not an agent error.
+
 ## Decisions for Sofyan
 
 - Default provider is `openai` through the custom router with config model
