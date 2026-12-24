@@ -11,6 +11,7 @@ import pytest
 from evals.audit import audit_answer
 from evals.snapshot_records import build_question_record_index
 from mcp_server.store import SnapshotStore
+from mcp_server.tools import _FIELD_DEFINITIONS
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT_DIR = REPO_ROOT / "data" / "snapshot"
@@ -55,7 +56,8 @@ def test_lookup_question_audits_supported_with_full_coverage(store, dev_question
     record_index = build_question_record_index(question, store)
     target_ids = question["target_ids"]
 
-    assert set(record_index) == set(target_ids)
+    assert set(target_ids).issubset(record_index)
+    assert "field_definition:rna_expression" in record_index
     assert all(isinstance(records, list) for records in record_index.values())
     assert any(
         record["type"] == "association_score"
@@ -182,16 +184,17 @@ def test_missing_target_and_unknown_disease_are_handled_defensively(store):
         },
     }
     index = build_question_record_index(question, store)
-    assert index == {"ENSG_MISSING": []}
+    assert index["ENSG_MISSING"] == []
+    assert "field_definition:rna_expression" in index
 
     unknown_disease = {
         "disease": "not-a-disease",
         "target_ids": ["ENSG_MISSING"],
         "expected_answer": {"claims": []},
     }
-    assert build_question_record_index(unknown_disease, store) == {
-        "ENSG_MISSING": []
-    }
+    unknown_index = build_question_record_index(unknown_disease, store)
+    assert unknown_index["ENSG_MISSING"] == []
+    assert "field_definition:rna_expression" in unknown_index
 
 
 def test_association_records_skip_missing_scores(store, dev_questions):
@@ -210,3 +213,83 @@ def test_association_records_skip_missing_scores(store, dev_questions):
     assert target["approvedSymbol"] == "CDKN1A"
     assert "association_score" in association_predicates
     assert "animal_model" not in association_predicates
+
+
+def test_datasource_tractability_and_datatype_presence_records(store, dev_questions):
+    question = _question(
+        dev_questions,
+        id="type-2-diabetes:multi-hop:genetic_association:TSPAN8",
+    )
+    target_id = question["target_ids"][0]
+    target = store.diseases["type-2-diabetes"].targets_by_id[target_id]
+    association = target["association"]
+    records = build_question_record_index(question, store)[target_id]
+
+    expected_datatypes = sorted(
+        entry["id"]
+        for entry in association["datatypeScores"]
+        if isinstance(entry.get("id"), str)
+        and isinstance(entry.get("score"), (int, float))
+        and not isinstance(entry.get("score"), bool)
+    )
+    datatype_records = [
+        record
+        for record in records
+        if record["predicate"] == "datatypeScores present"
+    ]
+    assert len(datatype_records) == 1
+    assert datatype_records[0]["type"] == "association_score"
+    assert datatype_records[0]["subject"] == target["approvedSymbol"]
+    assert datatype_records[0]["object"] == expected_datatypes
+
+    datasource_records = {
+        record["predicate"]: record["object"]
+        for record in records
+        if record["type"] == "association_score"
+        and isinstance(record.get("predicate"), str)
+        and record["predicate"].startswith("datasource_score:")
+    }
+    expected_datasources = {
+        entry["id"]: entry["score"]
+        for entry in association["datasourceScores"]
+        if isinstance(entry.get("id"), str)
+        and isinstance(entry.get("score"), (int, float))
+        and not isinstance(entry.get("score"), bool)
+    }
+    assert {
+        predicate.removeprefix("datasource_score:"): value
+        for predicate, value in datasource_records.items()
+    } == expected_datasources
+
+    tractability_predicates = {
+        record["predicate"]
+        for record in records
+        if record["type"] == "tractability"
+    }
+    assert "tractability:SM:Approved Drug" in tractability_predicates
+
+
+def test_field_definition_records_are_included(store, dev_questions):
+    question = _question(
+        dev_questions,
+        id="type-2-diabetes:not-in-snapshot:rna_expression_level:UTP23",
+    )
+    index = build_question_record_index(question, store)
+    assert {
+        key for key in index if key.startswith("field_definition:")
+    } == {
+        f"field_definition:{name}" for name in _FIELD_DEFINITIONS
+    }
+    record = index["field_definition:rna_expression"][0]
+    assert record["type"] == "field_definition"
+    assert record["subject"] == "rna_expression"
+    assert record["predicate"] == "field_definition"
+    assert (
+        record["object"]
+        == "Association score for the rna_expression datatype (0 to 1)"
+    )
+    assert not record["object"].endswith(".")
+    assert record["snapshot_field"] == (
+        "target.association.datatypeScores[id='rna_expression'].score"
+    )
+    assert record["value_type"] == "float or null when absent"

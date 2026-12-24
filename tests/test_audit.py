@@ -397,3 +397,294 @@ def test_subject_normalizer_matches_question_qualified_subject():
     assert with_normalizer["supported_claims"] == 1
     assert with_normalizer["misattributed_claims"] == 0
     assert with_normalizer["details"][0]["status"] == "supported"
+
+
+def test_absence_claims_supported_by_exact_field_no_record_trace():
+    trace = [
+        {
+            "tool": "get_association_evidence",
+            "arguments": {
+                "target": "PPARG",
+                "disease": "type 2 diabetes mellitus",
+                "evidence_type": "rna_expression",
+            },
+            "status": "no_record",
+            "record_ids": ["ENSG00000132170"],
+            "result_count": 1,
+        }
+    ]
+    for claim_object in (None, "no_record", "no_record (null)"):
+        claim = make_claim(
+            subject="PPARG",
+            predicate="datatype_score[rna_expression]",
+            object=claim_object,
+            evidence_ids=["ENSG00000132170"],
+        )
+        audit = audit_answer(
+            make_answer([claim]),
+            trace,
+            {},
+            predicate_normalizer=lambda predicate: normalize_predicate(predicate),
+        )
+        assert audit["supported_claims"] == 1
+        assert audit["misattributed_claims"] == 0
+        assert audit["details"][0]["status"] == "supported"
+        assert audit["details"][0]["matched_record_id"] == "ENSG00000132170"
+
+
+def test_absence_claim_for_wrong_field_is_misattributed():
+    claim = make_claim(
+        subject="TLR7",
+        predicate="somatic_mutation datatype score (rheumatoid arthritis)",
+        object=None,
+        evidence_ids=["ENSG00000196664"],
+    )
+    trace = [
+        {
+            "tool": "get_association_evidence",
+            "arguments": {
+                "target": "TLR7",
+                "disease": "rheumatoid arthritis",
+                "evidence_type": "animal_model",
+            },
+            "status": "no_record",
+            "record_ids": ["ENSG00000196664"],
+            "result_count": 1,
+        }
+    ]
+    presence_record = make_record(
+        subject="TLR7",
+        predicate="somatic_mutation",
+        object=0.0,
+    )
+    audit = audit_answer(
+        make_answer([claim]),
+        trace,
+        {"ENSG00000196664": presence_record},
+        predicate_normalizer=lambda predicate: normalize_predicate(predicate),
+    )
+    assert audit["supported_claims"] == 0
+    assert audit["misattributed_claims"] == 1
+    assert audit["details"][0]["status"] == "misattributed"
+
+
+def test_datasource_score_aliases_and_subject_with_evidence_id():
+    cases = [
+        (
+            "datasource_score.clinical_precedence",
+            "datasource_score:clinical_precedence",
+            0.7,
+        ),
+        (
+            "datasourceScores.gwas_credible_sets",
+            "datasource_score:gwas_credible_sets",
+            0.7771476169557928,
+        ),
+        (
+            "datasourceScores[gwas_credible_sets].score",
+            "datasource_score:gwas_credible_sets",
+            0.7771476169557928,
+        ),
+        (
+            "datasourceScore(clinical_precedence)",
+            "datasource_score:clinical_precedence",
+            0.7,
+        ),
+    ]
+
+    def predicate_normalizer(predicate):
+        return normalize_predicate(predicate)
+
+    def subject_normalizer(subject):
+        return normalize_subject(subject)
+    for claimed_predicate, record_predicate, value in cases:
+        claim = make_claim(
+            subject="TSPAN8 (ENSG00000127324)",
+            predicate=claimed_predicate,
+            object=value,
+            evidence_ids=["ENSG00000127324"],
+        )
+        record = make_record(
+            subject="TSPAN8",
+            predicate=record_predicate,
+            object=value,
+        )
+        audit = audit_answer(
+            make_answer([claim]),
+            make_trace(["ENSG00000127324"]),
+            {"ENSG00000127324": record},
+            predicate_normalizer=predicate_normalizer,
+            subject_normalizer=subject_normalizer,
+        )
+        assert audit["supported_claims"] == 1
+        assert audit["misattributed_claims"] == 0
+        assert audit["details"][0]["status"] == "supported"
+
+
+def test_tractability_record_alias_matches_canonical_record():
+    claim = make_claim(
+        type="tractability",
+        subject="CLNK",
+        predicate="tractability record (SM, Approved Drug)",
+        object=False,
+        evidence_ids=["ENSG00000109684"],
+    )
+    record = make_record(
+        type="tractability",
+        subject="CLNK",
+        predicate="tractability:SM:Approved Drug",
+        object=False,
+    )
+    audit = audit_answer(
+        make_answer([claim]),
+        make_trace(["ENSG00000109684"]),
+        {"ENSG00000109684": record},
+        predicate_normalizer=lambda predicate: normalize_predicate(predicate),
+    )
+    assert audit["supported_claims"] == 1
+    assert audit["misattributed_claims"] == 0
+    assert audit["details"][0]["status"] == "supported"
+
+
+def test_field_definition_record_matches_association_score_claim():
+    claim = make_claim(
+        type="association_score",
+        subject="rna_expression",
+        predicate="field_definition",
+        object="Association score for the rna_expression datatype (0 to 1)",
+        evidence_ids=["field_definition:rna_expression"],
+    )
+    record = {
+        "type": "field_definition",
+        "subject": "rna_expression",
+        "predicate": "field_definition",
+        "object": "Association score for the rna_expression datatype (0 to 1)",
+        "description": "Association score for the rna_expression datatype (0 to 1).",
+        "snapshot_field": (
+            "target.association.datatypeScores[id='rna_expression'].score"
+        ),
+        "value_type": "float or null when absent",
+    }
+    audit = audit_answer(
+        make_answer([claim]),
+        make_trace(["field_definition:rna_expression"]),
+        {"field_definition:rna_expression": [record]},
+        predicate_normalizer=lambda predicate: normalize_predicate(predicate),
+    )
+    assert audit["supported_claims"] == 1
+    assert audit["misattributed_claims"] == 0
+    assert audit["details"][0]["status"] == "supported"
+
+
+def test_aggregate_datatype_presence_claim_ignores_list_order():
+    claim = make_claim(
+        subject="TLR7",
+        predicate="datatypeScores present",
+        object=["clinical", "literature", "rna_expression"],
+        evidence_ids=["ENSG00000196664"],
+    )
+    record = make_record(
+        subject="TLR7",
+        predicate="datatypeScores present",
+        object=["rna_expression", "clinical", "literature"],
+    )
+    audit = audit_answer(
+        make_answer([claim]),
+        make_trace(["ENSG00000196664"]),
+        {"ENSG00000196664": record},
+        predicate_normalizer=lambda predicate: normalize_predicate(predicate),
+    )
+    assert audit["supported_claims"] == 1
+    assert audit["misattributed_claims"] == 0
+    assert audit["details"][0]["status"] == "supported"
+
+
+def test_per_subject_numeric_ranking_claim_uses_subject_record():
+    claim = make_claim(
+        type="ranking",
+        subject="MS4A1",
+        predicate="clinical association score in rheumatoid arthritis",
+        object=0.9866230509748818,
+        evidence_ids=["ENSG00000156738"],
+    )
+    record = make_record(
+        subject="MS4A1",
+        predicate="clinical",
+        object=0.9866230509748818,
+    )
+    normalizers = {
+        "predicate_normalizer": lambda predicate: normalize_predicate(predicate),
+        "subject_normalizer": lambda subject: normalize_subject(subject),
+    }
+    audit = audit_answer(
+        make_answer([claim]),
+        make_trace(["ENSG00000156738"]),
+        {"ENSG00000156738": record},
+        **normalizers,
+    )
+    assert audit["supported_claims"] == 1
+    assert audit["misattributed_claims"] == 0
+    assert audit["details"][0]["status"] == "supported"
+
+    wrong_claim = dict(claim, object=0.5)
+    wrong_audit = audit_answer(
+        make_answer([wrong_claim]),
+        make_trace(["ENSG00000156738"]),
+        {"ENSG00000156738": record},
+        **normalizers,
+    )
+    assert wrong_audit["supported_claims"] == 0
+    assert wrong_audit["misattributed_claims"] == 1
+
+
+def test_ranked_list_claim_uses_per_subject_records_and_order():
+    target_ids = {
+        "TNF": "ENSG00000232810",
+        "MIF": "ENSG00000240972",
+        "HDAC8": "ENSG00000147099",
+    }
+    scores = {
+        "TNF": 0.9975543906497333,
+        "MIF": 0.9528598584317596,
+        "HDAC8": 0.09957062116548339,
+    }
+    record_index = {
+        target_ids[symbol]: [
+            make_record(subject=symbol, predicate="literature", object=scores[symbol])
+        ]
+        for symbol in target_ids
+    }
+    trace = make_trace(list(target_ids.values()))
+    normalizers = {
+        "predicate_normalizer": lambda predicate: normalize_predicate(predicate),
+        "subject_normalizer": lambda subject: normalize_subject(subject),
+    }
+
+    def audit_for(object_symbols):
+        claim = make_claim(
+            type="ranking",
+            subject="HDAC8, MIF, TNF",
+            predicate="rank by literature association score (rheumatoid arthritis)",
+            object=object_symbols,
+            evidence_ids=list(target_ids.values()),
+        )
+        return audit_answer(
+            make_answer([claim]),
+            trace,
+            record_index,
+            **normalizers,
+        )
+
+    supported = audit_for(["TNF", "MIF", "HDAC8"])
+    assert supported["supported_claims"] == 1
+    assert supported["misattributed_claims"] == 0
+    assert supported["details"][0]["status"] == "supported"
+
+    reversed_audit = audit_for(["HDAC8", "MIF", "TNF"])
+    assert reversed_audit["supported_claims"] == 0
+    assert reversed_audit["misattributed_claims"] == 1
+    assert reversed_audit["details"][0]["status"] == "misattributed"
+
+    out_of_order = audit_for(["TNF", "HDAC8", "MIF"])
+    assert out_of_order["supported_claims"] == 0
+    assert out_of_order["misattributed_claims"] == 1

@@ -20,6 +20,7 @@ from __future__ import annotations
 import json
 import math
 import os
+import re
 from collections.abc import Callable, Mapping
 from pathlib import Path
 from typing import Any
@@ -81,11 +82,25 @@ def _within_tolerance(left: float, right: float, tolerance: float) -> bool:
     return abs(left - right) <= tolerance + 1e-12 * scale
 
 
+def _norm_string_list(value: Any) -> list[str] | None:
+    if not isinstance(value, (list, tuple)):
+        return None
+    if not all(isinstance(item, str) for item in value):
+        return None
+    return sorted(item.strip().casefold() for item in value)
+
+
 def _objects_match(claim_type: str, claimed: Any, recorded: Any, tolerance: float) -> bool:
     if claim_type == "association_score":
-        if not _is_number(claimed) or not _is_number(recorded):
-            return False
-        return _within_tolerance(float(claimed), float(recorded), tolerance)
+        if _is_number(claimed) or _is_number(recorded):
+            if not _is_number(claimed) or not _is_number(recorded):
+                return False
+            return _within_tolerance(float(claimed), float(recorded), tolerance)
+        claimed_list = _norm_string_list(claimed)
+        recorded_list = _norm_string_list(recorded)
+        if claimed_list is not None and recorded_list is not None:
+            return claimed_list == recorded_list
+        return _normalize_value(claimed) == _normalize_value(recorded)
     if claim_type in {"literature_evidence_count", "safety_liability_count"}:
         if isinstance(claimed, bool) or isinstance(recorded, bool):
             return False
@@ -119,6 +134,62 @@ def _normalize_value(value: Any) -> Any:
     return value
 
 
+def _tokens(value: str) -> list[str]:
+    return re.findall(r"[0-9a-z]+", value.casefold())
+
+
+def _subject_normalized(
+    value: Any, subject_normalizer: Callable[[Any], Any] | None
+) -> Any:
+    if subject_normalizer is not None:
+        return subject_normalizer(value)
+    return _norm_str(value)
+
+
+def _subjects_match(
+    claim_subject: Any,
+    record_subject: Any,
+    evidence_ids: list[Any],
+    subject_normalizer: Callable[[Any], Any] | None,
+) -> bool:
+    if subject_normalizer is not None:
+        claim_norm = subject_normalizer(claim_subject)
+        record_norm = subject_normalizer(record_subject)
+        if not isinstance(claim_norm, str) or not isinstance(record_norm, str):
+            return False
+        if claim_norm == record_norm:
+            return True
+    else:
+        if _str_equal(claim_subject, record_subject):
+            return True
+        claim_norm = _norm_str(claim_subject)
+        record_norm = _norm_str(record_subject)
+        if not isinstance(claim_norm, str) or not isinstance(record_norm, str):
+            return False
+    claim_tokens = _tokens(claim_norm)
+    record_tokens = _tokens(record_norm)
+    if not record_tokens:
+        return False
+    for evidence_id in evidence_ids:
+        if not isinstance(evidence_id, str) or not evidence_id.strip():
+            continue
+        id_norm = _subject_normalized(evidence_id, subject_normalizer)
+        if not isinstance(id_norm, str):
+            continue
+        id_tokens = _tokens(id_norm)
+        if not id_tokens or len(id_tokens) > len(claim_tokens):
+            continue
+        width = len(id_tokens)
+        for start in range(len(claim_tokens) - width + 1):
+            if claim_tokens[start : start + width] != id_tokens:
+                continue
+            remaining = claim_tokens[:start] + claim_tokens[start + width :]
+            if remaining == record_tokens:
+                return True
+            break
+    return False
+
+
 def _record_matches(
     claim: Mapping[str, Any],
     record: Any,
@@ -137,16 +208,18 @@ def _record_matches(
         return False
     claim_type = _norm_str(claim.get("type"))
     record_type = _norm_str(record.get("type"))
-    if not isinstance(claim_type, str) or claim_type != record_type:
+    if not isinstance(claim_type, str) or not isinstance(record_type, str):
         return False
-    if subject_normalizer is not None:
-        claim_subject = subject_normalizer(claim.get("subject"))
-        record_subject = subject_normalizer(record.get("subject"))
-        if not isinstance(claim_subject, str) or not isinstance(record_subject, str):
-            return False
-        if claim_subject != record_subject:
-            return False
-    elif not _str_equal(claim.get("subject"), record.get("subject")):
+    if claim_type != record_type and not (
+        record_type == "field_definition" and claim_type in CHECKABLE_TYPES
+    ):
+        return False
+    if not _subjects_match(
+        claim.get("subject"),
+        record.get("subject"),
+        _evidence_ids(claim),
+        subject_normalizer,
+    ):
         return False
     claim_predicate = claim.get("predicate")
     record_predicate = record.get("predicate")
@@ -212,6 +285,332 @@ def _evidence_ids(claim: Mapping[str, Any]) -> list[Any]:
     return []
 
 
+_NO_RECORD_RE = re.compile(r"(?<![0-9a-z_])no[_ ]record(?![0-9a-z_])")
+
+
+def _entry_record_ids(entry: Any) -> list[Any]:
+    if not isinstance(entry, Mapping):
+        return []
+    raw = entry.get("record_ids")
+    if isinstance(raw, str):
+        return [raw] if raw else []
+    if isinstance(raw, (list, tuple, set, frozenset)):
+        return [record_id for record_id in raw if record_id is not None]
+    return []
+
+
+def _normalize_predicate_value(
+    value: Any, predicate_normalizer: Callable[[Any], Any] | None
+) -> Any:
+    if predicate_normalizer is not None:
+        return predicate_normalizer(value)
+    return _norm_str(value)
+
+
+def _predicates_match(
+    claim_predicate: Any,
+    record_predicate: Any,
+    predicate_normalizer: Callable[[Any], Any] | None,
+) -> bool:
+    if predicate_normalizer is not None:
+        left = predicate_normalizer(claim_predicate)
+        right = predicate_normalizer(record_predicate)
+        return isinstance(left, str) and isinstance(right, str) and left == right
+    return _str_equal(claim_predicate, record_predicate)
+
+
+def _is_absence_object(value: Any) -> bool:
+    if value is None:
+        return True
+    if isinstance(value, str):
+        return bool(_NO_RECORD_RE.search(value.strip().casefold()))
+    return False
+
+
+def _trace_target_matches(
+    claim: Mapping[str, Any],
+    target_value: Any,
+    evidence_id: Any,
+    subject_normalizer: Callable[[Any], Any] | None,
+) -> bool:
+    if _subjects_match(
+        claim.get("subject"),
+        target_value,
+        [evidence_id],
+        subject_normalizer,
+    ):
+        return True
+    if not isinstance(target_value, str):
+        return False
+    target_norm = _subject_normalized(target_value, subject_normalizer)
+    id_norm = _subject_normalized(evidence_id, subject_normalizer)
+    return (
+        isinstance(target_norm, str)
+        and isinstance(id_norm, str)
+        and _tokens(target_norm) == _tokens(id_norm)
+        and bool(_tokens(target_norm))
+    )
+
+
+def _argument_field_values(entry: Mapping[str, Any]) -> list[str]:
+    arguments = entry.get("arguments")
+    if not isinstance(arguments, Mapping):
+        return []
+    if _norm_str(entry.get("tool")) == "get_association_evidence":
+        raw = arguments.get("evidence_type")
+        return [raw] if isinstance(raw, str) and raw.strip() else []
+    values: list[str] = []
+    for key in ("evidence_type", "field_name", "field", "datatype", "datatype_id"):
+        raw = arguments.get(key)
+        if isinstance(raw, str) and raw.strip():
+            values.append(raw)
+    return values
+
+
+def _absence_entry_matches(
+    claim: Mapping[str, Any],
+    evidence_id: Any,
+    entry: Any,
+    predicate_normalizer: Callable[[Any], Any] | None,
+    subject_normalizer: Callable[[Any], Any] | None,
+) -> bool:
+    if not isinstance(entry, Mapping):
+        return False
+    if _norm_str(entry.get("status")) != "no_record":
+        return False
+    if evidence_id not in _entry_record_ids(entry):
+        return False
+    arguments = entry.get("arguments")
+    if not isinstance(arguments, Mapping):
+        return False
+    field_values = _argument_field_values(entry)
+    if not field_values:
+        return False
+    claim_predicate_norm = _normalize_predicate_value(
+        claim.get("predicate"), predicate_normalizer
+    )
+    if not isinstance(claim_predicate_norm, str):
+        return False
+    if not any(
+        _normalize_predicate_value(value, predicate_normalizer)
+        == claim_predicate_norm
+        for value in field_values
+    ):
+        return False
+    target_value = arguments.get("target")
+    if target_value is None:
+        target_value = arguments.get("target_id")
+    if _norm_str(entry.get("tool")) == "get_association_evidence" or isinstance(
+        target_value, str
+    ):
+        if not isinstance(target_value, str) or not target_value.strip():
+            return False
+        if not _trace_target_matches(
+            claim, target_value, evidence_id, subject_normalizer
+        ):
+            return False
+    return True
+
+
+def _absence_supported(
+    claim: Mapping[str, Any],
+    evidence_ids: list[Any],
+    trace_entries: list[Any],
+    predicate_normalizer: Callable[[Any], Any] | None,
+    subject_normalizer: Callable[[Any], Any] | None,
+) -> bool:
+    return all(
+        any(
+            _absence_entry_matches(
+                claim, evidence_id, entry, predicate_normalizer, subject_normalizer
+            )
+            for entry in trace_entries
+        )
+        for evidence_id in evidence_ids
+    )
+
+
+def _candidate_records(value: Any) -> list[Mapping[str, Any]]:
+    if isinstance(value, Mapping):
+        return [value]
+    if isinstance(value, (list, tuple)):
+        return [candidate for candidate in value if isinstance(candidate, Mapping)]
+    return []
+
+
+def _ranking_value_matches(
+    claim: Mapping[str, Any],
+    record: Mapping[str, Any],
+    predicate_normalizer: Callable[[Any], Any] | None,
+    subject_normalizer: Callable[[Any], Any] | None,
+) -> bool:
+    if _norm_str(record.get("type")) != "association_score":
+        return False
+    if not _subjects_match(
+        claim.get("subject"),
+        record.get("subject"),
+        _evidence_ids(claim),
+        subject_normalizer,
+    ):
+        return False
+    if not _predicates_match(
+        claim.get("predicate"), record.get("predicate"), predicate_normalizer
+    ):
+        return False
+    claimed = claim.get("object")
+    recorded = record.get("object")
+    if not _is_number(claimed) or not _is_number(recorded):
+        return False
+    tolerance = _get_tolerance(claim, record)
+    return _within_tolerance(float(claimed), float(recorded), tolerance)
+
+
+def _ranking_numeric_matches(
+    claim: Mapping[str, Any],
+    evidence_ids: list[Any],
+    record_index: Mapping[str, Any],
+    predicate_normalizer: Callable[[Any], Any] | None,
+    subject_normalizer: Callable[[Any], Any] | None,
+) -> bool:
+    for evidence_id in evidence_ids:
+        for record in _candidate_records(record_index.get(evidence_id)):
+            if _ranking_value_matches(
+                claim, record, predicate_normalizer, subject_normalizer
+            ):
+                return True
+    return False
+
+
+def _ranking_list_matches(
+    claim: Mapping[str, Any],
+    evidence_ids: list[Any],
+    record_index: Mapping[str, Any],
+    predicate_normalizer: Callable[[Any], Any] | None,
+    subject_normalizer: Callable[[Any], Any] | None,
+) -> bool:
+    claimed_symbols = claim.get("object")
+    if not isinstance(claimed_symbols, (list, tuple)) or not claimed_symbols:
+        return False
+    if not all(
+        isinstance(symbol, str) and symbol.strip() for symbol in claimed_symbols
+    ):
+        return False
+    candidates: list[Mapping[str, Any]] = []
+    for evidence_id in evidence_ids:
+        candidates.extend(_candidate_records(record_index.get(evidence_id)))
+    if not candidates:
+        return False
+    used: set[int] = set()
+    scored: list[tuple[float, str]] = []
+    for symbol in claimed_symbols:
+        found: tuple[int, float] | None = None
+        for candidate_index, record in enumerate(candidates):
+            if candidate_index in used:
+                continue
+            if _norm_str(record.get("type")) != "association_score":
+                continue
+            if not _subjects_match(
+                symbol,
+                record.get("subject"),
+                _evidence_ids(claim),
+                subject_normalizer,
+            ):
+                continue
+            if not _predicates_match(
+                claim.get("predicate"),
+                record.get("predicate"),
+                predicate_normalizer,
+            ):
+                continue
+            score = record.get("object")
+            if not _is_number(score) or not math.isfinite(float(score)):
+                continue
+            found = (candidate_index, float(score))
+            break
+        if found is None:
+            return False
+        used.add(found[0])
+        scored.append((found[1], symbol))
+    expected_order = sorted(
+        range(len(scored)),
+        key=lambda index: (-scored[index][0], _norm_str(scored[index][1])),
+    )
+    return expected_order == list(range(len(scored)))
+
+
+def _ranking_matches(
+    claim: Mapping[str, Any],
+    evidence_ids: list[Any],
+    record_index: Mapping[str, Any],
+    predicate_normalizer: Callable[[Any], Any] | None,
+    subject_normalizer: Callable[[Any], Any] | None,
+) -> bool:
+    claimed = claim.get("object")
+    if _is_number(claimed):
+        return _ranking_numeric_matches(
+            claim,
+            evidence_ids,
+            record_index,
+            predicate_normalizer,
+            subject_normalizer,
+        )
+    if isinstance(claimed, (list, tuple)):
+        return _ranking_list_matches(
+            claim,
+            evidence_ids,
+            record_index,
+            predicate_normalizer,
+            subject_normalizer,
+        )
+    return False
+
+
+def _claim_supported(
+    claim: Mapping[str, Any],
+    claim_type: str,
+    evidence_ids: list[Any],
+    trace_entries: list[Any],
+    record_index: Mapping[str, Any],
+    predicate_normalizer: Callable[[Any], Any] | None,
+    subject_normalizer: Callable[[Any], Any] | None,
+) -> bool:
+    if _is_absence_object(claim.get("object")):
+        return _absence_supported(
+            claim,
+            evidence_ids,
+            trace_entries,
+            predicate_normalizer,
+            subject_normalizer,
+        )
+    if claim_type == "ranking":
+        if all(
+            _record_matches(
+                claim,
+                record_index.get(evidence_id),
+                predicate_normalizer,
+                subject_normalizer,
+            )
+            for evidence_id in evidence_ids
+        ):
+            return True
+        return _ranking_matches(
+            claim,
+            evidence_ids,
+            record_index,
+            predicate_normalizer,
+            subject_normalizer,
+        )
+    return all(
+        _record_matches(
+            claim,
+            record_index.get(evidence_id),
+            predicate_normalizer,
+            subject_normalizer,
+        )
+        for evidence_id in evidence_ids
+    )
+
+
 def _base_detail(index: int, claim: Mapping[str, Any], evidence_ids: list[Any]) -> dict[str, Any]:
     return {
         "index": index,
@@ -253,7 +652,8 @@ def audit_answer(
 
     raw_claims = answer.get("claims")
     claims = list(raw_claims) if isinstance(raw_claims, (list, tuple)) else []
-    retrieved_ids = _retrieved_record_ids(_load_trace(trace))
+    trace_entries = _load_trace(trace)
+    retrieved_ids = _retrieved_record_ids(trace_entries)
 
     total_claims = len(claims)
     checkable_claims = 0
@@ -306,17 +706,15 @@ def audit_answer(
                 reason = "claim cites record id(s) not returned by any tool call"
                 matched_record_id = None
             else:
-                matched_ids = [
-                    eid
-                    for eid in evidence_ids
-                    if _record_matches(
-                        raw_claim,
-                        record_index.get(eid),
-                        predicate_normalizer,
-                        subject_normalizer,
-                    )
-                ]
-                if len(matched_ids) != len(evidence_ids):
+                if not _claim_supported(
+                    raw_claim,
+                    claim_type,
+                    evidence_ids,
+                    trace_entries,
+                    record_index,
+                    predicate_normalizer,
+                    subject_normalizer,
+                ):
                     status = "misattributed"
                     reason = "a cited retrieved record does not bear out the claim"
                     matched_record_id = None

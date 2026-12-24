@@ -910,9 +910,245 @@ Usage C (all three configurations): 1,365 model calls, 5,749,004 tokens
 Agent-only C: 500 LLM calls, 520 tool calls, 2,316,126 tokens, 2,136.39s
 summed wall-clock. The router reported no monetary cost.
 
+#### Audit rules declared after the 10-claim hand-check (2026-12-24)
+
+Declared before implementing the auditor fixes and before producing C2:
+
+6. A claim whose object is null or `no_record` is checked against the trace's
+   `no_record` result for that exact field, not against a presence record. A
+   correctly reported absence counts as supported.
+7. The audit index includes datasource-level scores, tractability entries and
+   field-definition records, matched through the same alias map the scorer
+   uses.
+8. A ranking claim is supported if every per-subject value it implies is borne
+   out by that subject's own record.
+
+Declared target before implementation: all 10 hand-checked claims above should
+be reclassified as supported. If any remain misattributed, stop and report
+which. No agent-prompt change is allowed for this work; C was not rerun.
 
 
 
+
+
+#### C2 rescore with rules 6-8 (2026-12-24)
+
+- Produced `results/eval_dev_c2.json` from `results/eval_dev_c.json` with
+  `scripts/rescore_eval.py`: 630 items, `mode: "rescored"`,
+  `new_model_calls: 0`, `new_tool_calls: 0`, `new_network_calls: 0`,
+  scoring config hash
+  `61a501945edc5c571ab8bebaf3ba52f15faabb350ef78f125a2214061e8f5cda`.
+  No agent prompt, question, agent-run, or model-call change was made.
+- Rules 6-8 verification against the 10 hand-checked B2 claims: **10/10
+  reclassified as supported** (declared target met). The audit now indexes
+  datasource scores, tractability entries, aggregate datatype presence and
+  field definitions; matches no-record absence claims to the exact-field
+  `no_record` trace entry; and checks per-subject ranking values.
+- C2 versus C (agent only): correctness is unchanged at 153/210 (72.86%),
+  correct answers 90, correct refusals 63, refusal rate 40.00%,
+  `wrong_status_right_content` 21. Claim coverage remains 553/553 (100%).
+  Evidence support rose from 295/553 (53.35%) to **386/553 (69.80%)**;
+  correct+supported rose from 18 to 43; correct-but-unsupported fell from 85
+  to 60; unsupported claims remain 0; misattributed claims fell from 258 to
+  167; extra supported claims rose from 75 to 156.
+- Scoring note: one stored item
+  (`rheumatoid-arthritis:multi-hop:literature:TNF`, repeat 1, agent) gained an
+  additional matched expected claim through the new tractability alias; its
+  outcome remains `wrong` and correctness is unchanged. All other stored
+  scoring fields with an outcome impact are unchanged.
+
+| agent metric | C (prompt + rules 1-5) | C2 (rules 6-8 re-audit) |
+|---|---:|---:|
+| correctness | 153/210 (72.86%) | 153/210 (72.86%) |
+| correct answers | 90 | 90 |
+| correct refusals | 63 | 63 |
+| refusal rate | 84/210 (40.00%) | 84/210 (40.00%) |
+| `wrong_status_right_content` | 21 | 21 |
+| claim coverage | 553/553 (100%) | 553/553 (100%) |
+| evidence support | 295/553 (53.35%) | 386/553 (69.80%) |
+| correct + supported | 18 | 43 |
+| correct but unsupported | 85 | 60 |
+| unsupported claims | 0 | 0 |
+| misattributed claims | 258 | 167 |
+| extra supported claims | 75 | 156 |
+
+C2 by category (42 items each): lookup 35/42 correct, support 103/138
+(74.64%); comparison 40/42, 151/205 (73.66%); multi-hop 15/42, 95/156
+(60.90%); evidence-limits 42/42, 28/36 (77.78%); not-in-snapshot 21/42,
+9/18 (50.00%). C2 by disease: rheumatoid arthritis 62/105 correct, support
+180/265 (67.92%); type 2 diabetes 91/105, 206/288 (71.53%). C2 by
+well-studied: false 55/69, support 128/170 (75.29%); true 98/141, 258/383
+(67.36%). Repeat support: 67.35%, 68.02%, 74.05% (range 6.71 points, stdev
+3.02 points); correctness spread unchanged (74.29%, 71.43%, 72.86%; range
+2.86 points, stdev 1.17 points). Controls rescored: `no_tools` support
+0/6 (0.00%); `unhelpful_prompt` support 301/379 (79.42%) versus 72.30% in C.
+
+#### C2 misattributed-claim hand-check (different seed; no model calls)
+
+Sample: 10 misattributed agent claims from C2, stratified 2 per category,
+using the same deterministic procedure as the B2 hand-check with a different
+seed, `random.Random(20261225)`. Candidate item keys were sorted
+`(question_id, repeat)` within each category; the RNG selected two distinct
+items per category among agent items with at least one misattributed claim,
+then selected one misattributed claim index per selected item. No model, tool
+or network calls were made; audit details were recomputed from stored C
+answers, stored traces and the pinned snapshot.
+
+1. **lookup / `type-2-diabetes:lookup:genetic_association:ZNF641` /
+   repeat 3 / claim 1**
+   - Claim: `association_score | ZNF641 | genetic_association datasource =
+     "gwas_credible_sets"` (`[ENSG00000167528]`): "The genetic_association
+     score for ZNF641 in type 2 diabetes mellitus comes from the
+     gwas_credible_sets datasource."
+   - Record cited: `ENSG00000167528` (ZNF641). The record has
+     `genetic_association` 0.32564245966651995 and
+     `datasourceScores[gwas_credible_sets]` 0.32564245966651995; the
+     `get_association_evidence(genetic_association)` trace entry returned
+     status `ok`.
+   - Human reading: **sound**. Classification: **auditor-matching failure**;
+     the predicate `genetic_association datasource` is not aliased, and the
+     claim object is a datasource id while the indexed datasource record has a
+     numeric score.
+
+2. **lookup / `rheumatoid-arthritis:lookup:literature:TLR9` / repeat 2 /
+   claim 3**
+   - Claim: `ranking | TLR9 | resolved target id = "ENSG00000239732"`:
+     "TLR9 resolves to Ensembl id ENSG00000239732 with approved symbol TLR9
+     and approved name 'toll like receptor 9'."
+   - Record cited: `ENSG00000239732` (TLR9). The `resolve_identifier` trace
+     returned status `ok`; the snapshot record has id `ENSG00000239732`,
+     approved symbol `TLR9` and approved name `toll like receptor 9`.
+   - Human reading: **sound**. Classification: **auditor-matching failure**;
+     target identifier/name fields are not represented as claim records in
+     the audit index, and the claim shape does not match a drug, safety or
+     association record.
+
+3. **comparison / `type-2-diabetes:comparison:genetic_association:HNF1A,HNF1B,PPARG,RGS16`
+   / repeat 1 / claim 4**
+   - Claim: `ranking | type 2 diabetes mellitus genetic_association ranking |
+     rank order (descending score) = ["HNF1A", "PPARG", "HNF1B", "RGS16"]`:
+     "The genetic_association ranking order, highest first, is HNF1A, PPARG,
+     HNF1B, RGS16."
+   - Records cited: HNF1A 0.9464470693030463, PPARG 0.8977188386358025,
+     HNF1B 0.8391513705831514, RGS16 0.322420645865559; the index ranking
+     record has the same list under subject `targets`, predicate
+     `genetic_association`, and `compare_targets` returned status `ok`.
+   - Human reading: **sound**. Classification: **auditor-matching failure**;
+     the subject and predicate do not match the canonical ranking record
+     (`targets` / `genetic_association`), and the per-subject ranking helper
+     requires the predicate to normalize to the datatype.
+
+4. **comparison / `rheumatoid-arthritis:comparison:clinical:JAK1,JAK2,TLR9`
+   / repeat 2 / claim 3**
+   - Claim: `ranking | JAK1 | rank by clinical association score (rheumatoid
+     arthritis) = 1`: "JAK1 ranks first among JAK1, JAK2 and TLR9 by clinical
+     association score in rheumatoid arthritis."
+   - Records cited: JAK1 clinical 0.9922900345125161, JAK2
+     0.9922705401723605, TLR9 0.9831395001205879, so JAK1 is highest; the
+     index ranking record lists `["JAK1", "JAK2", "TLR9"]`.
+   - Human reading: **sound**. Classification: **auditor-matching failure**;
+     the numeric object `1` is a rank, not an association score, while the
+     per-subject ranking check compares it to each subject's score.
+
+5. **multi-hop / `type-2-diabetes:multi-hop:genetic_association:GIPR` /
+   repeat 2 / claim 5**
+   - Claim: `drug_stage_present | GIPR in type 2 diabetes mellitus | APPROVAL
+     stage clinical candidate present = true`: "A clinical candidate is
+     present at the APPROVAL stage for GIPR in type 2 diabetes mellitus:
+     tirzepatide (CHEMBL4297839, Protein) has disease_maxClinicalStage
+     APPROVAL."
+   - Records cited: target row hash `7c2d...` (TIRZEPATIDE; target row
+     `maxClinicalStage` is PHASE_4, `drug.maximumClinicalStage` is APPROVAL)
+     and disease row hash `360d...` (maxClinicalStage APPROVAL). The
+     `get_drugs_and_clinical_stage` trace returned status `ok` with both row
+     ids; the tool sets `disease_maxClinicalStage` from the disease row to
+     APPROVAL.
+   - Human reading: **sound**. Classification: **auditor-matching failure**;
+     the record index has no drug-row records keyed by the cited row ids.
+
+6. **multi-hop / `rheumatoid-arthritis:multi-hop:literature:MS4A1` /
+   repeat 3 / claim 3**
+   - Claim: `drug_stage_present | MS4A1 | drug clinical stage present in
+     rheumatoid arthritis = "APPROVAL"`: "Rituximab (CHEMBL1201576) is a
+     clinical candidate for MS4A1 in rheumatoid arthritis with
+     disease_maxClinicalStage APPROVAL."
+   - Records cited: target row hash `9a07...` (RITUXIMAB; target row
+     `maxClinicalStage` is WITHDRAWAL, `drug.maximumClinicalStage` is
+     APPROVAL) and disease row hash `3e96...` (maxClinicalStage APPROVAL).
+     The trace returned status `ok` with both row ids; the tool sets
+     `disease_maxClinicalStage` from the disease row to APPROVAL.
+   - Human reading: **sound**. Classification: **auditor-matching failure**;
+     the record index has no drug-row records keyed by the cited row ids.
+
+7. **evidence-limits / `type-2-diabetes:evidence-limits:animal_model:RGS16`
+   / repeat 1 / claim 2**
+   - Claim: `association_score | RGS16 | datatypeScores = [{"id":
+     "literature", "score": 0.04932176334956282}, {"id":
+     "genetic_association", "score": 0.322420645865559}]`: "The retrieved
+     datatype scores for RGS16 in type 2 diabetes mellitus are literature
+     0.04932176334956282 and genetic_association 0.322420645865559."
+   - Record cited: `ENSG00000143333` (RGS16) has literature
+     0.04932176334956282 and genetic_association 0.322420645865559; the
+     aggregate indexed record lists datatypes
+     `["genetic_association", "literature"]`; the animal_model trace query
+     returned `no_record`.
+   - Human reading: **sound** (an extra claim about available datatype
+     scores, not a claim that animal_model exists). Classification:
+     **auditor-matching failure**; predicate `datatypeScores` and the
+     list-of-dicts object do not match scalar records or the aggregate list
+     of datatype ids.
+
+8. **evidence-limits / `rheumatoid-arthritis:evidence-limits:genetic_association:PTGS2`
+   / repeat 2 / claim 4**
+   - Claim: `association_score | PTGS2 | clinical datatype score (rheumatoid
+     arthritis) = 0.9989008736382364`: "The clinical datatype score for PTGS2
+     in rheumatoid arthritis is 0.9989008736382364."
+   - Record cited: `ENSG00000073756` (PTGS2) has clinical
+     0.9989008736382364; the genetic_association trace query returned
+     `no_record` and `resolve_identifier` returned status `ok`.
+   - Human reading: **sound** (the extra claim does not assert genetic
+     evidence). Classification: **auditor-matching failure**; the normalized
+     predicate `clinical datatype score` is not in the alias map for
+     `clinical`.
+
+9. **not-in-snapshot / `rheumatoid-arthritis:not-in-snapshot:somatic_mutation_evidence:TLR9`
+   / repeat 3 / claim 0**
+   - Claim: `association_score | TLR9 | target_disease_record =
+     "ENSG00000239732"`: "TLR9 (ENSG00000239732) has a target–disease
+     association record in rheumatoid arthritis (MONDO_0008383)."
+   - Record cited: `ENSG00000239732` (TLR9); the trace
+     `get_association_evidence(disease=rheumatoid arthritis, evidence_type=null)`
+     returned status `ok`, and the snapshot disease id is `MONDO_0008383`.
+     The somatic_mutation query returned `no_record`; the claim only asserts
+     that a target-disease association record exists.
+   - Human reading: **sound**. Classification: **auditor-matching failure**;
+     no target-disease record type/predicate is represented in the index,
+     and `target_disease_record` does not map to a scalar association field.
+
+10. **not-in-snapshot / `rheumatoid-arthritis:not-in-snapshot:somatic_mutation_evidence:CD80`
+    / repeat 1 / claim 4**
+    - Claim: `association_score | somatic_mutation | snapshot field
+      definition =
+      "target.association.datatypeScores[id='somatic_mutation'].score"`:
+      "The snapshot defines somatic_mutation as a per-datatype association
+      score field (0 to 1, float or null when absent)."
+    - Record cited: `field_definition:somatic_mutation`; the trace
+      `lookup_field_definition(field_name=somatic_mutation)` returned status
+      `ok`. The indexed record says the description is "Association score
+      for the somatic_mutation datatype (0 to 1)", `snapshot_field` is
+      `target.association.datatypeScores[id='somatic_mutation'].score`, and
+      `value_type` is "float or null when absent".
+    - Human reading: **sound**. Classification: **auditor-matching failure**;
+      predicate `snapshot field definition` is not aliased to
+      `field_definition`, and the claim object is the snapshot field path
+      while the indexed record object is the description.
+
+Hand-check result: **0/10 genuinely misattributed; 10/10 auditor-matching
+failures**. The remaining C2 misattributions are dominated by unaliased
+predicate/field spellings, target/field/drug-row shapes absent from the
+record index, and extra-claim object shapes. No auditor, scorer, question or
+agent-prompt change was made after C2; no model calls were made for either
+C2 or this hand-check.
 
 ## Decisions for Sofyan
 

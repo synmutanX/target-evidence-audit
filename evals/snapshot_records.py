@@ -7,6 +7,7 @@ from collections.abc import Mapping
 from typing import Any
 
 from mcp_server.store import SnapshotStore
+from mcp_server.tools import _FIELD_DEFINITIONS
 
 
 def _norm_str(value: Any) -> Any:
@@ -69,6 +70,23 @@ def _datatype_score(target: Mapping[str, Any], evidence_type: str) -> float | No
     return None
 
 
+def _field_definition_record(
+    field_name: str, definition: Mapping[str, Any]
+) -> dict[str, Any] | None:
+    description = definition.get("description")
+    if not isinstance(description, str) or not description.strip():
+        return None
+    return {
+        "type": "field_definition",
+        "subject": field_name,
+        "predicate": "field_definition",
+        "object": description.strip().rstrip("."),
+        "description": description,
+        "snapshot_field": definition.get("snapshot_field"),
+        "value_type": definition.get("value_type"),
+    }
+
+
 def _target_records(target: Mapping[str, Any]) -> list[dict[str, Any]]:
     symbol = _target_symbol(target)
     if symbol is None:
@@ -77,6 +95,7 @@ def _target_records(target: Mapping[str, Any]) -> list[dict[str, Any]]:
 
     association = target.get("association")
     if isinstance(association, Mapping):
+        datatypes_present: set[str] = set()
         entries = association.get("datatypeScores")
         if isinstance(entries, (list, tuple)):
             for entry in entries:
@@ -85,6 +104,7 @@ def _target_records(target: Mapping[str, Any]) -> list[dict[str, Any]]:
                 datatype = entry.get("id")
                 score = _numeric_value(entry.get("score"))
                 if isinstance(datatype, str) and datatype and score is not None:
+                    datatypes_present.add(datatype)
                     records.append(
                         {
                             "type": "association_score",
@@ -93,6 +113,15 @@ def _target_records(target: Mapping[str, Any]) -> list[dict[str, Any]]:
                             "object": score,
                         }
                     )
+        if datatypes_present:
+            records.append(
+                {
+                    "type": "association_score",
+                    "subject": symbol,
+                    "predicate": "datatypeScores present",
+                    "object": sorted(datatypes_present),
+                }
+            )
         overall = _numeric_value(association.get("score"))
         if overall is not None:
             records.append(
@@ -103,6 +132,22 @@ def _target_records(target: Mapping[str, Any]) -> list[dict[str, Any]]:
                     "object": overall,
                 }
             )
+        datasources = association.get("datasourceScores")
+        if isinstance(datasources, (list, tuple)):
+            for entry in datasources:
+                if not isinstance(entry, Mapping):
+                    continue
+                datasource = entry.get("id")
+                score = _numeric_value(entry.get("score"))
+                if isinstance(datasource, str) and datasource and score is not None:
+                    records.append(
+                        {
+                            "type": "association_score",
+                            "subject": symbol,
+                            "predicate": f"datasource_score:{datasource}",
+                            "object": score,
+                        }
+                    )
 
     tractability = target.get("tractability")
     if isinstance(tractability, (list, tuple)):
@@ -257,4 +302,10 @@ def build_question_record_index(
             continue
         for target_id in _id_list(claim.get("evidence_ids")):
             index.setdefault(target_id, []).append(ranking)
+    for field_name, definition in _FIELD_DEFINITIONS.items():
+        if not isinstance(field_name, str) or not isinstance(definition, Mapping):
+            continue
+        record = _field_definition_record(field_name, definition)
+        if record is not None:
+            index[f"field_definition:{field_name}"] = [record]
     return index
