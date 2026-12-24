@@ -15,6 +15,14 @@ supported by what it actually retrieved in that run. A pass rate alone hides
 this and can reward an output that makes very few checkable claims. In run A,
 the no-tools control scored 54/210 while returning no claims, with 0.00% claim coverage — which is why this repository reports correctness, claim coverage and evidence support together rather than a pass rate alone.
 
+In "An AI Drug-Target Agent Can Pass Evidence Checks Without Retrieving
+Mechanistic Support" (<https://neurips.cc/virtual/2026/loc/sydney/161106>),
+Cao, S., Huang, Q., He, Z., Mu, J., Su, C.-Y., Sun, Z. and Qi, B. (NeurIPS
+2026) report that a rule-based validator passed a drug-target recommendation
+for IL6R in coronary heart disease while the agent had never retrieved the
+mechanism determining how a drug should act on that target. Checking claims
+against retrieved records is necessary but not sufficient.
+
 ## What this measures
 
 The agent returns a structured answer with a `status` (`answered`,
@@ -199,6 +207,14 @@ labels frozen beforehand. The revision sequence is:
 
 ## Limitations
 
+- **Retrieval adequacy is not measured.** This audit checks whether a claim
+  is borne out by the records the agent retrieved, not whether the agent
+  retrieved the records that mattered. An answer can pass every check here and
+  still miss the evidence that determines the decision, which is the failure
+  [Cao et al. (NeurIPS 2026)](https://neurips.cc/virtual/2026/loc/sydney/161106)
+  describe. Measuring retrieval adequacy would need a separate ground truth
+  for what should have been retrieved, which this question set does not
+  provide.
 - **Audited evidence support is a lower bound.** Two independent hand-labelled samples of 10 misattributed claims each (B2 and C2) found 0/20 genuine misattributions; with that observation, the approximate 95% upper bound on the genuine rate is about 15%. The measured gap is dominated by record-matching limits in the auditor, not by agent behaviour. Known remaining gaps include unaliased predicate spellings, drug-row and field-definition record shapes absent from the index, extra-claim object shapes, and aggregate claims (such as a safety liability count) cited to a child passage record while the count is indexed on the parent target record.
 - **Prompt-example leakage.** The clarified prompt's 3 worked examples are themselves dev questions. Excluding those question ids leaves 67 questions (201 items): B2 was 116/201 (57.71%), C was 144/201 (71.64%), and C2 remained 144/201 (71.64%), with evidence support 69.87%.
 - **Wrong-status items remain.** C2 still has 21 `wrong_status_right_content` items, all in one question family: not-in-snapshot:somatic_mutation_evidence for rheumatoid-arthritis (7 questions x 3 repeats). The agent labelled them `insufficient_evidence` instead of `not_in_snapshot`; this is a prompt ambiguity, not a scorer change.
