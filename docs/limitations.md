@@ -3,6 +3,14 @@
 These limits apply to every number in the generated `README.md` and
 `results/summary.json`.
 
+- **Retrieval adequacy is not measured.** This audit checks whether a claim
+  is borne out by the records the agent retrieved, not whether the agent
+  retrieved the records that mattered. An answer can pass every check here and
+  still miss the evidence that determines the decision, which is the failure
+  [Cao et al. (NeurIPS 2026)](https://neurips.cc/virtual/2026/loc/sydney/161106)
+  describe. Measuring retrieval adequacy would need a separate ground truth
+  for what should have been retrieved, which this question set does not
+  provide.
 - **Question-set size.** The dev and test question sets are small. The
   rendered README reports the exact question counts and per-category split
   for both splits from `results/summary.json`; small categories and three
